@@ -27,9 +27,15 @@ int NUM_BYTES_BUFFER = 5242880;
 static const int W = 1280;
 static const int H = 1024;
 
+// interrupt IDs
+#define TIMER_INTR_ID XPAR_FABRIC_AXI_TIMER_0_INTERRUPT_INTR
+#define GPIO_INTR_ID XPAR_FABRIC_AXI_GPIO_0_IP2INTC_IRPT_INTR
+
 // XGpio globals
 XGpio Gpio;
 static const int GPIO_CH = 1;
+static volatile uint32_t events = 0; // shared between main and interrupt handler to store events happened
+static volatile uint32_t prev_button_state = 0; // check previous button state for edge detection
 
 /*
  * Takes red, green and blue values and converts it into a RGB color code
@@ -109,6 +115,32 @@ void Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber)
 	TIMER_INTR_FLG = true;
 }
 
+/**
+ * GPIO interrupt handler for buttons
+ */
+void GPIO_Button_InterruptHandler(void *CallbackRef){
+	XGpio *GpioPtr = (XGpio*)CallbackRef;
+
+	uint32_t status = XGpio_InterruptGetStatus(GpioPtr);
+
+	// check if CH1 caused interrupt, if not then ignore
+	if(status & XGPIO_IR_CH1_MASK){
+		uint32_t buttons = XGpio_DiscreteRead(GpioPtr, GPIO_CH); // read current button state
+
+		uint32_t rising = buttons & (~prev_button_state); // check which bits changed from 0 to 1, determine which button was pressed
+		prev_button_state = buttons; // set new previous state
+
+		if(rising & 0x04){ // if left
+			events |= (1u << 0); // store information in 1st bit
+		}
+		if(rising & 0x08){ // if right
+			events |= (1u << 1); // store information in 2nd bit
+		}
+	}
+
+	XGpio_InterruptClear(GpioPtr, status); // clear interrupt to prep for next interrupt fire
+}
+
 int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
 	Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_INT,
 	(Xil_ExceptionHandler) XScuGic_InterruptHandler,
@@ -118,7 +150,7 @@ int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
 }
 
 /*Setup all interrupts of the system*/
-int ScuGicInterrupt_Init(u16 DeviceId,XTmrCtr *TimerInstancePtr)
+int ScuGicInterrupt_Init(u16 DeviceId,XTmrCtr *TimerInstancePtr, XGpio *GpioPtr)
 {
 	int Status;
 	GicConfig = XScuGic_LookupConfig(DeviceId);
@@ -136,12 +168,30 @@ int ScuGicInterrupt_Init(u16 DeviceId,XTmrCtr *TimerInstancePtr)
 	}
 	/*Connect a device driver handler that will be called when an interrupt for the device occurs, the device driver handler performs the specific interrupt processing for the device*/
 	Status = XScuGic_Connect(&InterruptController,
-	61,
+	TIMER_INTR_ID,
 	(Xil_ExceptionHandler)XTmrCtr_InterruptHandler,
 	(void *)TimerInstancePtr);
 	if (Status != XST_SUCCESS) {
 		return XST_FAILURE;
 	}
+
+	// enable timer interrupt
+	XScuGic_Enable(&InterruptController, TIMER_INTR_ID);
+	// set timer interrupt's priority, is same as gpio
+	XScuGic_SetPriorityTriggerType(&InterruptController, TIMER_INTR_ID, 0xA0, 3);
+
+	// gpio interrupt
+	Status = XScuGic_Connect(&InterruptController,
+			GPIO_INTR_ID,
+			(Xil_ExceptionHandler)GPIO_Button_InterruptHandler,
+			(void*)GpioPtr);
+	if(Status != XST_SUCCESS){
+		return XST_FAILURE;
+	}
+	// enable gpio interrupt
+	XScuGic_Enable(&InterruptController, GPIO_INTR_ID);
+	// set gpio interrupt priority
+	XScuGic_SetPriorityTriggerType(&InterruptController, GPIO_INTR_ID, 0xA0, 3);
 
 	return XST_SUCCESS;
 }
@@ -170,12 +220,23 @@ int main()
 	XPAR_AXI_TIMER_0_DEVICE_ID,
 	(XTC_INT_MODE_OPTION | XTC_AUTO_RELOAD_OPTION ));
 
-	xStatus=ScuGicInterrupt_Init(XPAR_PS7_SCUGIC_0_DEVICE_ID,&TimerInstancePtr);
+	// GPIO initialization
+	xStatus = XGpio_Initialize(&Gpio, XPAR_AXI_GPIO_0_DEVICE_ID);
+	XGpio_SetDataDirection(&Gpio, GPIO_CH, 0xFFFFFFFF);
+
+	XGpio_InterruptClear(&Gpio, XGPIO_IR_CH1_MASK);
+	XGpio_InterruptEnable(&Gpio, XGPIO_IR_CH1_MASK);
+	XGpio_InterruptGlobalEnable(&Gpio);
+
+	xStatus=ScuGicInterrupt_Init(XPAR_PS7_SCUGIC_0_DEVICE_ID,&TimerInstancePtr, &Gpio);
 
 
-	/*Enable the interrupt for the device and then cause (simulate) an interrupt so the handlers will be called*/
-	XScuGic_Enable(&InterruptController, 61);
-	XScuGic_SetPriorityTriggerType(&InterruptController, 61, 0xa0, 3);
+	// move inside the interrupt init
+//	/*Enable the interrupt for the device and then cause (simulate) an interrupt so the handlers will be called*/
+//	XScuGic_Enable(&InterruptController, 61);
+//	XScuGic_SetPriorityTriggerType(&InterruptController, 61, 0xa0, 3);
+
+
 //	int loop = 0;
 //	int * image_buffer_pointer = (int *)0x00900000;
 //	int * image1_pointer = (int *)0x018D2008;
@@ -185,17 +246,12 @@ int main()
 //	int * image5_pointer = (int *)0x03876018;
 
 
-	// GPIO initialization
-	xStatus = XGpio_Initialize(&Gpio, XPAR_AXI_GPIO_0_DEVICE_ID);
-
-	XGpio_SetDataDirection(&Gpio, GPIO_CH, 0xFFFFFFFF);
-
 	uint32_t* frame = (uint32_t*)0x00900000;
 
 	// state variables
 	int color_shift = 0; // which way colors will be rotated
-	bool last_btnl = false; // previous state of btnl
-	bool last_btnr = false; // previous state of btnr
+//	bool last_btnl = false; // previous state of btnl
+//	bool last_btnr = false; // previous state of btnr
 
 	// initial draw
 	render_vertical_lines(frame, color_shift , palette, 5);
@@ -227,33 +283,46 @@ int main()
 //		loop = loop % 5;
 
 		// read buttons
-		uint32_t buttons = XGpio_DiscreteRead(&Gpio, GPIO_CH);
+//		uint32_t buttons = XGpio_DiscreteRead(&Gpio, GPIO_CH);
 //		printf("buttons=0x%08lx\r\n", (unsigned long)button);
 
 		// assign signal based on button pressed or not
-		bool btnl = (buttons & 0x04) != 0;
-		bool btnr = (buttons & 0x08) != 0;
-		bool changed = false; // checks if any shifts were made, prevent unnecessary rendering
+//		bool btnl = (buttons & 0x04) != 0;
+//		bool btnr = (buttons & 0x08) != 0;
+//		bool changed = false; // checks if any shifts were made, prevent unnecessary rendering
 
-		if(btnl && !last_btnl){  // if left button press, and last state was not "pressed"
-			color_shift = (color_shift - 1) % 5; // shift left
-			changed = true;
-		}
+//		if(btnl && !last_btnl){  // if left button press, and last state was not "pressed"
+//			color_shift = (color_shift - 1) % 5; // shift left
+//			changed = true;
+//		}
+//
+//		if(btnr && !last_btnr){ // if right button, and last state was not "pressed"
+//			color_shift = (color_shift + 1) % 5;
+//			changed = true;
+//		}
+//
+//		// store state of button
+//		last_btnl = btnl;
+//		last_btnr = btnr;
+//
+//		if(changed){ // only render if any changes are to be made
+//			render_vertical_lines(frame, color_shift, palette, 5);
+//			Xil_DCacheFlushRange((UINTPTR)frame, W*H*sizeof(uint32_t)); // flush cache to prevent artifacts
+//		}
 
-		if(btnr && !last_btnr){ // if right button, and last state was not "pressed"
-			color_shift = (color_shift + 1) % 5;
-			changed = true;
-		}
-
-		// store state of button
-		last_btnl = btnl;
-		last_btnr = btnr;
-
-		if(changed){ // only render if any changes are to be made
+		uint32_t event = events;
+		if(event){
+			events = 0;
+			if(event & (1u << 0)){
+				color_shift = (color_shift - 1) % 5; // shift left
+			}
+			if(event & (1u << 1)){
+				color_shift = (color_shift + 1) % 5;
+			}
 			render_vertical_lines(frame, color_shift, palette, 5);
-			Xil_DCacheFlushRange((UINTPTR)frame, W*H*sizeof(uint32_t)); // flush cache to prevent artifacts
+			Xil_DCacheFlushRange((UINTPTR)frame, W*H*sizeof(uint32_t));
+
 		}
 	}
-	return 0;
 }
 
