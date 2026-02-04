@@ -100,6 +100,7 @@ void render_vertical_lines(uint32_t* frame, int color_shift, const uint32_t* pal
 
 			int color_idx = (bar_idx - color_shift) % num_bars; // calculate the new color of the bar
 																// modulo to ensure wrap and not go above num_bars
+
 			if(color_idx < 0){ // modulo can result in negative, ensure that it wraps properly
 				color_idx += num_bars;
 			}
@@ -216,10 +217,9 @@ int ScuGicInterrupt_Init(u16 DeviceId,XTmrCtr *TimerInstancePtr, XGpio *GpioPtr)
 int main()
 {
 	XTmrCtr TimerInstancePtr;
-	int xStatus;
 	//-----------Setup Timer Interrupt---------------------------------------
 
-	xStatus = XTmrCtr_Initialize(&TimerInstancePtr,XPAR_AXI_TIMER_0_DEVICE_ID);
+	XTmrCtr_Initialize(&TimerInstancePtr,XPAR_AXI_TIMER_0_DEVICE_ID);
 
 	XTmrCtr_SetHandler(&TimerInstancePtr,
 	(XTmrCtr_Handler)Timer_InterruptHandler,
@@ -228,47 +228,27 @@ int main()
 	//Reset Values
 	XTmrCtr_SetResetValue(&TimerInstancePtr,
 	0, //Change with generic value
-	//0xFFF0BDC0);
-	//0x23C34600);
-	//0xDC3CB9FF
 	0xFFE035FB); // calculate for 60Hz
+
 	//Interrupt Mode and Auto reload
 	XTmrCtr_SetOptions(&TimerInstancePtr,
 	XPAR_AXI_TIMER_0_DEVICE_ID,
 	(XTC_INT_MODE_OPTION | XTC_AUTO_RELOAD_OPTION ));
 
 	// GPIO initialization
-	xStatus = XGpio_Initialize(&Gpio, XPAR_AXI_GPIO_0_DEVICE_ID);
+	XGpio_Initialize(&Gpio, XPAR_AXI_GPIO_0_DEVICE_ID);
 	XGpio_SetDataDirection(&Gpio, GPIO_CH, 0xFFFFFFFF);
 
 	XGpio_InterruptClear(&Gpio, XGPIO_IR_CH1_MASK);
 	XGpio_InterruptEnable(&Gpio, XGPIO_IR_CH1_MASK);
 	XGpio_InterruptGlobalEnable(&Gpio);
 
-	xStatus=ScuGicInterrupt_Init(XPAR_PS7_SCUGIC_0_DEVICE_ID,&TimerInstancePtr, &Gpio);
-
-
-	// move inside the interrupt init
-//	/*Enable the interrupt for the device and then cause (simulate) an interrupt so the handlers will be called*/
-//	XScuGic_Enable(&InterruptController, 61);
-//	XScuGic_SetPriorityTriggerType(&InterruptController, 61, 0xa0, 3);
-
-
-//	int loop = 0;
-//	int * image_buffer_pointer = (int *)0x00900000;
-//	int * image1_pointer = (int *)0x018D2008;
-//	int * image2_pointer = (int *)0x020BB00C;
-//	int * image3_pointer = (int *)0x028A4010;
-//	int * image4_pointer = (int *)0x0308D014;
-//	int * image5_pointer = (int *)0x03876018;
-
+	ScuGicInterrupt_Init(XPAR_PS7_SCUGIC_0_DEVICE_ID,&TimerInstancePtr, &Gpio);
 
 	uint32_t* frame = (uint32_t*)0x00900000;
 
 	// state variables
 	int color_shift = 0; // which way colors will be rotated
-//	bool last_btnl = false; // previous state of btnl
-//	bool last_btnr = false; // previous state of btnr
 
 	// initial draw
 	render_vertical_lines(frame, color_shift , palette, 5);
@@ -280,52 +260,6 @@ int main()
 		}
 
 		TIMER_INTR_FLG = false;
-
-//		if(loop == 0){
-//			memcpy(image_buffer_pointer, image1_pointer, NUM_BYTES_BUFFER);
-//		}
-//		else if(loop==1){
-//			memcpy(image_buffer_pointer, image2_pointer, NUM_BYTES_BUFFER);
-//		}
-//		else if(loop==2){
-//			memcpy(image_buffer_pointer, image3_pointer, NUM_BYTES_BUFFER);
-//		}
-//		else if(loop==3){
-//			memcpy(image_buffer_pointer, image4_pointer, NUM_BYTES_BUFFER);
-//		}
-//		else if(loop==4){
-//			memcpy(image_buffer_pointer, image5_pointer, NUM_BYTES_BUFFER);
-//		}
-//		loop++;
-//		loop = loop % 5;
-
-		// read buttons
-//		uint32_t buttons = XGpio_DiscreteRead(&Gpio, GPIO_CH);
-//		printf("buttons=0x%08lx\r\n", (unsigned long)button);
-
-		// assign signal based on button pressed or not
-//		bool btnl = (buttons & 0x04) != 0;
-//		bool btnr = (buttons & 0x08) != 0;
-//		bool changed = false; // checks if any shifts were made, prevent unnecessary rendering
-
-//		if(btnl && !last_btnl){  // if left button press, and last state was not "pressed"
-//			color_shift = (color_shift - 1) % 5; // shift left
-//			changed = true;
-//		}
-//
-//		if(btnr && !last_btnr){ // if right button, and last state was not "pressed"
-//			color_shift = (color_shift + 1) % 5;
-//			changed = true;
-//		}
-//
-//		// store state of button
-//		last_btnl = btnl;
-//		last_btnr = btnr;
-//
-//		if(changed){ // only render if any changes are to be made
-//			render_vertical_lines(frame, color_shift, palette, 5);
-//			Xil_DCacheFlushRange((UINTPTR)frame, W*H*sizeof(uint32_t)); // flush cache to prevent artifacts
-//		}
 
 		uint32_t event = events;
 		if(event){
