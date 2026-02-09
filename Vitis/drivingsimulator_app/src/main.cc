@@ -113,111 +113,11 @@ void render_vertical_lines(uint32_t* frame, int color_shift, const uint32_t* pal
 }
 
 
-
-void Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber)
-{
-	XTmrCtr_Stop(data,TmrCtrNumber);
-	XTmrCtr_Reset(data,TmrCtrNumber);
-
-	// decrease debounce timer until it hits 0
-	if(debounce_ticks > 0){
-		debounce_ticks--;
-	}
-
-	//Update Stuff
-	TIMER_INTR_FLG = true;
-}
-
-/**
- * GPIO interrupt handler for buttons
- */
-void GPIO_Button_InterruptHandler(void *CallbackRef){
-	XGpio *GpioPtr = (XGpio*)CallbackRef;
-
-	uint32_t status = XGpio_InterruptGetStatus(GpioPtr);
-
-	// check if CH1 caused interrupt, if not then ignore
-	if(status & XGPIO_IR_CH1_MASK){
-		uint32_t buttons = XGpio_DiscreteRead(GpioPtr, GPIO_CH); // read current button state
-
-		if(debounce_ticks == 0){ // if cooldown is over
-			uint32_t rising = buttons & (~prev_button_state); // check which bits changed from 0 to 1, determine which button was pressed
-
-			if(rising & 0x04){ // if left
-				events |= (1u << 0); // store information in 1st bit
-				debounce_ticks = DEBOUNCE_DEFAULT;
-			}
-			if(rising & 0x08){ // if right
-				events |= (1u << 1); // store information in 2nd bit
-				debounce_ticks = DEBOUNCE_DEFAULT;
-			}
-		}
-
-		prev_button_state = buttons; // set new previous state
-	}
-
-	XGpio_InterruptClear(GpioPtr, status); // clear interrupt to prep for next interrupt fire
-}
-
-int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
-	Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_INT,
-	(Xil_ExceptionHandler) XScuGic_InterruptHandler,
-	XScuGicInstancePtr);
-	Xil_ExceptionEnable();
-	return XST_SUCCESS;
-}
-
-/*Setup all interrupts of the system*/
-int ScuGicInterrupt_Init(u16 DeviceId,XTmrCtr *TimerInstancePtr, XGpio *GpioPtr)
-{
-	int Status;
-	GicConfig = XScuGic_LookupConfig(DeviceId);
-	if (NULL == GicConfig) {
-		return XST_FAILURE;
-	}
-	Status = XScuGic_CfgInitialize(&InterruptController, GicConfig,
-	GicConfig->CpuBaseAddress);
-	if (Status != XST_SUCCESS) {
-		return XST_FAILURE;
-	}
-	Status = SetUpInterruptSystem(&InterruptController);
-	if (Status != XST_SUCCESS) {
-		return XST_FAILURE;
-	}
-	/*Connect a device driver handler that will be called when an interrupt for the device occurs, the device driver handler performs the specific interrupt processing for the device*/
-	Status = XScuGic_Connect(&InterruptController,
-	TIMER_INTR_ID,
-	(Xil_ExceptionHandler)XTmrCtr_InterruptHandler,
-	(void *)TimerInstancePtr);
-	if (Status != XST_SUCCESS) {
-		return XST_FAILURE;
-	}
-
-	// enable timer interrupt
-	XScuGic_Enable(&InterruptController, TIMER_INTR_ID);
-	// set timer interrupt's priority, is same as gpio
-	XScuGic_SetPriorityTriggerType(&InterruptController, TIMER_INTR_ID, 0xA0, 3);
-
-	// gpio interrupt
-	Status = XScuGic_Connect(&InterruptController,
-			GPIO_INTR_ID,
-			(Xil_ExceptionHandler)GPIO_Button_InterruptHandler,
-			(void*)GpioPtr);
-	if(Status != XST_SUCCESS){
-		return XST_FAILURE;
-	}
-	// enable gpio interrupt
-	XScuGic_Enable(&InterruptController, GPIO_INTR_ID);
-	// set gpio interrupt priority
-	XScuGic_SetPriorityTriggerType(&InterruptController, GPIO_INTR_ID, 0xA0, 3);
-
-	return XST_SUCCESS;
-}
-
 int main()
 {
 	XTmrCtr TimerInstancePtr;
 	//-----------Setup Timer Interrupt---------------------------------------
+
 
 	XTmrCtr_Initialize(&TimerInstancePtr,XPAR_AXI_TIMER_0_DEVICE_ID);
 
@@ -253,6 +153,9 @@ int main()
 	// initial draw
 	render_vertical_lines(frame, color_shift , palette, 5);
 	Xil_DCacheFlushRange((UINTPTR)frame, W*H*sizeof(uint32_t)); // flush cache to prevent artifacts
+
+	uint32_t btns = XGpio_DiscreteRead(&Gpio, 1);
+			printf("Buttons raw = 0x%08X\n", btns);
 
 	while(1) {
 		XTmrCtr_Start(&TimerInstancePtr,0);
