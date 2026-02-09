@@ -1,0 +1,34 @@
+/**
+ * Header file for functions and enum related to input
+ * Written by Darren Fok
+ * Written on February 8th, 2025
+ */
+
+#ifndef INPUT_H
+#define INPUT_H
+
+enum EventBits : uint32_t{
+	// Directional inputs
+	EV_LEFT = (1u << 0),
+	EV_RIGHT = (1u << 1),
+	EV_UP = (1u << 2),
+	EV_DOWN = (1u << 3),
+
+	// Confirm button
+	EV_CONFIRM = (1u << 4),
+
+	// reset + pause
+	EV_RESET = (1u << 5),
+	EV_PAUSE = (1u << 6)
+};
+
+void input_init();
+
+void input_tick();
+
+uint32_t input_consume_event(); // main loop will read event and clear
+
+// called by GPIO ISR
+void input_on_buttons(uint32_t buttons);
+
+#endif
