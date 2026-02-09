@@ -19,6 +19,7 @@ static void Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber){
 		XTmrCtr_Reset(data,TmrCtrNumber);
 
 		// insert input_tick() function
+		input_tick();
 
 		//Update Stuff
 		TIMER_INTR_FLG = true;
@@ -34,6 +35,7 @@ void GPIO_Button_InterruptHandler(void *CallbackRef){
 		uint32_t buttons = XGpio_DiscreteRead(GpioPtr, GPIO_CH); // read current button state
 
 		// input_on_buttons function
+		input_on_buttons(buttons);
 
 		prev_button_state = buttons; // set new previous state
 	}

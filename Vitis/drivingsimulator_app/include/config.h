@@ -1,9 +1,9 @@
-///**
-// * config.h: File containing constants
-// * Written by Darren Fok
-// * February 8th, 2026
-// */
-//
+/**
+ * config.h: File containing constants
+ * Written by Darren Fok
+ * February 8th, 2026
+ */
+
 #ifndef CONFIG_H
 #define CONFIG_H
 
