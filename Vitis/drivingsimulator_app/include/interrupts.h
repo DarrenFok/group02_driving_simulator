@@ -9,7 +9,7 @@
 extern volatile bool TIMER_INTR_FLG;
 
 // Setup all interrupts of system
-int interrupts_init(
+int Interrupt_Init(
 		u16 ScuGicDeviceId,
 		xTmrCtr *TimerInstancePtr,
 		XGpio *GpioPtr,

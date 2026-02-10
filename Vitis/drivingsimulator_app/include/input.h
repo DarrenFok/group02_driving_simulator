@@ -26,6 +26,8 @@ void input_init();
 
 void input_tick();
 
+void input_poll_ps_buttons(); // Poll PB1/PB2 buttons once per tick
+
 uint32_t input_consume_event(); // main loop will read event and clear
 
 // called by GPIO ISR

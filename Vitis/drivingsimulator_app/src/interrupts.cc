@@ -7,7 +7,8 @@
 #include "interrupts.h"
 #include "xil_exception.h"
 #include "xparameters.h"
-//#include "input.h"
+#include "config.h" // contains constants
+#include "input.h"
 
 volatile bool TIMER_INTR_FLG = false;
 
@@ -36,8 +37,6 @@ void GPIO_Button_InterruptHandler(void *CallbackRef){
 
 		// input_on_buttons function
 		input_on_buttons(buttons);
-
-		prev_button_state = buttons; // set new previous state
 	}
 
 	XGpio_InterruptClear(GpioPtr, status); // clear interrupt to prep for next interrupt fire
@@ -51,9 +50,9 @@ int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
 	return XST_SUCCESS;
 }
 
-int interrupts_init(
+int Interrupt_Init(
 		u16 ScuGicDeviceId,
-		xTmrCtr *TimerInstancePtr,
+		XTmrCtr *TimerInstancePtr,
 		XGpio *GpioPtr,
 		u16 TimerIntrId,
 		u16 GpioIntrId

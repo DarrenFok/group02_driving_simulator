@@ -11,6 +11,34 @@ static volatile uint32_t events = 0;
 static volatile uint32_t prev_button_state;
 static volatile uint32_t debounce_ticks;
 
+// PS state variables
+static XGpioPs PsGpio;
+static int ps_ok = 0;
+static uint32_t prev_pb_state = 0;
+
+static void ps_gpio_init_once(){
+	if(ps_ok) return; // if already done, return
+
+	XGpioPs_Config *cfg = XGpioPs_LookupConfig(XPAR_XGPIOPS_0_DEVICE_ID);
+	if(!cfg) return; // if config fail, return
+
+	int status = XGpioPs_CfgInitialize(&PsGpio, cfg, cfg->BaseAddr);
+	if(status != XST_SUCCESS) return; // if initialize fails, return
+
+	// PB1 = MIO50, PB2 = MIO51 (inputs)
+	XGpioPs_SetDirectionPin(&PsGpio, PB1_MIO_PIN, 0);
+	XGpioPs_SetDirectionPin(&PsGpio, PB2_MIO_PIN, 0);
+	XGpioPs_SetOutputEnablePin(&PsGpio, PB1_MIO_PIN, 0);
+	XGpioPs_SetOutputEnablePin(&PsGpio, PB2_MIO_PIN, 0);
+
+	// Prime previous state so we don't trigger fake rising edges at boot
+	uint32_t pb1 = (uint32_t)XGpioPs_ReadPin(&PsGpio, PB1_MIO_PIN) & 1u;
+	uint32_t pb2 = (uint32_t)XGpioPs_ReadPin(&PsGpio, PB2_MIO_PIN) & 1u;
+	prev_pb_state = (pb1 ? 1u : 0u) | (pb2 ? 2u : 0u);
+
+	ps_ok = 1; // lets us know ps init was done
+}
+
 void input_init(){
 	events = 0;
 	prev_button_state = 0;
@@ -35,7 +63,7 @@ void input_on_buttons(uint32_t buttons){
 		return;
 	}
 
-	uint32_t rising = buttons & (~prev_buttons);
+	uint32_t rising = buttons & (~prev_button_state);
 
 	if(rising & BTN_LEFT_MASK){
 		events |= EV_LEFT;
@@ -62,16 +90,35 @@ void input_on_buttons(uint32_t buttons){
 		debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 
-	if(rising & BTN_RESET_MASK){
+	prev_button_state = buttons;
+
+}
+
+void input_poll_ps_buttons(){
+	ps_gpio_init_once(); // in case it doesnt before
+	if(!ps_ok) return;
+
+	uint32_t pb1 = (uint32_t)XGpioPs_ReadPin(&PsGpio, PB1_MIO_PIN) & 1u; // reset
+	uint32_t pb2 = (uint32_t)XGpioPs_ReadPin(&PsGpio, PB2_MIO_PIN) & 1u; // pause
+	uint32_t now = (pb1 ? 1u : 0u) | (pb2 ? 2u : 0u); // bit 0=PB1, bit 1 = PB2
+
+	// track state but don't generate event
+	if(debounce_ticks != 0){
+		prev_pb_state = now;
+
+		return;
+	}
+
+	uint32_t rising = now & (~prev_pb_state);
+
+	if(rising & 0x1u){
 		events |= EV_RESET;
 		debounce_ticks = DEBOUNCE_DEFAULT;
 	}
-
-	if(rising & BTN_PAUSE_MASK){
+	if(rising & 0x2u){
 		events |= EV_PAUSE;
 		debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 
-	prev_button_state = buttons;
-
+	prev_pb_state = now;
 }
