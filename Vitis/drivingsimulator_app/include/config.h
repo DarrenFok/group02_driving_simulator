@@ -40,4 +40,12 @@ static const int GPIO_CH = 1;
 #define TIMER_INTR_ID XPAR_FABRIC_AXI_TIMER_0_INTERRUPT_INTR
 #define GPIO_INTR_ID XPAR_FABRIC_AXI_GPIO_0_IP2INTC_IRPT_INTR
 
+// colors
+const uint32_t COL_BLACK = RGB(0, 0, 0);
+const uint32_t COL_SKY   = RGB(40, 170, 220);
+const uint32_t COL_GRASS = RGB(0, 200, 0);
+const uint32_t COL_ROAD  = RGB(120, 120, 120);
+const uint32_t COL_WHITE = RGB(255, 255, 255);
+const uint32_t COL_ARROW = RGB(0, 255, 0);
+
 #endif
