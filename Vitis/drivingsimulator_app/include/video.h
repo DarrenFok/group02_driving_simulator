@@ -15,7 +15,7 @@ void fill_screen(uint32_t* frame, uint32_t color);
 // draw filled rectangle
 void draw_rect(uint32_t* frame, int x0, int y0, int w, int h, uint32_t color);
 
-// draw border rectangle
+// draw border rectangle for highlighting menu boxes
 void draw_border(uint32_t* frame, int x0, int y0, int w, int h, int thickness, uint32_t color);
 
 // darken entire frame, mainly for pause overlay

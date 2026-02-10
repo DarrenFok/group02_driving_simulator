@@ -159,6 +159,8 @@ void game_step(uint32_t* frame, uint32_t events){
 		if(pause){
 			g_state = STATE_PAUSED;
 			g_pause_menu_sel = 0;
+			render_pause_overlay(frame, g_pause_menu_sel);
+			return;
 		}
 	}break;
 
