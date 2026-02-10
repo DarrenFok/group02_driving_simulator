@@ -6,6 +6,9 @@
 
 #include "input.h"
 #include "config.h"
+#include "xgpiops.h"
+#include "xstatus.h"
+#include "xparameters.h"
 
 static volatile uint32_t events = 0;
 static volatile uint32_t prev_button_state;

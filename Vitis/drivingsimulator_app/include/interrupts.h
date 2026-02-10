@@ -6,15 +6,19 @@
 #ifndef INTERRUPT_H
 #define INTERRUPT_H
 
+#include <stdbool.h>
+#include "xil_types.h"
+#include "xtmrctr.h"
+#include "xgpio.h"
+#include "xscugic.h"
+
 extern volatile bool TIMER_INTR_FLG;
 
 // Setup all interrupts of system
 int Interrupt_Init(
 		u16 ScuGicDeviceId,
-		xTmrCtr *TimerInstancePtr,
-		XGpio *GpioPtr,
-		u16 TimerIntrId,
-		u16 GpioIntrId
+		XTmrCtr *TimerInstancePtr,
+		XGpio *GpioPtr
 );
 
 #endif
