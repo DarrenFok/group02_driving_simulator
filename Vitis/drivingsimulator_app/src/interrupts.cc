@@ -5,25 +5,27 @@
  */
 
 #include "interrupts.h"
-#include "xil_exception.h"
-#include "xparameters.h"
 #include "config.h" // contains constants
 #include "input.h"
+
+#include "xil_exception.h"
+#include "xparameters.h"
+#include "xstatus.h"
 
 volatile bool TIMER_INTR_FLG = false;
 
 static XScuGic InterruptController;
-static xScuGic_Config *GicConfig;
+static XScuGic_Config *GicConfig;
 
 static void Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber){
 	XTmrCtr_Stop(data,TmrCtrNumber);
-		XTmrCtr_Reset(data,TmrCtrNumber);
+	XTmrCtr_Reset(data,TmrCtrNumber);
 
-		// insert input_tick() function
-		input_tick();
+	// insert input_tick() function
+	input_tick();
 
-		//Update Stuff
-		TIMER_INTR_FLG = true;
+	//Update Stuff
+	TIMER_INTR_FLG = true;
 }
 
 void GPIO_Button_InterruptHandler(void *CallbackRef){
@@ -53,13 +55,11 @@ int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
 int Interrupt_Init(
 		u16 ScuGicDeviceId,
 		XTmrCtr *TimerInstancePtr,
-		XGpio *GpioPtr,
-		u16 TimerIntrId,
-		u16 GpioIntrId
+		XGpio *GpioPtr
 ){
 	int Status;
 
-	GicConfig = XScuGic_LookupConfig(DeviceId);
+	GicConfig = XScuGic_LookupConfig(ScuGicDeviceId);
 	if (NULL == GicConfig) {
 		return XST_FAILURE;
 	}
@@ -84,6 +84,10 @@ int Interrupt_Init(
 	if (Status != XST_SUCCESS) {
 		return XST_FAILURE;
 	}
+
+	XTmrCtr_SetHandler(TimerInstancePtr,
+	(XTmrCtr_Handler)Timer_InterruptHandler,
+	TimerInstancePtr);
 
 	// enable timer interrupt
 	XScuGic_Enable(&InterruptController, TIMER_INTR_ID);
