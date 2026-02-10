@@ -20,6 +20,9 @@ static int g_pause_menu_sel = 0;
 // if user quits at menu, show black screen and halt program
 static bool g_quit_requested = false;
 
+// if going from game still to pause, to avoid re-rendering game still, then pause
+static bool g_game_to_pause = false;
+
 /**
  * ========================
  * Private Render functions
@@ -61,8 +64,10 @@ static void render_main_menu(uint32_t* frame, int sel){
 }
 
 static void render_pause_overlay(uint32_t* frame, int sel){
-    // Darken what’s already on screen
-    darken_frame(frame);
+    if(g_game_to_pause){
+    	// Darken what’s already on screen
+    	darken_frame(frame);
+    }
 
     // Overlay panel
     const int pw = 720;
@@ -140,6 +145,8 @@ void game_step(uint32_t* frame, uint32_t events){
 		if(confirm){
 			if(g_main_menu_sel == 0){
 				g_state = STATE_GAME_STILL;
+				render_game_still(frame);
+				return;
 			}
 			else{ // quit
 				g_quit_requested = true;
@@ -159,15 +166,17 @@ void game_step(uint32_t* frame, uint32_t events){
 		if(pause){
 			g_state = STATE_PAUSED;
 			g_pause_menu_sel = 0;
+			g_game_to_pause = true;
 			render_pause_overlay(frame, g_pause_menu_sel);
+			g_game_to_pause = false;
 			return;
 		}
 	}break;
 
 	case STATE_PAUSED: {
-		// render game still first
-		render_game_still(frame);
-
+		if(g_game_to_pause){ // only re-render game still if going from game still to pause
+			render_game_still(frame);
+		}
 
 		if(up || down){
 			g_pause_menu_sel = 1 - g_pause_menu_sel;
@@ -193,8 +202,8 @@ void game_step(uint32_t* frame, uint32_t events){
 				return;
 			}
 		}
-
 		render_pause_overlay(frame, g_pause_menu_sel);
+		g_game_to_pause = false;
 	}break;
 
 	default: // safety fallback
