@@ -256,25 +256,31 @@ void render_game_still(uint32_t* frame){
 	int y_horizon = py0 + sky_h;
 
 	// road perspective points
-	int left_horizon_x = px0 + (int)(play_w * 0.25);
-	int right_horizon_x = px0 + (int)(play_w * 0.75);
+	int left_horizon_x = px0 + (int)(play_w * 0.18);
+	int right_horizon_x = px0 + (int)(play_w * 0.65);
 
 	// 3) grass triangles
-	fill_triangle(frame, px0, y_horizon, px0, py1, left_horizon_x, y_horizon, COL_GRASS);
+	fill_triangle(frame, px0, y_horizon, px0, (py0 + (py1-py0)/2), left_horizon_x, y_horizon, COL_GRASS);
 	fill_triangle(frame, right_horizon_x, y_horizon, px1, py1, px1, y_horizon, COL_GRASS);
 
 	// 4) road trapezoid
-	int road_bottom_left = px0 + (int)(play_w * 0.05);
-	int road_bottom_right = px0 + (int)(play_w * 0.95);
+//	int road_bottom_left = px0 + (int)(play_w * 0.05);
+//	int road_bottom_right = px0 + (int)(play_w * 0.95);
 
-	fill_triangle(frame, left_horizon_x, y_horizon, road_bottom_left, py1, road_bottom_right, py1, COL_ROAD);
-	fill_triangle(frame, left_horizon_x, y_horizon, right_horizon_x, y_horizon, road_bottom_right, py1, COL_ROAD);
+
+	// TODO: This section is static, and not much logic for moving, need to implement logic eventually to allow it to shift perspective
+	// top triangle
+	fill_triangle(frame, left_horizon_x, y_horizon, right_horizon_x, y_horizon, px1, py1, COL_ROAD);
+	// middle triangle
+	fill_triangle(frame, left_horizon_x, y_horizon, px0, (py0 + (py1-py0)/2), px1, py1, COL_ROAD);
+	// bottom triangle
+	fill_triangle(frame, px0, (py0 + (py1-py0)/2), px0, py1, px1, py1, COL_ROAD);
 
 	// 5) lane line
-	int xA = px0 + (int)(play_w * 0.47);
-	int yA = y_horizon + 10;
-	int xB = px0 + (int)(play_w * 0.25);
-	int yB = py1;
+	int xA = px0 + (int)(play_w * 0.35);
+	int yA = y_horizon;
+	int xB = px0 + (int)(play_w * 0.15);
+	int yB = py1 - 10;
 
 	for(int i = 0; i < 200; i++){
 		float t = (float)i / 199.0f;
