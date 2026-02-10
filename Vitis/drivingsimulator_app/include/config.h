@@ -52,15 +52,15 @@ static const int GPIO_CH = 1;
  * return: RGB color code
  */
 static inline uint32_t RGB(uint8_t r, uint8_t g, uint8_t b){
-	return ((uint32_t)r << 16 | (uint32_t)g << 8 | (uint32_t)b);
+	return ((uint32_t)b << 16 | (uint32_t)g << 8 | (uint32_t)r);
 }
 
 // colors
 static const uint32_t COL_BLACK = RGB(0, 0, 0);
-static const uint32_t COL_SKY   = RGB(40, 170, 220);
-static const uint32_t COL_GRASS = RGB(0, 200, 0);
-static const uint32_t COL_ROAD  = RGB(120, 120, 120);
+static const uint32_t COL_SKY   = RGB(24, 178, 235);
+static const uint32_t COL_GRASS = RGB(0, 204, 0);
+static const uint32_t COL_ROAD  = RGB(127, 127, 127);
 static const uint32_t COL_WHITE = RGB(255, 255, 255);
-static const uint32_t COL_ARROW = RGB(0, 255, 0);
+static const uint32_t COL_ARROW = RGB(0, 140, 0);
 
 #endif
