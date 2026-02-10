@@ -24,8 +24,8 @@ static const uint32_t BTN_CENTRE_MASK = 0x01; // btn1
 static const uint32_t DEBOUNCE_DEFAULT = 10;
 
 // PB1/PB2 are on PS (MIO pins), not AXI GPIO
-static const uint PB1_MIO_PIN = 50; // reset
-static const uint PB2_MIO_PIN = 51; // pause
+static const uint32_t PB1_MIO_PIN = 50; // reset
+static const uint32_t PB2_MIO_PIN = 51; // pause
 
 // Number of bars (from milestone 0)
 static const int NUM_BARS = 5;
@@ -40,12 +40,27 @@ static const int GPIO_CH = 1;
 #define TIMER_INTR_ID XPAR_FABRIC_AXI_TIMER_0_INTERRUPT_INTR
 #define GPIO_INTR_ID XPAR_FABRIC_AXI_GPIO_0_IP2INTC_IRPT_INTR
 
+/*
+ * Takes red, green and blue values and converts it into a RGB color code
+ * Desired format: 0x00RRGGBB
+ * Source: https://www.w3schools.com/html/html_colors_hex.asp
+ *
+ * int r: Red value
+ * int g: Green value
+ * int b: Blue value
+ *
+ * return: RGB color code
+ */
+static inline uint32_t RGB(uint8_t r, uint8_t g, uint8_t b){
+	return ((uint32_t)r << 16 | (uint32_t)g << 8 | (uint32_t)b);
+}
+
 // colors
-const uint32_t COL_BLACK = RGB(0, 0, 0);
-const uint32_t COL_SKY   = RGB(40, 170, 220);
-const uint32_t COL_GRASS = RGB(0, 200, 0);
-const uint32_t COL_ROAD  = RGB(120, 120, 120);
-const uint32_t COL_WHITE = RGB(255, 255, 255);
-const uint32_t COL_ARROW = RGB(0, 255, 0);
+static const uint32_t COL_BLACK = RGB(0, 0, 0);
+static const uint32_t COL_SKY   = RGB(40, 170, 220);
+static const uint32_t COL_GRASS = RGB(0, 200, 0);
+static const uint32_t COL_ROAD  = RGB(120, 120, 120);
+static const uint32_t COL_WHITE = RGB(255, 255, 255);
+static const uint32_t COL_ARROW = RGB(0, 255, 0);
 
 #endif

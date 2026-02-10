@@ -23,10 +23,8 @@
 #include "video.h"
 #include "game.h"
 
-
-volatile bool TIMER_INTR_FLG;
-XScuGic InterruptController; /* Instance of the Interrupt Controller */
-static XScuGic_Config *GicConfig;/* The configuration parameters of thecontroller */
+//XScuGic InterruptController; /* Instance of the Interrupt Controller */
+//static XScuGic_Config *GicConfig;/* The configuration parameters of thecontroller */
 int NUM_BYTES_BUFFER = 5242880;
 
 int main()
@@ -40,10 +38,6 @@ int main()
 
 
 	XTmrCtr_Initialize(&TimerInstancePtr,XPAR_AXI_TIMER_0_DEVICE_ID);
-
-	XTmrCtr_SetHandler(&TimerInstancePtr,
-	(XTmrCtr_Handler)Timer_InterruptHandler,
-	&TimerInstancePtr);
 
 	//Reset Values
 	XTmrCtr_SetResetValue(&TimerInstancePtr,
@@ -72,18 +66,18 @@ int main()
 
 	while(1) {
 		XTmrCtr_Start(&TimerInstancePtr,0);
-		while(TIMER_INTR_FLG == false){
-		}
-
+		while(!TIMER_INTR_FLG){}
 		TIMER_INTR_FLG = false;
 
 		input_poll_ps_buttons();
-
 		uint32_t event = input_consume_events();
 
-		game_step(frame, ev);
 
-		Xil_DCacheFlushRange((UINTPTR)frame, (UINTPTR)(W * H * sizeof(uint32_t)));
+		if(event){
+			game_step(frame, event);
+			Xil_DCacheFlushRange((UINTPTR)frame, (UINTPTR)(W * H * sizeof(uint32_t)));
+		}
+
 	}
 }
 
