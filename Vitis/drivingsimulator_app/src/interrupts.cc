@@ -53,9 +53,7 @@ int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
 int Interrupt_Init(
 		u16 ScuGicDeviceId,
 		XTmrCtr *TimerInstancePtr,
-		XGpio *GpioPtr,
-		u16 TimerIntrId,
-		u16 GpioIntrId
+		XGpio *GpioPtr
 ){
 	int Status;
 
