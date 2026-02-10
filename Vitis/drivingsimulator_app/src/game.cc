@@ -18,7 +18,7 @@ static int g_main_menu_sel = 0;
 static int g_pause_menu_sel = 0;
 
 // if user quits at menu, show black screen and halt program
-static bool g_quit_request = false;
+static bool g_quit_requested = false;
 
 /**
  * ========================
@@ -148,7 +148,7 @@ void game_step(uint32_t* frame, uint32_t events){
 			}
 		}
 
-		render_main_menu(frame, g_main_menu_sel)
+		render_main_menu(frame, g_main_menu_sel);
 	}break;
 
 	case STATE_GAME_STILL: {
@@ -165,6 +165,7 @@ void game_step(uint32_t* frame, uint32_t events){
 	case STATE_PAUSED: {
 		// render game still first
 		render_game_still(frame);
+
 
 		if(up || down){
 			g_pause_menu_sel = 1 - g_pause_menu_sel;
@@ -190,6 +191,8 @@ void game_step(uint32_t* frame, uint32_t events){
 				return;
 			}
 		}
+
+		render_pause_overlay(frame, g_pause_menu_sel);
 	}break;
 
 	default: // safety fallback

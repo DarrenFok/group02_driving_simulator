@@ -7,6 +7,8 @@
 #ifndef INPUT_H
 #define INPUT_H
 
+#include <stdint.h>
+
 enum EventBits : uint32_t{
 	// Directional inputs
 	EV_LEFT = (1u << 0),
@@ -28,7 +30,7 @@ void input_tick();
 
 void input_poll_ps_buttons(); // Poll PB1/PB2 buttons once per tick
 
-uint32_t input_consume_event(); // main loop will read event and clear
+uint32_t input_consume_events(); // main loop will read event and clear
 
 // called by GPIO ISR
 void input_on_buttons(uint32_t buttons);

@@ -9,21 +9,6 @@
 
 #include <stdint.h>
 
-/*
- * Takes red, green and blue values and converts it into a RGB color code
- * Desired format: 0x00RRGGBB
- * Source: https://www.w3schools.com/html/html_colors_hex.asp
- *
- * int r: Red value
- * int g: Green value
- * int b: Blue value
- *
- * return: RGB color code
- */
-static inline uint32_t RGB(uint8_t r, uint8_t g, uint8_t b){
-	return ((uint32_t)r << 16 | (uint32_t)g << 8 | (uint32_t)b);
-}
-
 // fill entire screen with one color
 void fill_screen(uint32_t* frame, uint32_t color);
 

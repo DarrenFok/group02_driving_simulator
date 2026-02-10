@@ -142,7 +142,7 @@ static const uint32_t test_palette[5] = {
 };
 
 const uint32_t* get_test_palette(){
-	return test_pallette;
+	return test_palette;
 }
 
 
@@ -261,7 +261,7 @@ void render_game_still(uint32_t* frame){
 
 	// 3) grass triangles
 	fill_triangle(frame, px0, y_horizon, px0, py1, left_horizon_x, y_horizon, COL_GRASS);
-	fill triangle(frame, right_horizon_x, y_horizon, px1, py1, px1, y_horizon, COL_GRASS);
+	fill_triangle(frame, right_horizon_x, y_horizon, px1, py1, px1, y_horizon, COL_GRASS);
 
 	// 4) road trapezoid
 	int road_bottom_left = px0 + (int)(play_w * 0.05);
