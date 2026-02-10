@@ -20,6 +20,8 @@
 #include "config.h"
 #include "input.h"
 #include "interrupts.h"
+#include "video.h"
+#include "game.h"
 
 
 volatile bool TIMER_INTR_FLG;
@@ -31,6 +33,9 @@ int main()
 {
 	XTmrCtr TimerInstancePtr;
 	XGpio Gpio;
+
+	input_init();
+	game_init();
 	//-----------Setup Timer Interrupt---------------------------------------
 
 
@@ -62,15 +67,8 @@ int main()
 
 	uint32_t* frame = (uint32_t*)0x00900000;
 
-	// state variables
-	int color_shift = 0; // which way colors will be rotated
-
-	// initial draw
-	render_vertical_lines(frame, color_shift , palette, 5);
-	Xil_DCacheFlushRange((UINTPTR)frame, W*H*sizeof(uint32_t)); // flush cache to prevent artifacts
-
-	uint32_t btns = XGpio_DiscreteRead(&Gpio, 1);
-			printf("Buttons raw = 0x%08X\n", btns);
+	game_step(frame, 0);
+	Xil_DCacheFlushRange((UINTPTR)frame, (UINTPTR)(W * H * sizeof(uint32_t)));
 
 	while(1) {
 		XTmrCtr_Start(&TimerInstancePtr,0);
@@ -82,18 +80,10 @@ int main()
 		input_poll_ps_buttons();
 
 		uint32_t event = input_consume_events();
-		if(event){
-			events = 0;
-			if(event & (1u << 0)){
-				color_shift = (color_shift - 1) % 5; // shift left
-			}
-			if(event & (1u << 1)){
-				color_shift = (color_shift + 1) % 5;
-			}
-			render_vertical_lines(frame, color_shift, palette, 5);
-			Xil_DCacheFlushRange((UINTPTR)frame, W*H*sizeof(uint32_t));
 
-		}
+		game_step(frame, ev);
+
+		Xil_DCacheFlushRange((UINTPTR)frame, (UINTPTR)(W * H * sizeof(uint32_t)));
 	}
 }
 
