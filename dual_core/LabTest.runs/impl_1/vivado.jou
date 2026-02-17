@@ -1,0 +1,12 @@
+#-----------------------------------------------------------
+# Vivado v2020.2 (64-bit)
+# SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
+# IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
+# Start of session at: Wed Feb 11 15:45:55 2026
+# Process ID: 28008
+# Current directory: C:/ENSC452/dual_core/LabTest.runs/impl_1
+# Command line: vivado.exe -log LabTest_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source LabTest_wrapper.tcl -notrace
+# Log file: C:/ENSC452/dual_core/LabTest.runs/impl_1/LabTest_wrapper.vdi
+# Journal file: C:/ENSC452/dual_core/LabTest.runs/impl_1\vivado.jou
+#-----------------------------------------------------------
+source LabTest_wrapper.tcl -notrace
