@@ -1,0 +1,14 @@
+verilog xil_defaultlib --include "C:/Xilinx/Vivado/2020.2/data/xilinx_vip/include" --include "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/ec67/hdl" --include "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/34f8/hdl" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ip/LabTest_processing_system7_0_0/sim/LabTest_processing_system7_0_0.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xbar_0/sim/LabTest_xbar_0.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xbar_1/sim/LabTest_xbar_1.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_pc_0/sim/LabTest_auto_pc_0.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_us_0/sim/LabTest_auto_us_0.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_us_1/sim/LabTest_auto_us_1.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_us_2/sim/LabTest_auto_us_2.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_pc_1/sim/LabTest_auto_pc_1.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/sim/LabTest.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+nosort
