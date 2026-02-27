@@ -9,10 +9,19 @@
 #include "xgpiops.h"
 #include "xstatus.h"
 #include "xparameters.h"
+#include "xil_printf.h"
 
 static volatile uint32_t events = 0;
 static volatile uint32_t prev_button_state;
-static volatile uint32_t debounce_ticks;
+static volatile uint32_t btn_debounce_ticks;
+static volatile uint32_t prev_sw_state;
+static volatile uint32_t sw_debounce_ticks;
+static volatile bool left_armed = false;
+static volatile bool right_armed = false;
+static volatile bool steer_left_down = false;
+static volatile bool steer_right_down = false;
+static volatile bool left_cancelled = false;
+static volatile bool right_cancelled = false;
 
 // PS state variables
 static XGpioPs PsGpio;
@@ -42,15 +51,29 @@ static void ps_gpio_init_once(){
 	ps_ok = 1; // lets us know ps init was done
 }
 
+bool input_left_blinker_armed(){ return left_armed; }
+bool input_right_blinker_armed(){ return right_armed;}
+
 void input_init(){
 	events = 0;
 	prev_button_state = 0;
-	debounce_ticks = 0;
+	btn_debounce_ticks = 0;
+	prev_sw_state = 0;
+	sw_debounce_ticks = 0;
+	left_armed = false;
+	right_armed = false;
+	steer_left_down = false;
+	steer_right_down = false;
+	left_cancelled = false;
+	right_cancelled = false;
 }
 
 void input_tick(){
-	if(debounce_ticks > 0){
-		debounce_ticks--;
+	if(btn_debounce_ticks > 0){
+		btn_debounce_ticks--;
+	}
+	if(sw_debounce_ticks > 0){
+		sw_debounce_ticks--;
 	}
 }
 
@@ -61,7 +84,10 @@ uint32_t input_consume_events(){
 }
 
 void input_on_buttons(uint32_t buttons){
-	if(debounce_ticks != 0){ // passthrough old value
+	steer_left_down = (buttons & BTN_LEFT_MASK) != 0;
+	steer_right_down = (buttons & BTN_RIGHT_MASK) != 0;
+
+	if(btn_debounce_ticks != 0){ // passthrough old value
 		prev_button_state = buttons;
 		return;
 	}
@@ -70,31 +96,46 @@ void input_on_buttons(uint32_t buttons){
 
 	if(rising & BTN_LEFT_MASK){
 		events |= EV_LEFT;
-		debounce_ticks = DEBOUNCE_DEFAULT;
+		btn_debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 
 	if(rising & BTN_RIGHT_MASK){
 		events |= EV_RIGHT;
-		debounce_ticks = DEBOUNCE_DEFAULT;
+		btn_debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 
 	if(rising & BTN_UP_MASK){
 		events |= EV_UP;
-		debounce_ticks = DEBOUNCE_DEFAULT;
+		btn_debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 
 	if(rising & BTN_DOWN_MASK){
 		events |= EV_DOWN;
-		debounce_ticks = DEBOUNCE_DEFAULT;
+		btn_debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 
 	if(rising & BTN_CENTRE_MASK){
 		events |= EV_CONFIRM;
-		debounce_ticks = DEBOUNCE_DEFAULT;
+		btn_debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 
 	prev_button_state = buttons;
 
+}
+
+void input_on_switches(uint32_t sw){
+    bool sw_left_on  = (sw & SW_LEFT_MASK) != 0;
+    bool sw_right_on = (sw & SW_RIGHT_MASK) != 0;
+
+    // if user turns the switch OFF, clear the cancelled latch
+    if(!sw_left_on)  left_cancelled  = false;
+    if(!sw_right_on) right_cancelled = false;
+
+    // armed only if switch is ON and not cancelled
+    left_armed  = sw_left_on  && !left_cancelled;
+    right_armed = sw_right_on && !right_cancelled;
+
+    prev_sw_state = sw;
 }
 
 void input_poll_ps_buttons(){
@@ -106,7 +147,7 @@ void input_poll_ps_buttons(){
 	uint32_t now = (pb1 ? 1u : 0u) | (pb2 ? 2u : 0u); // bit 0=PB1, bit 1 = PB2
 
 	// track state but don't generate event
-	if(debounce_ticks != 0){
+	if(btn_debounce_ticks != 0){
 		prev_pb_state = now;
 
 		return;
@@ -116,12 +157,28 @@ void input_poll_ps_buttons(){
 
 	if(rising & 0x1u){
 		events |= EV_RESET;
-		debounce_ticks = DEBOUNCE_DEFAULT;
+		btn_debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 	if(rising & 0x2u){
 		events |= EV_PAUSE;
-		debounce_ticks = DEBOUNCE_DEFAULT;
+		btn_debounce_ticks = DEBOUNCE_DEFAULT;
 	}
 
 	prev_pb_state = now;
+}
+
+SteerDir input_get_steer_dir(void){
+	if(steer_left_down && !steer_right_down) return STEER_LEFT;
+	if(steer_right_down && !steer_left_down) return STEER_RIGHT;
+	return STEER_STRAIGHT;
+}
+
+void input_cancel_left_blinker(void){
+    left_cancelled = true;
+    left_armed = false;
+}
+
+void input_cancel_right_blinker(void){
+    right_cancelled = true;
+    right_armed = false;
 }
