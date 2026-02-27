@@ -23,14 +23,18 @@
 #include "video.h"
 #include "game.h"
 
+#include "xil_printf.h"
+
 //XScuGic InterruptController; /* Instance of the Interrupt Controller */
 //static XScuGic_Config *GicConfig;/* The configuration parameters of thecontroller */
 int NUM_BYTES_BUFFER = 5242880;
 
+XGpio Gpio;
+XGpio Gpio_1; // GPIO block containing LEDs
+
 int main()
 {
 	XTmrCtr TimerInstancePtr;
-	XGpio Gpio;
 
 	input_init();
 	game_init();
@@ -51,10 +55,17 @@ int main()
 
 	// GPIO initialization
 	XGpio_Initialize(&Gpio, XPAR_AXI_GPIO_0_DEVICE_ID);
-	XGpio_SetDataDirection(&Gpio, GPIO_CH, 0xFFFFFFFF);
+	XGpio_Initialize(&Gpio_1, XPAR_AXI_GPIO_1_DEVICE_ID);
+//	int isDual = Gpio.IsDual;
 
-	XGpio_InterruptClear(&Gpio, XGPIO_IR_CH1_MASK);
-	XGpio_InterruptEnable(&Gpio, XGPIO_IR_CH1_MASK);
+	XGpio_SetDataDirection(&Gpio, GPIO_BTN_CH, 0xFFFFFFFF);
+	XGpio_SetDataDirection(&Gpio, GPIO_SW_CH, 0xFFFFFFFF);
+	XGpio_SetDataDirection(&Gpio, GPIO_1_LED_CH, 0x00000000);
+
+	XGpio_DiscreteWrite(&Gpio_1, GPIO_1_LED_CH, 0x00);
+	XGpio_InterruptDisable(&Gpio, XGPIO_IR_MASK);
+	XGpio_InterruptClear(&Gpio, XGPIO_IR_MASK);
+	XGpio_InterruptEnable(&Gpio, XGPIO_IR_CH1_MASK | XGPIO_IR_CH2_MASK);
 	XGpio_InterruptGlobalEnable(&Gpio);
 
 	Interrupt_Init(XPAR_PS7_SCUGIC_0_DEVICE_ID,&TimerInstancePtr, &Gpio);
@@ -62,7 +73,7 @@ int main()
 	uint32_t* frame = (uint32_t*)0x00900000;
 
 	game_step(frame, 0);
-	Xil_DCacheFlushRange((UINTPTR)frame, (UINTPTR)(W * H * sizeof(uint32_t)));
+	Xil_DCacheFlushRange((UINTPTR)frame, (W * H * sizeof(uint32_t)));
 
 	while(1) {
 		XTmrCtr_Start(&TimerInstancePtr,0);
@@ -72,11 +83,11 @@ int main()
 		input_poll_ps_buttons();
 		uint32_t event = input_consume_events();
 
-
-		if(event){
-			game_step(frame, event);
-			Xil_DCacheFlushRange((UINTPTR)frame, (UINTPTR)(W * H * sizeof(uint32_t)));
+		bool drew = game_step(frame, event);
+		if(drew){
+			Xil_DCacheFlushRange((UINTPTR)frame, (W * H * sizeof(uint32_t)));
 		}
+
 
 	}
 }

@@ -31,6 +31,8 @@ const uint32_t* get_test_palette();
 void fill_triangle(uint32_t* frame, int x0, int y0, int x1, int y1, int x2, int y2, uint32_t color);
 
 // background render function to put it all together
+void render_game_border(uint32_t* frame);
 void render_game_still(uint32_t* frame);
+void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis);
 
 #endif

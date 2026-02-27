@@ -9,11 +9,53 @@
 
 #include <algorithm>    // std::min/std::max
 
+static const int UI_TOP_H = 90;
+static const int UI_BOT_H = 90;
+static const int MARGIN_X = 70;
+
 /**
  * ================
  * Helper Functions
  * ================
  */
+
+// playfield rectangle
+static inline void get_playfield_rect(int &px0,int &py0,int &pw,int &ph){
+    px0 = MARGIN_X;
+    int px1 = W - MARGIN_X - 1;
+    py0 = UI_TOP_H;
+    int py1 = H - UI_BOT_H - 1;
+    pw = px1 - px0 + 1;
+    ph = py1 - py0 + 1;
+}
+
+// arrow geometry (same as your render_game_still)
+static const int ARROW_Y  = UI_TOP_H / 2;
+static const int ARROW_H  = 40;
+static const int ARROW_W  = 70;
+static const int ARROW_PAD = 6;
+
+static inline void arrow_left_rect(int &x0,int &y0,int &w,int &h){
+    int minx = 30;
+    int maxx = 30 + ARROW_W + 60;
+    int miny = ARROW_Y - ARROW_H;
+    int maxy = ARROW_Y + ARROW_H;
+    x0 = minx - ARROW_PAD;
+    y0 = miny - ARROW_PAD;
+    w  = (maxx - minx + 1) + 2*ARROW_PAD;
+    h  = (maxy - miny + 1) + 2*ARROW_PAD;
+}
+
+static inline void arrow_right_rect(int &x0,int &y0,int &w,int &h){
+    int minx = W - 30 - ARROW_W - 60;
+    int maxx = W - 30;
+    int miny = ARROW_Y - ARROW_H;
+    int maxy = ARROW_Y + ARROW_H;
+    x0 = minx - ARROW_PAD;
+    y0 = miny - ARROW_PAD;
+    w  = (maxx - minx + 1) + 2*ARROW_PAD;
+    h  = (maxy - miny + 1) + 2*ARROW_PAD;
+}
 
 static inline void swap_int(int &a, int &b){
 	int t = a;
@@ -228,81 +270,142 @@ void fill_triangle(uint32_t* frame, int x0, int y0, int x1, int y1, int x2, int 
 	}
 }
 
+void render_game_border(uint32_t* frame){
+    // Entire screen black (HUD bars + outside frame)
+    fill_screen(frame, COL_BLACK);
+
+    // Draw border around playfield
+    int px0, py0, pw, ph;
+    get_playfield_rect(px0, py0, pw, ph);
+    draw_border(frame, px0, py0, pw, ph, 2, RGB(10,10,10));
+
+    // HUD text will go here later
+}
+
 /**
  * Render game still, including UI, blinker arrows, grass, road and sky
  */
 void render_game_still(uint32_t* frame){
-	// 1) fill screen entirely with black (UI border)
-	fill_screen(frame, COL_BLACK);
+    int px0, py0, play_w, play_h;
+    get_playfield_rect(px0, py0, play_w, play_h);
 
-	const int UI_TOP_H = 90;
-	const int UI_BOT_H = 90;
-	const int MARGIN_X = 70;
+    // sky
+    int sky_h = play_h / 6;
+    draw_rect(frame, px0, py0, play_w, sky_h, COL_SKY);
 
-	// Playfield bounds
-	const int px0 = MARGIN_X;
-	const int px1 = W - MARGIN_X - 1;
-	const int py0 = UI_TOP_H;
-	const int py1 = H - UI_BOT_H - 1;
+    int y_horizon = py0 + sky_h;
 
-	const int play_w = px1 - px0 + 1;
-	const int play_h = py1 - py0 + 1;
+    int left_horizon_x  = px0 + (int)(play_w * 0.18);
+    int right_horizon_x = px0 + (int)(play_w * 0.65);
+    int py1 = py0 + play_h - 1;
 
-	// 2) blue sky strip
-	int sky_h = play_h / 6;
-	draw_rect(frame, px0, py0, play_w, sky_h, COL_SKY);
+    // grass
+    fill_triangle(frame, px0, y_horizon,
+                        px0, (py0 + (py1 - py0)/2),
+                        left_horizon_x, y_horizon, COL_GRASS);
 
-	// horizontal black line dividing sky and grass/road
-	int y_horizon = py0 + sky_h;
+    fill_triangle(frame, right_horizon_x, y_horizon,
+                        px0 + play_w - 1, py1,
+                        px0 + play_w - 1, y_horizon, COL_GRASS);
 
-	// road perspective points
-	int left_horizon_x = px0 + (int)(play_w * 0.18);
-	int right_horizon_x = px0 + (int)(play_w * 0.65);
+    // road
+    fill_triangle(frame, left_horizon_x, y_horizon,
+                        right_horizon_x, y_horizon,
+                        px0 + play_w - 1, py1, COL_ROAD);
 
-	// 3) grass triangles
-	fill_triangle(frame, px0, y_horizon, px0, (py0 + (py1-py0)/2), left_horizon_x, y_horizon, COL_GRASS);
-	fill_triangle(frame, right_horizon_x, y_horizon, px1, py1, px1, y_horizon, COL_GRASS);
+    fill_triangle(frame, left_horizon_x, y_horizon,
+                        px0, (py0 + (py1-py0)/2),
+                        px0 + play_w - 1, py1, COL_ROAD);
 
-	// 4) road trapezoid
-//	int road_bottom_left = px0 + (int)(play_w * 0.05);
-//	int road_bottom_right = px0 + (int)(play_w * 0.95);
+    fill_triangle(frame, px0, (py0 + (py1-py0)/2),
+                        px0, py1,
+                        px0 + play_w - 1, py1, COL_ROAD);
 
+    // lane line (same as your code)
+    int xA = px0 + (int)(play_w * 0.35);
+    int yA = y_horizon;
+    int xB = px0 + (int)(play_w * 0.15);
+    int yB = py1 - 10;
 
-	// TODO: This section is static, and not much logic for moving, need to implement logic eventually to allow it to shift perspective
-	// top triangle
-	fill_triangle(frame, left_horizon_x, y_horizon, right_horizon_x, y_horizon, px1, py1, COL_ROAD);
-	// middle triangle
-	fill_triangle(frame, left_horizon_x, y_horizon, px0, (py0 + (py1-py0)/2), px1, py1, COL_ROAD);
-	// bottom triangle
-	fill_triangle(frame, px0, (py0 + (py1-py0)/2), px0, py1, px1, py1, COL_ROAD);
+    for(int i = 0; i < 200; i++){
+        float t = (float)i / 199.0f;
+        int x = (int)(xA + t*(xB - xA));
+        int y = (int)(yA + t*(yB - yA));
+        draw_rect(frame, x, y, 3, 10, COL_WHITE);
+    }
+}
 
-	// 5) lane line
-	int xA = px0 + (int)(play_w * 0.35);
-	int yA = y_horizon;
-	int xB = px0 + (int)(play_w * 0.15);
-	int yB = py1 - 10;
+void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
+{
+    // These match your render_game_still() arrow geometry
+    const int UI_TOP_H = 90;
+    const int ay = UI_TOP_H / 2;
+    const int arrow_h = 40;
+    const int arrow_w = 70;
 
-	for(int i = 0; i < 200; i++){
-		float t = (float)i / 199.0f;
-		int x = (int)(xA + t *(xB - xA));
-		int y = (int)(yA + t *(yB - yA));
+    // A little padding so we fully clear the arrow drawings
+    const int pad = 6;
 
-		draw_rect(frame, x, y, 3, 10, COL_WHITE);
-	}
+    // ---------
+    // Clear LEFT arrow region back to HUD background (black)
+    // Left arrow spans roughly:
+    // x: [30 .. 30+arrow_w+60], y: [ay-arrow_h .. ay+arrow_h]
+    // ---------
+    {
+        const int x0 = 30 - pad;
+        const int y0 = (ay - arrow_h) - pad;
+        const int w  = (arrow_w + 60) + 2*pad;
+        const int h  = (2*arrow_h) + 2*pad + 1;
+        draw_rect(frame, x0, y0, w, h, COL_BLACK);
+    }
 
-	// 6) blinker arrows
-	int ay = UI_TOP_H / 2;
-	int arrow_h = 40;
-	int arrow_w = 70;
+    // ---------
+    // Clear RIGHT arrow region back to HUD background (black)
+    // Right arrow spans roughly:
+    // x: [W-30-arrow_w-60 .. W-30], y: [ay-arrow_h .. ay+arrow_h]
+    // ---------
+    {
+        const int x0 = (W - 30 - arrow_w - 60) - pad;
+        const int y0 = (ay - arrow_h) - pad;
+        const int w  = (arrow_w + 60) + 2*pad;
+        const int h  = (2*arrow_h) + 2*pad + 1;
+        draw_rect(frame, x0, y0, w, h, COL_BLACK);
+    }
 
-	// left arrow
-	fill_triangle(frame, 30, ay, 30+arrow_w, ay-arrow_h, 30+arrow_w, ay+arrow_h, COL_ARROW);
-	draw_rect(frame, 30+arrow_w, ay-12, 60, 24, COL_ARROW);
+    // ---------
+    // Draw arrows if visible
+    // ---------
+    if(left_vis){
+        // left arrow head
+        fill_triangle(frame,
+            30, ay,
+            30 + arrow_w, ay - arrow_h,
+            30 + arrow_w, ay + arrow_h,
+            COL_ARROW);
 
-	// right arrow
-	fill_triangle(frame, W-30, ay, W-30-arrow_w, ay-arrow_h, W-30-arrow_w, ay+arrow_h, COL_ARROW);
-	draw_rect(frame, W-30-arrow_w-60, ay-12, 60, 24, COL_ARROW);
+        // left arrow tail
+        draw_rect(frame,
+            30 + arrow_w,
+            ay - 12,
+            60,
+            24,
+            COL_ARROW);
+    }
 
-	// 7) draw border around playfield
-	draw_border(frame, px0, py0, play_w, play_h, 2, RGB(10,10,10));
+    if(right_vis){
+        // right arrow head
+        fill_triangle(frame,
+            W - 30, ay,
+            W - 30 - arrow_w, ay - arrow_h,
+            W - 30 - arrow_w, ay + arrow_h,
+            COL_ARROW);
+
+        // right arrow tail
+        draw_rect(frame,
+            W - 30 - arrow_w - 60,
+            ay - 12,
+            60,
+            24,
+            COL_ARROW);
+    }
 }

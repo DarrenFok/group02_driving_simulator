@@ -33,12 +33,18 @@ void GPIO_Button_InterruptHandler(void *CallbackRef){
 
 	uint32_t status = XGpio_InterruptGetStatus(GpioPtr);
 
-	// check if CH1 caused interrupt, if not then ignore
+	// check if CH1 (buttons) caused interrupt, if not then ignore
 	if(status & XGPIO_IR_CH1_MASK){
-		uint32_t buttons = XGpio_DiscreteRead(GpioPtr, GPIO_CH); // read current button state
+		uint32_t buttons = XGpio_DiscreteRead(GpioPtr, GPIO_BTN_CH); // read current button state
 
 		// input_on_buttons function
 		input_on_buttons(buttons);
+	}
+
+	// check if CH2 (switches) caused interrupt, if not then ignore
+	if(status & XGPIO_IR_CH2_MASK){
+		uint32_t sw = XGpio_DiscreteRead(GpioPtr, GPIO_SW_CH);
+		input_on_switches(sw);
 	}
 
 	XGpio_InterruptClear(GpioPtr, status); // clear interrupt to prep for next interrupt fire
@@ -107,6 +113,17 @@ int Interrupt_Init(
 	XScuGic_Enable(&InterruptController, GPIO_INTR_ID);
 	// set gpio interrupt priority
 	XScuGic_SetPriorityTriggerType(&InterruptController, GPIO_INTR_ID, 0xA0, 3);
+
+	// enable AXI GPIO interrupts for both channels
+	// disable both, then clear any pending
+	XGpio_InterruptDisable(GpioPtr, XGPIO_IR_MASK);
+	XGpio_InterruptClear(GpioPtr, XGPIO_IR_MASK);
+
+	// enable both channels
+	XGpio_InterruptEnable(GpioPtr, XGPIO_IR_CH1_MASK | XGPIO_IR_CH2_MASK);
+
+	// global enable
+	XGpio_InterruptGlobalEnable(GpioPtr);
 
 	return XST_SUCCESS;
 }
