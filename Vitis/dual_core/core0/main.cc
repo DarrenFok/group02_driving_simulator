@@ -30,6 +30,7 @@
 #define sev() __asm__("sev")
 #define ARM1_STARTADR 0xFFFFFFF0
 #define ARM1_BASEADDR 0x10080000
+#define LFSR_ADDR 0x43C10000
 #define COMM_VAL (*(volatile unsigned long *)(0xFFFF0000))
 
 //XScuGic InterruptController; /* Instance of the Interrupt Controller */
@@ -38,6 +39,17 @@ int NUM_BYTES_BUFFER = 5242880;
 
 int main()
 {
+// ---------------------------------------------------------------------------------------------
+//								LFSR - Random Number Generator
+//	---------------------------------------------------------------------------------------------
+
+
+//	for (int i = 0; i < 1000; i++) {
+//		int random_number = Xil_In32(LFSR_ADDR);
+//		xil_printf("random number: %d\r\n", random_number);
+//	}
+
+// ---------------------------------------------------------------------------------------------
 
 	XTmrCtr TimerInstancePtr;
 	XGpio Gpio;
