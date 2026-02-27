@@ -39,6 +39,7 @@ static bool g_menu_dirty = true;
 static bool g_still_dirty_border = true;
 static bool g_still_dirty_game_still = true;
 static bool g_still_dirty_hud = true;
+static bool g_pause_dirty = true;
 
 /**
  * ===============
@@ -223,6 +224,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 		g_pause_menu_sel = 0;
 		g_quit_requested = false;
 		g_menu_dirty = true;
+		g_pause_dirty = true;
 		render_main_menu(frame, g_main_menu_sel);
 		drew = true;
 		return drew;
@@ -307,20 +309,24 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_state = STATE_PAUSED;
 			g_pause_menu_sel = 0;
 			g_game_to_pause = true;
-			render_pause_overlay(frame, g_pause_menu_sel);
-			g_game_to_pause = false;
-			drew = true;
-			return true;
+//			render_pause_overlay(frame, g_pause_menu_sel);
+//			g_game_to_pause = false;
+//			drew = true;
+			g_pause_dirty = true;
+			return false;
 		}
 	}break;
 
 	case STATE_PAUSED: {
-		if(g_game_to_pause){ // only re-render game still if going from game still to pause
-			render_game_still(frame);
-		}
+		bool changed = false;
+
+//		if(g_game_to_pause){ // only re-render game still if going from game still to pause
+//			render_game_still(frame);
+//		}
 
 		if(up || down){
 			g_pause_menu_sel = 1 - g_pause_menu_sel;
+			changed = true;
 		}
 
 		if(pause){ // if pause, then treat as toggle and go back to game still
@@ -328,8 +334,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_still_dirty_border = true;
 			g_still_dirty_game_still = true;
 			g_still_dirty_hud = true;
-			render_game_still(frame);
-			return true;
+			return false;
 		}
 
 		if(confirm){
@@ -350,8 +355,14 @@ bool game_step(uint32_t* frame, uint32_t events){
 				return true;
 			}
 		}
+
+	if(changed || g_pause_dirty){
 		render_pause_overlay(frame, g_pause_menu_sel);
 		g_game_to_pause = false;
+		g_pause_dirty = false;
+		drew = true;
+	}
+
 	}break;
 
 	default: // safety fallback
