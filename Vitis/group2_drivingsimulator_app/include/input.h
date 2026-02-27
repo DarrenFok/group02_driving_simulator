@@ -25,6 +25,12 @@ enum EventBits : uint32_t{
 	EV_PAUSE = (1u << 6)
 };
 
+typedef enum{
+	STEER_STRAIGHT = 0,
+	STEER_LEFT,
+	STEER_RIGHT
+} SteerDir;
+
 bool input_left_blinker_armed();
 bool input_right_blinker_armed();
 
@@ -40,5 +46,10 @@ uint32_t input_consume_events(); // main loop will read event and clear
 void input_on_buttons(uint32_t buttons);
 
 void input_on_switches(uint32_t sw);
+
+SteerDir input_get_steer_dir(void);
+
+void input_cancel_left_blinker(void);
+void input_cancel_right_blinker(void);
 
 #endif

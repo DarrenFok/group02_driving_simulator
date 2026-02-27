@@ -18,6 +18,10 @@ static volatile uint32_t prev_sw_state;
 static volatile uint32_t sw_debounce_ticks;
 static volatile bool left_armed = false;
 static volatile bool right_armed = false;
+static volatile bool steer_left_down = false;
+static volatile bool steer_right_down = false;
+static volatile bool left_cancelled = false;
+static volatile bool right_cancelled = false;
 
 // PS state variables
 static XGpioPs PsGpio;
@@ -58,6 +62,10 @@ void input_init(){
 	sw_debounce_ticks = 0;
 	left_armed = false;
 	right_armed = false;
+	steer_left_down = false;
+	steer_right_down = false;
+	left_cancelled = false;
+	right_cancelled = false;
 }
 
 void input_tick(){
@@ -76,6 +84,9 @@ uint32_t input_consume_events(){
 }
 
 void input_on_buttons(uint32_t buttons){
+	steer_left_down = (buttons & BTN_LEFT_MASK) != 0;
+	steer_right_down = (buttons & BTN_RIGHT_MASK) != 0;
+
 	if(btn_debounce_ticks != 0){ // passthrough old value
 		prev_button_state = buttons;
 		return;
@@ -113,10 +124,18 @@ void input_on_buttons(uint32_t buttons){
 }
 
 void input_on_switches(uint32_t sw){
-	left_armed = (sw & SW_LEFT_MASK) != 0;
-	right_armed = (sw & SW_RIGHT_MASK) != 0;
+    bool sw_left_on  = (sw & SW_LEFT_MASK) != 0;
+    bool sw_right_on = (sw & SW_RIGHT_MASK) != 0;
 
-	prev_sw_state = sw;
+    // if user turns the switch OFF, clear the cancelled latch
+    if(!sw_left_on)  left_cancelled  = false;
+    if(!sw_right_on) right_cancelled = false;
+
+    // armed only if switch is ON and not cancelled
+    left_armed  = sw_left_on  && !left_cancelled;
+    right_armed = sw_right_on && !right_cancelled;
+
+    prev_sw_state = sw;
 }
 
 void input_poll_ps_buttons(){
@@ -146,4 +165,20 @@ void input_poll_ps_buttons(){
 	}
 
 	prev_pb_state = now;
+}
+
+SteerDir input_get_steer_dir(void){
+	if(steer_left_down && !steer_right_down) return STEER_LEFT;
+	if(steer_right_down && !steer_left_down) return STEER_RIGHT;
+	return STEER_STRAIGHT;
+}
+
+void input_cancel_left_blinker(void){
+    left_cancelled = true;
+    left_armed = false;
+}
+
+void input_cancel_right_blinker(void){
+    right_cancelled = true;
+    right_armed = false;
 }
