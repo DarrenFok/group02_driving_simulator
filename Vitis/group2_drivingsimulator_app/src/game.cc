@@ -41,6 +41,17 @@ static bool g_still_dirty_game_still = true;
 static bool g_still_dirty_hud = true;
 static bool g_pause_dirty = true;
 
+//static SteerDir g_last_steer = STEER_STRAIGHT;
+
+// steering position: negative = left, positive = right
+static int g_steer_pos = 0;
+
+// tune these
+static const int STEER_MAX = 30;          // clamp
+static const int STEER_STEP = 2;          // per tick while held
+static const int STEER_RETURN_STEP = 1;   // per tick toward 0 when straight
+static const int CANCEL_OPPOSITE_THRESH = 18; // how "far" opposite needed
+
 /**
  * ===============
  * Blinker Helpers
@@ -239,6 +250,33 @@ bool game_step(uint32_t* frame, uint32_t events){
 	const bool down = (events & EV_DOWN) != 0;
 	const bool confirm = (events & EV_CONFIRM) != 0;
 	const bool pause = (events & EV_PAUSE) != 0;
+
+	if(g_state == STATE_GAME_STILL){
+		SteerDir sd = input_get_steer_dir();
+
+		if(sd == STEER_LEFT){
+			g_steer_pos -= STEER_STEP;
+		}
+		else if(sd == STEER_RIGHT){
+			g_steer_pos += STEER_STEP;
+		}
+		else {
+			// return toward center when no steering held
+			if(g_steer_pos > 0) g_steer_pos -= STEER_RETURN_STEP;
+			else if(g_steer_pos < 0) g_steer_pos += STEER_RETURN_STEP;
+		}
+
+		// clamp
+		if(g_steer_pos > STEER_MAX) g_steer_pos = STEER_MAX;
+		if(g_steer_pos < -STEER_MAX) g_steer_pos = -STEER_MAX;
+
+		if(input_left_blinker_armed() && g_steer_pos >= CANCEL_OPPOSITE_THRESH){
+			input_cancel_left_blinker();   // latch cancels until switch off then on
+		}
+		if(input_right_blinker_armed() && g_steer_pos <= -CANCEL_OPPOSITE_THRESH){
+			input_cancel_right_blinker();
+		}
+	}
 
 	switch(g_state){
 	case STATE_MAIN_MENU: {

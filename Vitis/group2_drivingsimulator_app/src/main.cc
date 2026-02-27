@@ -31,7 +31,6 @@ int NUM_BYTES_BUFFER = 5242880;
 
 XGpio Gpio;
 XGpio Gpio_1; // GPIO block containing LEDs
-XGpio GpioBuf; // GPIO block for buffer swap
 
 int main()
 {
@@ -57,7 +56,6 @@ int main()
 	// GPIO initialization
 	XGpio_Initialize(&Gpio, XPAR_AXI_GPIO_0_DEVICE_ID);
 	XGpio_Initialize(&Gpio_1, XPAR_AXI_GPIO_1_DEVICE_ID);
-	XGpio_Initialize(&GpioBuf, XPAR_AXI_GPIO_2_DEVICE_ID);
 //	int isDual = Gpio.IsDual;
 
 	XGpio_SetDataDirection(&Gpio, GPIO_BTN_CH, 0xFFFFFFFF);
