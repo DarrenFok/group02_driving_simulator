@@ -37,6 +37,6 @@ void render_game_still(uint32_t* frame);
 void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis);
 
 // draw obstacle
-void draw_obstacle(uint32_t* frame, const ObstacleRect* o, uint32_t color);
+void draw_obstacle(uint32_t* frame, const ObstaclePosition* o, uint32_t color);
 
 #endif

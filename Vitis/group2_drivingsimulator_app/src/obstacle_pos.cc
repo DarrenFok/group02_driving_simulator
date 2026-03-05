@@ -8,6 +8,7 @@
 #include "obstacle_pos.h"
 #include "xil_io.h"
 #include "config.h"
+#include <xil_printf.h>
 
 /**
  * Reads a generated output value from the LFSR hardware block
@@ -24,7 +25,7 @@ uint32_t hw_lfsr_read(void){
  * uint8_t seed: Random value from LFSR to generate obstacle position details
  */
 void hw_obstacle_set_seed(uint8_t seed){
-	Xil_Out32(OBST_BASE_ADDR + OBST_REG_SEED, (uint32_t)seed);
+	Xil_Out32(OBST_BASEADDR + OBST_REG_SEED, (uint32_t)seed);
 }
 
 /**
@@ -37,8 +38,13 @@ ObstaclePosition hw_obstacle_read(void){
 
 	// assign values from
 	o.x = (uint16_t)(xy & 0xFFFF);
-	o.y = (uint16_t)((xy >> 16) * 0xFFFF);
+	o.y = (uint16_t)((xy >> 16) & 0xFFFF);
 	o.w = (uint16_t)(wh & 0xFFFF);
-	o.h = (uint16_t)((wh >> 16) * 0xFFFF);
+	o.h = (uint16_t)((wh >> 16) & 0xFFFF);
+	xil_printf("x=%u y=%u w=%u h=%u\r\n",
+	           (unsigned int)o.x,
+	           (unsigned int)o.y,
+	           (unsigned int)o.w,
+	           (unsigned int)o.h);
 	return o;
 }

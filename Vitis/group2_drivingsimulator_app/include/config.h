@@ -48,7 +48,7 @@ static const int GPIO_1_LED_CH = 1;
 
 /*
  * Takes red, green and blue values and converts it into a RGB color code
- * Desired format: 0x00RRGGBB
+ * Desired format: 0x00BBGGRR
  * Source: https://www.w3schools.com/html/html_colors_hex.asp
  *
  * int r: Red value
@@ -81,7 +81,7 @@ static const uintptr_t FB1_ADDR = 0x00E00000;
 #define OBST_REG_CTRL 0x00
 #define OBST_REG_SEED 0x04
 #define OBST_REG_XY 0x08
-#define OBST_REG_XY 0x0C
+#define OBST_REG_WH 0x0C
 
 // LFSR
 #define LFSR_BASEADDR XPAR_LFSR_IP_0_S00_AXI_BASEADDR
