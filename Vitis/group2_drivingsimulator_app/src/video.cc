@@ -409,3 +409,26 @@ void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
             COL_ARROW);
     }
 }
+
+void draw_obstacle(uint32_t* frame, const ObstaclePosition* o, uint32_t color){
+	// create 4 points for the rectangle
+	int x0 = o->x;
+	int y0 = o->y;
+	int x1 = (int)o->x + (int)o->w;
+	int y1 = (int)o->y + (int)o->h;
+
+	// clamp points so it stays within the frame
+	// TODO: check how thick the borders are to ensure its only within the game still
+	x0 = clamp_int(x0, 0, W);
+	y0 = clamp_int(y0, 0, H);
+	x1 = clamp_int(x1, 0, W);
+	y1 = clamp_int(x1, 0, H);
+
+	for(int y = y0; y < y1; y++){
+		uint32_t* row = frame + y * W;
+		for(int x = x0; x < x1; x++){
+			row[x] = color;
+		}
+	}
+
+}
