@@ -1,7 +1,7 @@
 
 `timescale 1 ns / 1 ps
 
-	module obstacle_render_v1_0_S00_AXI #
+	module obstacle_pos_v1_0_S00_AXI #
 	(
 		// Users to add parameters here
 
@@ -15,7 +15,7 @@
 	)
 	(
 		// Users to add ports here
-        input wire [31:0] lfsr_in,
+
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -222,8 +222,8 @@
 	    begin
 	      slv_reg0 <= 0;
 	      slv_reg1 <= 0;
-	      slv_reg2 <= 0;
-	      slv_reg3 <= 0;
+//	      slv_reg2 <= 0;
+//	      slv_reg3 <= 0;
 	    end 
 	  else begin
 	    if (slv_reg_wren)
@@ -243,25 +243,25 @@
 	                // Slave register 1
 	                slv_reg1[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
 	              end  
-	          2'h2:
-	            for ( byte_index = 0; byte_index <= (C_S_AXI_DATA_WIDTH/8)-1; byte_index = byte_index+1 )
-	              if ( S_AXI_WSTRB[byte_index] == 1 ) begin
-	                // Respective byte enables are asserted as per write strobes 
-	                // Slave register 2
-	                slv_reg2[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
+	          2'h2: begin // read-only
+//	            for ( byte_index = 0; byte_index <= (C_S_AXI_DATA_WIDTH/8)-1; byte_index = byte_index+1 )
+//	              if ( S_AXI_WSTRB[byte_index] == 1 ) begin
+//	                // Respective byte enables are asserted as per write strobes 
+//	                // Slave register 2
+//	                slv_reg2[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
 	              end  
-	          2'h3:
-	            for ( byte_index = 0; byte_index <= (C_S_AXI_DATA_WIDTH/8)-1; byte_index = byte_index+1 )
-	              if ( S_AXI_WSTRB[byte_index] == 1 ) begin
-	                // Respective byte enables are asserted as per write strobes 
-	                // Slave register 3
-	                slv_reg3[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
+	          2'h3: begin // read-only
+//	            for ( byte_index = 0; byte_index <= (C_S_AXI_DATA_WIDTH/8)-1; byte_index = byte_index+1 )
+//	              if ( S_AXI_WSTRB[byte_index] == 1 ) begin
+//	                // Respective byte enables are asserted as per write strobes 
+//	                // Slave register 3
+//	                slv_reg3[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
 	              end  
 	          default : begin
 	                      slv_reg0 <= slv_reg0;
 	                      slv_reg1 <= slv_reg1;
-	                      slv_reg2 <= slv_reg2;
-	                      slv_reg3 <= slv_reg3;
+//	                      slv_reg2 <= slv_reg2;
+//	                      slv_reg3 <= slv_reg3;
 	                    end
 	        endcase
 	      end
@@ -398,7 +398,34 @@
 	end    
 
 	// Add user logic here
-
+    wire[7:0] seed_in = slv_reg1[7:0];
+    wire[15:0] x_out, y_out, w_out, h_out;
+    
+    // instantiate combinational core
+    obstacle_seed_core #(
+        .SCREEN_W(1280),
+        .SCREEN_H(1024),
+        .MIN_SIZE(16)
+    ) u_seed_core(
+        .seed(seed_in),
+        .x(x_out),
+        .y(y_out),
+        .w(w_out),
+        .h(h_out)
+    );
+    
+    // register outputs into slv_reg2 and 3
+    always @(posedge S_AXI_ACLK) begin
+        if (S_AXI_ARESETN == 1'b0) begin
+            slv_reg2 <= 32'd0;
+            slv_reg3 <= 32'd0;
+        end
+        else begin 
+            slv_reg2 <= {y_out, x_out}; // [31:16]=Y, [15:0]=X
+            slv_reg3 <= {h_out, w_out}; // [31:16]=H, [15:0]=W
+        end
+    end
+    
 	// User logic ends
 
 	endmodule
