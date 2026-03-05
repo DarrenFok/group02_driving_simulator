@@ -61,6 +61,10 @@ static inline uint32_t RGB(uint8_t r, uint8_t g, uint8_t b){
 	return ((uint32_t)b << 16 | (uint32_t)g << 8 | (uint32_t)r);
 }
 
+static inline int clamp_int(int v, int low, int high){
+	return (v < low) ? low : (v > high) ? high : v;
+}
+
 // colors
 static const uint32_t COL_BLACK = RGB(0, 0, 0);
 static const uint32_t COL_SKY   = RGB(24, 178, 235);
@@ -71,5 +75,15 @@ static const uint32_t COL_ARROW = RGB(0, 140, 0);
 
 static const uintptr_t FB0_ADDR = 0x00900000;
 static const uintptr_t FB1_ADDR = 0x00E00000;
+
+// obstacle rendering block
+#define OBST_BASEADDR XPAR_OBSTACLE_POS_0_S00_AXI_BASEADDR
+#define OBST_REG_CTRL 0x00
+#define OBST_REG_SEED 0x04
+#define OBST_REG_XY 0x08
+#define OBST_REG_XY 0x0C
+
+// LFSR
+#define LFSR_BASEADDR XPAR_LFSR_IP_0_S00_AXI_BASEADDR
 
 #endif
