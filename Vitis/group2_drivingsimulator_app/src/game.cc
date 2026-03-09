@@ -10,7 +10,7 @@
 #include "config.h"
 
 #include "xgpio.h"
-#include "xil_printf.h"
+#include <xil_printf.h>
 
 // blinker states
 static BlinkerState g_blinker_state = BLINKER_OFF; // off by default
@@ -21,36 +21,33 @@ static const int BLINK_HALF_PERIOD_TICKS = 3;
 
 static GameState g_state = STATE_MAIN_MENU;
 
-// menu selection: 0 = start, 1 = quit
-static int g_main_menu_sel = 0;
-
-// pause menu: 0 = continue, 1 = quit to main menu
-static int g_pause_menu_sel = 0;
-
-// if user quits at menu, show black screen and halt program
-static bool g_quit_requested = false;
-
-// if going from game still to pause, to avoid re-rendering game still, then pause
-static bool g_game_to_pause = false;
+static int g_main_menu_sel = 0; // menu selection: 0 = start, 1 = quit
+static int g_pause_menu_sel = 0; // pause menu: 0 = continue, 1 = quit to main menu
+static bool g_quit_requested = false; // if user quits at menu, show black screen and halt program
+static bool g_game_to_pause = false; // if going from game still to pause, to avoid re-rendering game still, then pause
 
 extern XGpio Gpio_1;
 
+// variables determining whether still needs to be re-rendered
 static bool g_menu_dirty = true;
 static bool g_still_dirty_border = true;
 static bool g_still_dirty_game_still = true;
 static bool g_still_dirty_hud = true;
 static bool g_pause_dirty = true;
 
-//static SteerDir g_last_steer = STEER_STRAIGHT;
+static int g_steer_pos = 0; // steering position: negative = left, positive = right
 
-// steering position: negative = left, positive = right
-static int g_steer_pos = 0;
-
-// tune these
+// TODO: tune these
 static const int STEER_MAX = 30;          // clamp
 static const int STEER_STEP = 2;          // per tick while held
 static const int STEER_RETURN_STEP = 1;   // per tick toward 0 when straight
 static const int CANCEL_OPPOSITE_THRESH = 18; // how "far" opposite needed
+
+// obstacle spawning
+static ObstaclePosition g_ob_hw;
+static bool g_ob_valid = false;
+static int g_forward_step_count = 0;
+static const int OB_FORWARD_SPAWN_RATE = 5; // every 5 forward steps, new obstacle drawn
 
 /**
  * ===============
@@ -220,6 +217,10 @@ void game_init(){
 	g_pause_menu_sel = 0;
 	g_quit_requested = false;
 	g_menu_dirty = true;
+
+	// obstacles
+	g_ob_valid = false;
+	g_forward_step_count = 0;
 }
 
 GameState get_game_state(){
@@ -311,6 +312,32 @@ bool game_step(uint32_t* frame, uint32_t events){
 	}break;
 
 	case STATE_GAME_STILL: {
+		if(up){
+			g_forward_step_count++; // increase step count
+			xil_printf("up step=%d\r\n", g_forward_step_count);
+
+			if(g_forward_step_count >= OB_FORWARD_SPAWN_RATE){ // if 5 steps reached
+				g_forward_step_count = 0; // reset count
+
+				// get random seed from LFSR
+				uint32_t r = hw_lfsr_read();
+				xil_printf("SPAWN! lfsr=0x%08lx\r\n", (unsigned long)r);
+
+				// feed into obstacle_pos module
+				hw_obstacle_set_seed((uint8_t)(r & 0xFF));
+
+				// read new obstacle from HW
+				g_ob_hw = hw_obstacle_read();
+				g_ob_valid = true;
+
+				xil_printf("OB x=%d y=%d w=%d h=%d\r\n",
+				                   g_ob_hw.x, g_ob_hw.y, g_ob_hw.w, g_ob_hw.h);
+
+				// re-draw so that it appears
+				g_still_dirty_game_still = true;
+			}
+		}
+
 		if(blinker_tick()){
 			g_still_dirty_hud = true;
 		}
@@ -330,6 +357,11 @@ bool game_step(uint32_t* frame, uint32_t events){
 		// re-draw whats needed
 		if(g_still_dirty_game_still){
 			render_game_still(frame);
+
+			if(g_ob_valid){
+				draw_obstacle(frame, &g_ob_hw, RGB(255, 0, 0));
+			}
+
 			g_still_dirty_game_still = false;
 			drew = true;
 		}

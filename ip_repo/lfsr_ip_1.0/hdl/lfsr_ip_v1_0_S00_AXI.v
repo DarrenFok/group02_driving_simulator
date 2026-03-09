@@ -4,7 +4,7 @@
 	module lfsr_ip_v1_0_S00_AXI #
 	(
 		// Users to add parameters here
-
+        
 		// User parameters ends
 		// Do not modify the parameters beyond this line
 
@@ -112,6 +112,10 @@
 	reg [C_S_AXI_DATA_WIDTH-1:0]	slv_reg5;
 	reg [C_S_AXI_DATA_WIDTH-1:0]	slv_reg6;
 	reg [C_S_AXI_DATA_WIDTH-1:0]	slv_reg7;
+	
+	// lfsr register
+	reg [7:0] lfsr_reg = 8'b1;
+	
 	wire	 slv_reg_rden;
 	wire	 slv_reg_wren;
 	reg [C_S_AXI_DATA_WIDTH-1:0]	 reg_data_out;
@@ -410,7 +414,8 @@
 	begin
 	      // Address decoding for reading registers
 	      case ( axi_araddr[ADDR_LSB+OPT_MEM_ADDR_BITS:ADDR_LSB] )
-	        3'h0   : reg_data_out <= slv_reg0;
+	       // reg data out is 32 bits, lfsr is 8, we concatenate 
+	        3'h0   : reg_data_out <= {{(C_S_AXI_DATA_WIDTH-8){1'b0}}, lfsr_reg};
 	        3'h1   : reg_data_out <= slv_reg1;
 	        3'h2   : reg_data_out <= slv_reg2;
 	        3'h3   : reg_data_out <= slv_reg3;
@@ -442,7 +447,21 @@
 	end    
 
 	// Add user logic here
-
+    always @(posedge S_AXI_ACLK)
+    begin
+        if ( S_AXI_ARESETN == 1'b0 ) // reset is active low
+            begin
+                // if reset -> initialize to seed
+                lfsr_reg <= 8'b1; // 8 bit wide, value 1
+            end
+        else begin
+         if (slv_reg_rden) begin
+            // lfsr_reg[6:0] is the 7 lower bits -> we shifted left by 1
+            // second part is the feedback (XOR)
+            lfsr_reg <= {lfsr_reg[6:0], lfsr_reg[7]^lfsr_reg[5]^lfsr_reg[4]^lfsr_reg[3]};
+         end
+        end
+    end
 	// User logic ends
-
+	
 	endmodule
