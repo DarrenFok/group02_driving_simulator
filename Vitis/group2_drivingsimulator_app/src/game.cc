@@ -8,6 +8,7 @@
 #include "input.h"
 #include "video.h"
 #include "config.h"
+#include "text.h"
 
 #include "xgpio.h"
 #include <xil_printf.h>
@@ -48,6 +49,39 @@ static ObstaclePosition g_ob_hw;
 static bool g_ob_valid = false;
 static int g_forward_step_count = 0;
 static const int OB_FORWARD_SPAWN_RATE = 5; // every 5 forward steps, new obstacle drawn
+
+// lane violation demo
+static bool g_lane_violation = false;
+static bool g_warning_bright_phase = false;
+static int  g_warning_flash_counter = 0;
+
+static const int WARNING_FLASH_HALF_PERIOD_TICKS = 3;
+
+/**
+ *  Lane violation demo helper
+ */
+
+static bool warning_flash_tick(bool violation_on){
+    bool changed = false;
+
+    if(!violation_on){
+        if(g_warning_bright_phase != false || g_warning_flash_counter != 0){
+            changed = true;
+        }
+        g_warning_bright_phase = false;
+        g_warning_flash_counter = 0;
+        return changed;
+    }
+
+    g_warning_flash_counter++;
+    if(g_warning_flash_counter >= WARNING_FLASH_HALF_PERIOD_TICKS){
+        g_warning_flash_counter = 0;
+        g_warning_bright_phase = !g_warning_bright_phase;
+        changed = true;
+    }
+
+    return changed;
+}
 
 /**
  * ===============
@@ -168,6 +202,23 @@ static void render_main_menu(uint32_t* frame, int sel){
 	else {
 		draw_border(frame, bx - 10, by1 - 10, box_w + 20, box_h + 20, 8, RGB(255, 255, 255));
 	}
+
+	// title text
+	const int title_x = px + (panel_w - 272) / 2;
+	const int title_y = py + 30;
+	draw_text_message(frame, W, H, title_x, title_y, RGB(255,255,255), TEXT_DRIVING_SIMULATOR, 2);
+
+	// start text
+	const int start_x = bx + (box_w - 120) / 2;
+	const int start_y = by0 + (box_h - 24) / 2;
+	draw_text_message(frame, W, H, start_x, start_y, RGB(255,255,255), TEXT_START, 3);
+
+	// quit text
+	const int quit_x = bx + (box_w - 96) / 2;
+	const int quit_y = by1 + (box_h - 24) / 2;
+	draw_text_message(frame, W, H, quit_x, quit_y, RGB(255,255,255), TEXT_QUIT, 3);
+
+
 }
 
 static void render_pause_overlay(uint32_t* frame, int sel){
@@ -203,6 +254,21 @@ static void render_pause_overlay(uint32_t* frame, int sel){
     else {
     	draw_border(frame, bx - 10, by1 - 10, box_w + 20, box_h + 20, 8, RGB(255, 255, 255));
     }
+
+    // pause text
+    const int pause_x = px + (pw - 120) / 2;
+    const int pause_y = py + 40;
+    draw_text_message(frame, W, H, pause_x, pause_y, RGB(255,255,255), TEXT_PAUSE, 3);
+
+    // resume text
+    const int resume_x = bx + (box_w - 144) / 2;
+    const int resume_y = by0 + (box_h - 24) / 2;
+    draw_text_message(frame, W, H, resume_x, resume_y, RGB(255,255,255), TEXT_RESUME, 3);
+
+    // quit text
+    const int quit_x = bx + (box_w - 96) / 2;
+    const int quit_y = by1 + (box_h - 24) / 2;
+    draw_text_message(frame, W, H, quit_x, quit_y, RGB(255,255,255), TEXT_QUIT, 3);
 }
 
 /**
@@ -221,6 +287,11 @@ void game_init(){
 	// obstacles
 	g_ob_valid = false;
 	g_forward_step_count = 0;
+
+	// lane violation demo
+	g_lane_violation = false;
+	g_warning_bright_phase = false;
+	g_warning_flash_counter = 0;
 }
 
 GameState get_game_state(){
@@ -342,6 +413,12 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_still_dirty_hud = true;
 		}
 
+		g_lane_violation = input_lane_violation_demo();
+
+		if(warning_flash_tick(g_lane_violation)){
+		    g_still_dirty_hud = true;
+		}
+
 		if(events & ~(EV_PAUSE)){
 			g_still_dirty_game_still = true;
 		}
@@ -370,6 +447,24 @@ bool game_step(uint32_t* frame, uint32_t events){
 			bool left_vis  = (g_blinker_state == BLINKER_LEFT)  && g_blink_visible;
 			bool right_vis = (g_blinker_state == BLINKER_RIGHT) && g_blink_visible;
 			render_game_blinker_arrows(frame, left_vis, right_vis);
+
+			// lane violation warning
+			// WARNING is 7 chars, scale 3 => width = 7 * 8 * 3 = 168
+			// text height = 8 * 3 = 24
+			const int warn_x = (W - 168) / 2;
+			const int warn_y = (90 - 24) / 2;
+
+			uint32_t warn_color;
+			if(g_lane_violation && g_warning_bright_phase){
+				warn_color = RGB(255, 255, 0);   // bright yellow
+			}
+			else {
+				warn_color = RGB(30, 30, 30);   // faint grey almost black
+			}
+
+			draw_text_message(frame, W, H, warn_x, warn_y, warn_color, TEXT_WARNING, 3);
+
+
 			g_still_dirty_hud = false;
 			drew = true;
 		}

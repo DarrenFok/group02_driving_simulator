@@ -339,20 +339,15 @@ void render_game_still(uint32_t* frame){
 
 void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
 {
-    // These match your render_game_still() arrow geometry
     const int UI_TOP_H = 90;
     const int ay = UI_TOP_H / 2;
     const int arrow_h = 40;
     const int arrow_w = 70;
 
-    // A little padding so we fully clear the arrow drawings
-    const int pad = 6;
+    // padding so we fully clear the arrow drawings
+    const int pad = 4;
 
-    // ---------
-    // Clear LEFT arrow region back to HUD background (black)
-    // Left arrow spans roughly:
-    // x: [30 .. 30+arrow_w+60], y: [ay-arrow_h .. ay+arrow_h]
-    // ---------
+    // left arrow background
     {
         const int x0 = 30 - pad;
         const int y0 = (ay - arrow_h) - pad;
@@ -361,11 +356,7 @@ void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
         draw_rect(frame, x0, y0, w, h, COL_BLACK);
     }
 
-    // ---------
-    // Clear RIGHT arrow region back to HUD background (black)
-    // Right arrow spans roughly:
-    // x: [W-30-arrow_w-60 .. W-30], y: [ay-arrow_h .. ay+arrow_h]
-    // ---------
+    // right arrow background
     {
         const int x0 = (W - 30 - arrow_w - 60) - pad;
         const int y0 = (ay - arrow_h) - pad;
@@ -374,9 +365,7 @@ void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
         draw_rect(frame, x0, y0, w, h, COL_BLACK);
     }
 
-    // ---------
-    // Draw arrows if visible
-    // ---------
+    // check visibility of arrow before rendering
     if(left_vis){
         // left arrow head
         fill_triangle(frame,

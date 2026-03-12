@@ -22,6 +22,7 @@ static const uint32_t BTN_CENTRE_MASK = 0x01; // btn1
 
 // switch masks
 static const uint32_t SW_RIGHT_MASK = 1u << 0; // right most switch (right signal)
+static const uint32_t SW_LANE_VIOLATION_DEMO_MASK = 1u << 4;
 static const uint32_t SW_LEFT_MASK = 1u << 7; // left most switch (left signal)
 
 // Debounce constants
