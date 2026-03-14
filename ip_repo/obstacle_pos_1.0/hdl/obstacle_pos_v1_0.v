@@ -15,7 +15,10 @@
 	)
 	(
 		// Users to add ports here
-
+        output wire[15:0] obs_x,
+        output wire[15:0] obs_y,
+        output wire[15:0] obs_w,
+        output wire[15:0] obs_h,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -68,7 +71,11 @@
 		.S_AXI_RDATA(s00_axi_rdata),
 		.S_AXI_RRESP(s00_axi_rresp),
 		.S_AXI_RVALID(s00_axi_rvalid),
-		.S_AXI_RREADY(s00_axi_rready)
+		.S_AXI_RREADY(s00_axi_rready),
+		.obs_x(obs_x),
+		.obs_y(obs_y),
+		.obs_w(obs_w),
+		.obs_h(obs_h)
 	);
 
 	// Add user logic here

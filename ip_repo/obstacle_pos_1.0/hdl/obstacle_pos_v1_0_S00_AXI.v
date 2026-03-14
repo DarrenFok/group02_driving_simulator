@@ -15,7 +15,10 @@
 	)
 	(
 		// Users to add ports here
-
+		output wire[15:0] obs_x,
+        output wire[15:0] obs_y,
+        output wire[15:0] obs_w,
+        output wire[15:0] obs_h,
 		// User ports ends
 		// Do not modify the ports beyond this line
 
@@ -414,7 +417,12 @@
         .h(h_out)
     );
     
-    // register outputs into slv_reg2 and 3
+    assign obs_x = x_out;
+    assign obs_y = y_out;
+    assign obs_w = w_out;
+    assign obs_h = h_out;
+    
+    // OLD: was used to pass values to software so that software could render, but just keep for debugging
     always @(posedge S_AXI_ACLK) begin
         if (S_AXI_ARESETN == 1'b0) begin
             slv_reg2 <= 32'd0;
