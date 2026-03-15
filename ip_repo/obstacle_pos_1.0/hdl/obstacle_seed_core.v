@@ -24,7 +24,13 @@
 module obstacle_seed_core #(
     parameter integer SCREEN_W = 1280, // screen sizes
     parameter integer SCREEN_H = 1024,
-    parameter integer MIN_SIZE = 16 // to ensure obstacle isn't too small
+    parameter integer MIN_SIZE = 16, // to ensure obstacle isn't too small
+    
+    // parameters to bound within road 
+    parameter integer ROAD_X_MIN = 275,
+    parameter integer ROAD_X_MAX = 811,
+    parameter integer ROAD_Y_MIN = 230,
+    parameter integer ROAD_Y_MAX = 933
     )(
     input wire[7:0] seed,
     output wire[15:0] x,
@@ -48,14 +54,24 @@ module obstacle_seed_core #(
     wire[15:0] x_raw = {sx, 3'b000};
     wire[15:0] y_raw = {sy, 3'b000};
     
-    // clamp, so obstacle stays on screen
-    wire[15:0] x_max = (SCREEN_W - 1) - w_raw;
-    wire[15:0] y_max = (SCREEN_H - 1) - h_raw;
+    // clamp within play region, to ensure its not outside screen or in borders/margins
+    wire[15:0] play_x_min = ROAD_X_MIN;
+    wire[15:0] play_x_max = ROAD_X_MAX - w_raw;
+    
+    // clamp y
+    wire[15:0] play_y_min = ROAD_Y_MIN;
+    wire[15:0] play_y_max = ROAD_Y_MAX - h_raw;
     
     // assign values for output
     assign w = w_raw;
     assign h = h_raw;
-    assign x = (x_raw > x_max) ? x_max : x_raw;
-    assign y = (y_raw > y_max) ? y_max : y_raw;
+    assign x = 
+        (x_raw < play_x_min) ? play_x_min :
+        (x_raw > play_x_max) ? play_x_max :
+        x_raw;
+    assign y = 
+        (y_raw < play_y_min) ? play_y_min :
+        (y_raw > play_y_max) ? play_y_max :
+        y_raw;
      
 endmodule
