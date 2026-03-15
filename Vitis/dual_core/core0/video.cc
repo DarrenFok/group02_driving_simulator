@@ -5,15 +5,98 @@
  */
 
 #include "video.h"
+#include "game.h"
 #include "config.h"     // W, H, NUM_BARS
 
 #include <algorithm>    // std::min/std::max
 
+static const int UI_TOP_H = 90;
+static const int UI_BOT_H = 90;
+static const int MARGIN_X = 70;
+
+extern int drive_speed;
+extern int drive_odometer;
+extern bool drive_gas_on;
+extern bool drive_brake_on;
 /**
  * ================
  * Helper Functions
  * ================
  */
+
+// playfield rectangle
+static inline void get_playfield_rect(int &px0,int &py0,int &pw,int &ph){
+    px0 = MARGIN_X;
+    int px1 = W - MARGIN_X - 1;
+    py0 = UI_TOP_H;
+    int py1 = H - UI_BOT_H - 1;
+    pw = px1 - px0 + 1;
+    ph = py1 - py0 + 1;
+}
+
+// white line on road
+int get_lane_divider_x_near_car(){
+    int px0, py0, play_w, play_h;
+    get_playfield_rect(px0, py0, play_w, play_h);
+
+    int px1 = px0 + play_w - 1;
+    int py1 = py0 + play_h - 1;
+
+    int sky_h = play_h / 6;
+    int y_horizon = py0 + sky_h;
+
+    const int midX = (px0 + px1) / 2;
+
+    const int halfW_far  = (int)(play_w * 0.18f);
+    const int halfW_near = (int)(play_w * 0.48f);
+
+    // pick a row near the bottom where the car visually is
+    int y = py1 - 40;
+
+    float t = (float)(y - y_horizon) / (float)(py1 - y_horizon);
+    if(t < 0.0f) t = 0.0f;
+    if(t > 1.0f) t = 1.0f;
+
+    int halfW = (int)(halfW_far * (1.0f - t) + halfW_near * t);
+
+    int car_x = drive_car_x;
+
+    const float steer_min = 0.05f;
+    float steer = steer_min + (1.0f - steer_min) * t;
+
+    int cx = midX + (int)(car_x * steer);
+
+    // white divider center
+    return cx;
+}
+
+// arrow geometry (same as your render_game_still)
+static const int ARROW_Y  = UI_TOP_H / 2;
+static const int ARROW_H  = 40;
+static const int ARROW_W  = 70;
+static const int ARROW_PAD = 6;
+
+static inline void arrow_left_rect(int &x0,int &y0,int &w,int &h){
+    int minx = 30;
+    int maxx = 30 + ARROW_W + 60;
+    int miny = ARROW_Y - ARROW_H;
+    int maxy = ARROW_Y + ARROW_H;
+    x0 = minx - ARROW_PAD;
+    y0 = miny - ARROW_PAD;
+    w  = (maxx - minx + 1) + 2*ARROW_PAD;
+    h  = (maxy - miny + 1) + 2*ARROW_PAD;
+}
+
+static inline void arrow_right_rect(int &x0,int &y0,int &w,int &h){
+    int minx = W - 30 - ARROW_W - 60;
+    int maxx = W - 30;
+    int miny = ARROW_Y - ARROW_H;
+    int maxy = ARROW_Y + ARROW_H;
+    x0 = minx - ARROW_PAD;
+    y0 = miny - ARROW_PAD;
+    w  = (maxx - minx + 1) + 2*ARROW_PAD;
+    h  = (maxy - miny + 1) + 2*ARROW_PAD;
+}
 
 static inline void swap_int(int &a, int &b){
 	int t = a;
@@ -229,80 +312,320 @@ void fill_triangle(uint32_t* frame, int x0, int y0, int x1, int y1, int x2, int 
 }
 
 /**
+ * Functions to draw 7-segment display
+ */
+
+// sources: https://cplusplus.com/forum/general/235116/
+//			https://www.geeksforgeeks.org/digital-logic/seven-segment-displays/
+
+static void draw_segment_h(uint32_t* frame, int x, int y, int w, int t, uint32_t col){
+    draw_rect(frame, x, y, w, t, col);
+}
+
+static void draw_segment_v(uint32_t* frame, int x, int y, int t, int h, uint32_t col){
+    draw_rect(frame, x, y, t, h, col);
+}
+
+static void draw_digit_7seg(uint32_t* frame, int x, int y, int scale, int digit, uint32_t on_col, uint32_t off_col){
+    // segment sizes
+    int t = 3 * scale;      // thickness
+    int w = 14 * scale;     // horizontal length
+    int h = 18 * scale;     // vertical length
+
+    // segment positions
+    //   a
+    // f   b
+    //   g
+    // e   c
+    //   d
+
+    bool a=0,b=0,c=0,d=0,e=0,f=0,g=0;
+
+    switch(digit){
+        case 0: a=b=c=d=e=f=1; break;
+        case 1: b=c=1; break;
+        case 2: a=b=d=e=g=1; break;
+        case 3: a=b=c=d=g=1; break;
+        case 4: b=c=f=g=1; break;
+        case 5: a=c=d=f=g=1; break;
+        case 6: a=c=d=e=f=g=1; break;
+        case 7: a=b=c=1; break;
+        case 8: a=b=c=d=e=f=g=1; break;
+        case 9: a=b=c=d=f=g=1; break;
+        default: break;
+    }
+
+    uint32_t ca = a ? on_col : off_col;
+    uint32_t cb = b ? on_col : off_col;
+    uint32_t cc = c ? on_col : off_col;
+    uint32_t cd = d ? on_col : off_col;
+    uint32_t ce = e ? on_col : off_col;
+    uint32_t cf = f ? on_col : off_col;
+    uint32_t cg = g ? on_col : off_col;
+
+    // a
+    draw_segment_h(frame, x + t,         y,             w, t, ca);
+    // b
+    draw_segment_v(frame, x + t + w,     y + t,         t, h, cb);
+    // c
+    draw_segment_v(frame, x + t + w,     y + 2*t + h,   t, h, cc);
+    // d
+    draw_segment_h(frame, x + t,         y + 2*t + 2*h, w, t, cd);
+    // e
+    draw_segment_v(frame, x,             y + 2*t + h,   t, h, ce);
+    // f
+    draw_segment_v(frame, x,             y + t,         t, h, cf);
+    // g
+    draw_segment_h(frame, x + t,         y + t + h,     w, t, cg);
+}
+
+static void draw_number_7seg(uint32_t* frame, int x, int y, int scale,
+                             int value, int digits,
+                             uint32_t on_col, uint32_t off_col)
+{
+    if (value < 0) value = 0;
+
+    int place_div = 1;
+    for (int i = 1; i < digits; i++) place_div *= 10;
+
+    int digit_w = (14 * scale) + 2 * (3 * scale);   // total digit width
+    int spacing = 6 * scale;
+
+    for (int i = 0; i < digits; i++) {
+        int d = (value / place_div) % 10;
+        draw_digit_7seg(frame, x + i * (digit_w + spacing), y, scale, d, on_col, off_col);
+        place_div /= 10;
+    }
+}
+
+/**
+ * End of 7-segment display
+ */
+
+void render_game_hud(uint32_t* frame){
+    // clear HUD strips
+    draw_rect(frame, 0, 0, W, UI_TOP_H, COL_BLACK);
+    draw_rect(frame, 0, H - UI_BOT_H, W, UI_BOT_H, COL_BLACK);
+
+    uint32_t on_col  = RGB(255, 0, 0);
+    uint32_t off_col = RGB(60, 20, 20);
+
+    // speed: 3 digits
+    int speed_val = drive_speed;
+    if (speed_val > 999) speed_val = 999;
+    draw_number_7seg(frame, W/2 - 40, 20, 1, speed_val, 3, on_col, off_col);
+
+    // odometer: 6 digits
+    int odo_val = drive_odometer % 1000000;
+    draw_number_7seg(frame, W/2 - 80, H - UI_BOT_H + 20, 1, odo_val, 6, RGB(0,255,180), RGB(20,60,50));
+}
+
+void render_game_border(uint32_t* frame){
+    // Entire screen black (HUD bars + outside frame)
+    fill_screen(frame, COL_BLACK);
+
+    // Draw border around playfield
+    int px0, py0, pw, ph;
+    get_playfield_rect(px0, py0, pw, ph);
+    draw_border(frame, px0, py0, pw, ph, 2, RGB(10,10,10));
+
+    // HUD text will go here later
+}
+
+/**
  * Render game still, including UI, blinker arrows, grass, road and sky
  */
 void render_game_still(uint32_t* frame){
-	// 1) fill screen entirely with black (UI border)
-	fill_screen(frame, COL_BLACK);
+    int px0, py0, play_w, play_h;
+    get_playfield_rect(px0, py0, play_w, play_h);
 
-	const int UI_TOP_H = 90;
-	const int UI_BOT_H = 90;
-	const int MARGIN_X = 70;
+    // sky
+    int sky_h = play_h / 6;
+    draw_rect(frame, px0, py0, play_w, sky_h, COL_SKY);
 
-	// Playfield bounds
-	const int px0 = MARGIN_X;
-	const int px1 = W - MARGIN_X - 1;
-	const int py0 = UI_TOP_H;
-	const int py1 = H - UI_BOT_H - 1;
+    int y_horizon = py0 + sky_h;
 
-	const int play_w = px1 - px0 + 1;
-	const int play_h = py1 - py0 + 1;
+    int left_horizon_x  = px0 + (int)(play_w * 0.18);
+    int right_horizon_x = px0 + (int)(play_w * 0.65);
+    int py1 = py0 + play_h - 1;
+    int px1 = px0 + play_w - 1;
 
-	// 2) blue sky strip
-	int sky_h = play_h / 6;
-	draw_rect(frame, px0, py0, play_w, sky_h, COL_SKY);
+    // grass
+//    fill_triangle(frame, px0, y_horizon,
+//                        px0, (py0 + (py1 - py0)/2),
+//                        left_horizon_x, y_horizon, COL_GRASS);
+//
+//    fill_triangle(frame, right_horizon_x, y_horizon,
+//                        px0 + play_w - 1, py1,
+//                        px0 + play_w - 1, y_horizon, COL_GRASS);
+//
+//    // road
+//    fill_triangle(frame, left_horizon_x, y_horizon,
+//                        right_horizon_x, y_horizon,
+//                        px0 + play_w - 1, py1, COL_ROAD);
+//
+//    fill_triangle(frame, left_horizon_x, y_horizon,
+//                        px0, (py0 + (py1-py0)/2),
+//                        px0 + play_w - 1, py1, COL_ROAD);
+//
+//    fill_triangle(frame, px0, (py0 + (py1-py0)/2),
+//                        px0, py1,
+//                        px0 + play_w - 1, py1, COL_ROAD);
+//
+//    // lane line (same as your code)
+//    int xA = px0 + (int)(play_w * 0.35);
+//    int yA = y_horizon;
+//    int xB = px0 + (int)(play_w * 0.15);
+//    int yB = py1 - 10;
+//
+//    for(int i = 0; i < 200; i++){
+//        float t = (float)i / 199.0f;
+//        int x = (int)(xA + t*(xB - xA));
+//        int y = (int)(yA + t*(yB - yA));
+//        draw_rect(frame, x, y, 3, 10, COL_WHITE);
+//    }
 
-	// horizontal black line dividing sky and grass/road
-	int y_horizon = py0 + sky_h;
+    // playfield center
+	const int midX = (px0 + px1) / 2;
 
-	// road perspective points
-	int left_horizon_x = px0 + (int)(play_w * 0.18);
-	int right_horizon_x = px0 + (int)(play_w * 0.65);
+	// road perspectives
+	const int halfW_far  = (int)(play_w * 0.18f); // near horizon
+	const int halfW_near = (int)(play_w * 0.48f); // near bottom
 
-	// 3) grass triangles
-	fill_triangle(frame, px0, y_horizon, px0, (py0 + (py1-py0)/2), left_horizon_x, y_horizon, COL_GRASS);
-	fill_triangle(frame, right_horizon_x, y_horizon, px1, py1, px1, y_horizon, COL_GRASS);
+	// Read driving state from game.cc
+	int car_x = drive_car_x;
+	int drive = drive_forward;
 
-	// 4) road trapezoid
-//	int road_bottom_left = px0 + (int)(play_w * 0.05);
-//	int road_bottom_right = px0 + (int)(play_w * 0.95);
+	for(int y = y_horizon; y <= py1; y++){
+		float t = (float)(y - y_horizon) / (float)(py1 - y_horizon); // 0..1
 
+		// road widens toward bottom
+		int halfW = (int)(halfW_far * (1.0f - t) + halfW_near * t);
 
-	// TODO: This section is static, and not much logic for moving, need to implement logic eventually to allow it to shift perspective
-	// top triangle
-	fill_triangle(frame, left_horizon_x, y_horizon, right_horizon_x, y_horizon, px1, py1, COL_ROAD);
-	// middle triangle
-	fill_triangle(frame, left_horizon_x, y_horizon, px0, (py0 + (py1-py0)/2), px1, py1, COL_ROAD);
-	// bottom triangle
-	fill_triangle(frame, px0, (py0 + (py1-py0)/2), px0, py1, px1, py1, COL_ROAD);
+		// road centerline starts at midX (then steering shifts it)
+		int base = midX;
 
-	// 5) lane line
-	int xA = px0 + (int)(play_w * 0.35);
-	int yA = y_horizon;
-	int xB = px0 + (int)(play_w * 0.15);
-	int yB = py1 - 10;
+		// steering factor to create perspective
+		const float steer_min = 0.05f;
+		float steer = steer_min + (1.0f - steer_min) * t;
 
-	for(int i = 0; i < 200; i++){
-		float t = (float)i / 199.0f;
-		int x = (int)(xA + t *(xB - xA));
-		int y = (int)(yA + t *(yB - yA));
+		// cx is the *world/road center* (camera shift)
+		int cx = base + (int)(car_x * steer);
 
-		draw_rect(frame, x, y, 3, 10, COL_WHITE);
+		// raw road edges (NOT clamped)
+		int xL_raw = cx - halfW;
+		int xR_raw = cx + halfW;
+
+		// clip to playfield only for drawing
+		int xL = std::max(xL_raw, px0);
+		int xR = std::min(xR_raw, px1);
+
+		// If the road is completely off-screen, it's all grass
+		if (xL > px1 || xR < px0) {
+			draw_hspan(frame, y, px0, px1, COL_GRASS);
+		} else {
+			// grass | road | grass using the CLIPPED edges
+			if (xL > px0) draw_hspan(frame, y, px0, xL - 1, COL_GRASS);
+			draw_hspan(frame, y, xL, xR, COL_ROAD);
+			if (xR < px1) draw_hspan(frame, y, xR + 1, px1, COL_GRASS);
+
+			// dashed line -- keep here for now
+			//	    bool dashOn = (((scroll >> 2) + (y >> 3)) & 1) == 0;
+
+			// white line on road
+			int lineHalf = 2;
+			int a = cx - lineHalf;
+			int b = cx + lineHalf;
+
+			if (a < xL) a = xL;
+			if (b > xR) b = xR;
+			if (a <= b) draw_hspan(frame, y, a, b, COL_WHITE);
+		}
+
+		// rectangle box to help visually confirm driving forward motion
+		int fwd_Y = (drive >> 1) % (py1 - y_horizon);
+		int rect_y = y_horizon + fwd_Y;
+		int rect_w = 30;
+		int rect_h = 20;
+//	    int cx = (px0 + px1) / 2;
+		int rect_x = cx - rect_w / 2;
+		draw_rect(frame, rect_x, rect_y, rect_w, rect_h, COL_WHITE);
+
 	}
 
-	// 6) blinker arrows
-	int ay = UI_TOP_H / 2;
-	int arrow_h = 40;
-	int arrow_w = 70;
+}
 
-	// left arrow
-	fill_triangle(frame, 30, ay, 30+arrow_w, ay-arrow_h, 30+arrow_w, ay+arrow_h, COL_ARROW);
-	draw_rect(frame, 30+arrow_w, ay-12, 60, 24, COL_ARROW);
+void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
+{
+    // These match your render_game_still() arrow geometry
+    const int UI_TOP_H = 90;
+    const int ay = UI_TOP_H / 2;
+    const int arrow_h = 40;
+    const int arrow_w = 70;
 
-	// right arrow
-	fill_triangle(frame, W-30, ay, W-30-arrow_w, ay-arrow_h, W-30-arrow_w, ay+arrow_h, COL_ARROW);
-	draw_rect(frame, W-30-arrow_w-60, ay-12, 60, 24, COL_ARROW);
+    // A little padding so we fully clear the arrow drawings
+    const int pad = 6;
 
-	// 7) draw border around playfield
-	draw_border(frame, px0, py0, play_w, play_h, 2, RGB(10,10,10));
+    // ---------
+    // Clear LEFT arrow region back to HUD background (black)
+    // Left arrow spans roughly:
+    // x: [30 .. 30+arrow_w+60], y: [ay-arrow_h .. ay+arrow_h]
+    // ---------
+    {
+        const int x0 = 30 - pad;
+        const int y0 = (ay - arrow_h) - pad;
+        const int w  = (arrow_w + 60) + 2*pad;
+        const int h  = (2*arrow_h) + 2*pad + 1;
+        draw_rect(frame, x0, y0, w, h, COL_BLACK);
+    }
+
+    // ---------
+    // Clear RIGHT arrow region back to HUD background (black)
+    // Right arrow spans roughly:
+    // x: [W-30-arrow_w-60 .. W-30], y: [ay-arrow_h .. ay+arrow_h]
+    // ---------
+    {
+        const int x0 = (W - 30 - arrow_w - 60) - pad;
+        const int y0 = (ay - arrow_h) - pad;
+        const int w  = (arrow_w + 60) + 2*pad;
+        const int h  = (2*arrow_h) + 2*pad + 1;
+        draw_rect(frame, x0, y0, w, h, COL_BLACK);
+    }
+
+    // ---------
+    // Draw arrows if visible
+    // ---------
+    if(left_vis){
+        // left arrow head
+        fill_triangle(frame,
+            30, ay,
+            30 + arrow_w, ay - arrow_h,
+            30 + arrow_w, ay + arrow_h,
+            COL_ARROW);
+
+        // left arrow tail
+        draw_rect(frame,
+            30 + arrow_w,
+            ay - 12,
+            60,
+            24,
+            COL_ARROW);
+    }
+
+    if(right_vis){
+        // right arrow head
+        fill_triangle(frame,
+            W - 30, ay,
+            W - 30 - arrow_w, ay - arrow_h,
+            W - 30 - arrow_w, ay + arrow_h,
+            COL_ARROW);
+
+        // right arrow tail
+        draw_rect(frame,
+            W - 30 - arrow_w - 60,
+            ay - 12,
+            60,
+            24,
+            COL_ARROW);
+    }
 }
