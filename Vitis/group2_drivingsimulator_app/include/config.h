@@ -87,4 +87,8 @@ static const uintptr_t FB1_ADDR = 0x00E00000;
 // LFSR
 #define LFSR_BASEADDR XPAR_LFSR_IP_0_S00_AXI_BASEADDR
 
+// text rendering
+#define TEXT_CTRL_GPIO_DEVICE_ID XPAR_AXI_GPIO_2_DEVICE_ID
+#define TEXT_CTRL_GPIO_CHANNEL 1
+
 #endif

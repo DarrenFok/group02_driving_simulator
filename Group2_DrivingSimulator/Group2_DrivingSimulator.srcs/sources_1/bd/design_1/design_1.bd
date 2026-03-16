@@ -22,8 +22,11 @@
       "lfsr_ip_0": "",
       "obstacle_render_0": "",
       "xlconstant_0": "",
+      "obstacle_pos_0": "",
+      "axi_gpio_2": "",
+      "util_vector_logic_0": "",
       "vga_controller_1": "",
-      "obstacle_pos_0": ""
+      "text_render_wrapper_0": ""
     },
     "interface_ports": {
       "DDR": {
@@ -1433,6 +1436,37 @@
         "xci_path": "ip\\design_1_xlconstant_0_0\\design_1_xlconstant_0_0.xci",
         "inst_hier_path": "xlconstant_0"
       },
+      "obstacle_pos_0": {
+        "vlnv": "xilinx.com:user:obstacle_pos:1.0",
+        "xci_name": "design_1_obstacle_pos_0_0",
+        "xci_path": "ip\\design_1_obstacle_pos_0_0\\design_1_obstacle_pos_0_0.xci",
+        "inst_hier_path": "obstacle_pos_0"
+      },
+      "axi_gpio_2": {
+        "vlnv": "xilinx.com:ip:axi_gpio:2.0",
+        "xci_name": "design_1_axi_gpio_2_0",
+        "xci_path": "ip\\design_1_axi_gpio_2_0\\design_1_axi_gpio_2_0.xci",
+        "inst_hier_path": "axi_gpio_2",
+        "parameters": {
+          "C_ALL_OUTPUTS": {
+            "value": "1"
+          },
+          "C_GPIO_WIDTH": {
+            "value": "5"
+          }
+        }
+      },
+      "util_vector_logic_0": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "xci_name": "design_1_util_vector_logic_0_0",
+        "xci_path": "ip\\design_1_util_vector_logic_0_0\\design_1_util_vector_logic_0_0.xci",
+        "inst_hier_path": "util_vector_logic_0",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "not"
+          }
+        }
+      },
       "vga_controller_1": {
         "vlnv": "user.org:user:vga_controller:1.1",
         "xci_name": "design_1_vga_controller_1_1",
@@ -1493,11 +1527,76 @@
           }
         }
       },
-      "obstacle_pos_0": {
-        "vlnv": "xilinx.com:user:obstacle_pos:1.0",
-        "xci_name": "design_1_obstacle_pos_0_0",
-        "xci_path": "ip\\design_1_obstacle_pos_0_0\\design_1_obstacle_pos_0_0.xci",
-        "inst_hier_path": "obstacle_pos_0"
+      "text_render_wrapper_0": {
+        "vlnv": "xilinx.com:module_ref:text_render_wrapper:1.0",
+        "xci_name": "design_1_text_render_wrapper_0_2",
+        "xci_path": "ip\\design_1_text_render_wrapper_0_2\\design_1_text_render_wrapper_0_2.xci",
+        "inst_hier_path": "text_render_wrapper_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "text_render_wrapper",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "108000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "pix_x": {
+            "direction": "I",
+            "left": "10",
+            "right": "0"
+          },
+          "pix_y": {
+            "direction": "I",
+            "left": "10",
+            "right": "0"
+          },
+          "text_ctrl": {
+            "direction": "I",
+            "left": "4",
+            "right": "0"
+          },
+          "text_on": {
+            "direction": "O"
+          },
+          "text_rgb": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "show_obstacles": {
+            "direction": "O"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -1519,10 +1618,22 @@
           "processing_system7_0/DDR"
         ]
       },
+      "processing_system7_0_FIXED_IO": {
+        "interface_ports": [
+          "FIXED_IO",
+          "processing_system7_0/FIXED_IO"
+        ]
+      },
       "axi_gpio_1_GPIO": {
         "interface_ports": [
           "leds_8bits",
           "axi_gpio_1/GPIO"
+        ]
+      },
+      "processing_system7_0_M_AXI_GP0": {
+        "interface_ports": [
+          "processing_system7_0/M_AXI_GP0",
+          "smartconnect_0/S00_AXI"
         ]
       },
       "smartconnect_0_M01_AXI": {
@@ -1531,16 +1642,10 @@
           "smartconnect_0/M01_AXI"
         ]
       },
-      "smartconnect_0_M03_AXI": {
+      "vga_controller_1_M_AXI": {
         "interface_ports": [
-          "lfsr_ip_0/S00_AXI",
-          "smartconnect_0/M03_AXI"
-        ]
-      },
-      "smartconnect_0_M02_AXI": {
-        "interface_ports": [
-          "axi_gpio_1/S_AXI",
-          "smartconnect_0/M02_AXI"
+          "vga_controller_1/M_AXI",
+          "processing_system7_0/S_AXI_HP0"
         ]
       },
       "smartconnect_0_M00_AXI": {
@@ -1549,28 +1654,28 @@
           "smartconnect_0/M00_AXI"
         ]
       },
+      "smartconnect_0_M02_AXI": {
+        "interface_ports": [
+          "axi_gpio_1/S_AXI",
+          "smartconnect_0/M02_AXI"
+        ]
+      },
+      "smartconnect_0_M03_AXI": {
+        "interface_ports": [
+          "lfsr_ip_0/S00_AXI",
+          "smartconnect_0/M03_AXI"
+        ]
+      },
+      "smartconnect_0_M05_AXI": {
+        "interface_ports": [
+          "smartconnect_0/M05_AXI",
+          "axi_gpio_2/S_AXI"
+        ]
+      },
       "smartconnect_0_M04_AXI": {
         "interface_ports": [
           "smartconnect_0/M04_AXI",
           "obstacle_pos_0/S00_AXI"
-        ]
-      },
-      "vga_controller_1_M_AXI": {
-        "interface_ports": [
-          "vga_controller_1/M_AXI",
-          "processing_system7_0/S_AXI_HP0"
-        ]
-      },
-      "processing_system7_0_FIXED_IO": {
-        "interface_ports": [
-          "FIXED_IO",
-          "processing_system7_0/FIXED_IO"
-        ]
-      },
-      "processing_system7_0_M_AXI_GP0": {
-        "interface_ports": [
-          "processing_system7_0/M_AXI_GP0",
-          "smartconnect_0/S00_AXI"
         ]
       }
     },
@@ -1579,7 +1684,8 @@
         "ports": [
           "clk_wiz_0/clk_out1",
           "proc_sys_reset_0/slowest_sync_clk",
-          "vga_controller_1/pixel_clk"
+          "vga_controller_1/pixel_clk",
+          "text_render_wrapper_0/clk"
         ]
       },
       "proc_sys_reset_0_interconnect_aresetn": {
@@ -1595,9 +1701,11 @@
           "axi_timer_0/s_axi_aresetn",
           "axi_gpio_1/s_axi_aresetn",
           "lfsr_ip_0/s00_axi_aresetn",
+          "obstacle_pos_0/s00_axi_aresetn",
+          "axi_gpio_2/s_axi_aresetn",
+          "util_vector_logic_0/Op1",
           "vga_controller_1/rstn",
-          "vga_controller_1/pixel_rstn",
-          "obstacle_pos_0/s00_axi_aresetn"
+          "vga_controller_1/pixel_rstn"
         ]
       },
       "proc_sys_reset_0_peripheral_reset": {
@@ -1678,20 +1786,23 @@
           "smartconnect_0/aclk",
           "axi_gpio_1/s_axi_aclk",
           "lfsr_ip_0/s00_axi_aclk",
-          "vga_controller_1/clk",
-          "obstacle_pos_0/s00_axi_aclk"
+          "obstacle_pos_0/s00_axi_aclk",
+          "axi_gpio_2/s_axi_aclk",
+          "vga_controller_1/clk"
         ]
       },
       "vga_controller_1_pix_x": {
         "ports": [
           "vga_controller_1/pix_x",
-          "obstacle_render_0/pix_x"
+          "obstacle_render_0/pix_x",
+          "text_render_wrapper_0/pix_x"
         ]
       },
       "vga_controller_1_pix_y": {
         "ports": [
           "vga_controller_1/pix_y",
-          "obstacle_render_0/pix_y"
+          "obstacle_render_0/pix_y",
+          "text_render_wrapper_0/pix_y"
         ]
       },
       "vga_controller_1_video_on": {
@@ -1741,6 +1852,36 @@
           "obstacle_render_0/obstacle_rgb",
           "vga_controller_1/obstacle_rgb"
         ]
+      },
+      "text_render_wrapper_0_text_on": {
+        "ports": [
+          "text_render_wrapper_0/text_on",
+          "vga_controller_1/text_on"
+        ]
+      },
+      "text_render_wrapper_0_text_rgb": {
+        "ports": [
+          "text_render_wrapper_0/text_rgb",
+          "vga_controller_1/text_rgb"
+        ]
+      },
+      "util_vector_logic_0_Res": {
+        "ports": [
+          "util_vector_logic_0/Res",
+          "text_render_wrapper_0/rst"
+        ]
+      },
+      "axi_gpio_2_gpio_io_o": {
+        "ports": [
+          "axi_gpio_2/gpio_io_o",
+          "text_render_wrapper_0/text_ctrl"
+        ]
+      },
+      "text_render_wrapper_0_show_obstacles": {
+        "ports": [
+          "text_render_wrapper_0/show_obstacles",
+          "vga_controller_1/show_obstacles"
+        ]
       }
     },
     "addressing": {
@@ -1756,6 +1897,11 @@
               "SEG_axi_gpio_1_Reg": {
                 "address_block": "/axi_gpio_1/S_AXI/Reg",
                 "offset": "0x41210000",
+                "range": "64K"
+              },
+              "SEG_axi_gpio_2_Reg": {
+                "address_block": "/axi_gpio_2/S_AXI/Reg",
+                "offset": "0x41220000",
                 "range": "64K"
               },
               "SEG_axi_timer_0_Reg": {

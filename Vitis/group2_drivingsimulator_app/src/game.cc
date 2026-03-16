@@ -8,8 +8,8 @@
 #include "input.h"
 #include "video.h"
 #include "config.h"
-//#include "text.h"
 
+#include "xparameters.h"
 #include "xgpio.h"
 #include <xil_printf.h>
 
@@ -50,38 +50,8 @@ static bool g_ob_valid = false;
 static int g_forward_step_count = 0;
 static const int OB_FORWARD_SPAWN_RATE = 5; // every 5 forward steps, new obstacle drawn
 
-//// lane violation demo
-//static bool g_lane_violation = false;
-//static bool g_warning_bright_phase = false;
-//static int  g_warning_flash_counter = 0;
-//
-//static const int WARNING_FLASH_HALF_PERIOD_TICKS = 3;
-
-/**
- *  Lane violation demo helper
- */
-
-//static bool warning_flash_tick(bool violation_on){
-//    bool changed = false;
-//
-//    if(!violation_on){
-//        if(g_warning_bright_phase != false || g_warning_flash_counter != 0){
-//            changed = true;
-//        }
-//        g_warning_bright_phase = false;
-//        g_warning_flash_counter = 0;
-//        return changed;
-//    }
-//
-//    g_warning_flash_counter++;
-//    if(g_warning_flash_counter >= WARNING_FLASH_HALF_PERIOD_TICKS){
-//        g_warning_flash_counter = 0;
-//        g_warning_bright_phase = !g_warning_bright_phase;
-//        changed = true;
-//    }
-//
-//    return changed;
-//}
+static XGpio GpioTextCtrl;
+static bool g_text_gpio_ready = false;
 
 /**
  * ===============
@@ -89,24 +59,9 @@ static const int OB_FORWARD_SPAWN_RATE = 5; // every 5 forward steps, new obstac
  * ===============
  */
 
-//static void blinker_set(BlinkerState s){
-//	if(g_blinker_state == s) return;
-//
-//	g_blinker_state = s;
-//
-//	// reset blinking phase when changing states
-//	g_blink_counter = 0;
-//	g_blink_visible = (s != BLINKER_OFF);
-//
-////	// debug print (to remove later)
-////	switch(s){
-////	case BLINKER_OFF: xil_printf("blinker OFF\r\n"); break;
-////	case BLINKER_LEFT: xil_printf("blinker left ARMED \r\n"); break;
-////	case BLINKER_RIGHT: xil_printf("blinker right ARMED \r\n"); break;
-////
-////	}
-//}
-
+/**
+ * Turns on certain turn LEDs (leftmost or rightmost) depending on blinker state and whether it should be visible
+ */
 static void blinker_apply_leds(){
 	uint32_t led = 0;
 
@@ -121,6 +76,9 @@ static void blinker_apply_leds(){
 	XGpio_DiscreteWrite(&Gpio_1, GPIO_1_LED_CH, led);
 }
 
+/**
+ *
+ */
 static bool blinker_tick(){
 	bool changed = false;
 
@@ -164,6 +122,60 @@ static bool blinker_tick(){
 	return changed;
 }
 
+// Text render helpers
+
+/**
+ * Initialize the AXI GPIO peripheral used to send control bits to the text rendering hardware
+ */
+static void text_ctrl_init(){
+    int status = XGpio_Initialize(&GpioTextCtrl, TEXT_CTRL_GPIO_DEVICE_ID);
+    if(status == XST_SUCCESS){
+        XGpio_SetDataDirection(&GpioTextCtrl, TEXT_CTRL_GPIO_CHANNEL, 0x00000000); // all outputs
+        g_text_gpio_ready = true;
+    }
+    else{
+        g_text_gpio_ready = false;
+    }
+}
+
+/**
+ * Build bit field representing the game state, and writes to the FPGA
+ */
+static void text_ctrl_write(bool state_main_menu,
+                            bool state_pause,
+                            uint8_t menu_sel,
+                            bool lane_violation_demo){
+    if(!g_text_gpio_ready) return;
+
+    uint32_t v = 0;
+    v |= (state_main_menu ? 1u : 0u) << 0; // are we in main menu?
+    v |= (state_pause ? 1u : 0u) << 1; // are we paused?
+    v |= ((uint32_t)(menu_sel & 0x3)) << 2; // which menu selection is made
+    v |= (lane_violation_demo ? 1u : 0u) << 4; // is the lane violation demo signal being emitted
+
+    XGpio_DiscreteWrite(&GpioTextCtrl, TEXT_CTRL_GPIO_CHANNEL, v);
+}
+
+/**
+ * Determines the game state and updates the FPGA with the current control signals
+ */
+static void text_ctrl_sync(){
+    bool state_main_menu = (g_state == STATE_MAIN_MENU);
+    bool state_pause = (g_state == STATE_PAUSED);
+
+    uint8_t sel = 0;
+    if(g_state == STATE_MAIN_MENU){
+        sel = (uint8_t)g_main_menu_sel;
+    }
+    else if(g_state == STATE_PAUSED){
+        sel = (uint8_t)g_pause_menu_sel;
+    }
+
+    bool lane_violation_demo = input_lane_violation_demo();
+
+    text_ctrl_write(state_main_menu, state_pause, sel, lane_violation_demo);
+}
+
 /**
  * ========================
  * Private Render functions
@@ -203,22 +215,6 @@ static void render_main_menu(uint32_t* frame, int sel){
 		draw_border(frame, bx - 10, by1 - 10, box_w + 20, box_h + 20, 8, RGB(255, 255, 255));
 	}
 
-//	// title text
-//	const int title_x = px + (panel_w - 272) / 2;
-//	const int title_y = py + 30;
-//	draw_text_message(frame, W, H, title_x, title_y, RGB(255,255,255), TEXT_DRIVING_SIMULATOR, 2);
-//
-//	// start text
-//	const int start_x = bx + (box_w - 120) / 2;
-//	const int start_y = by0 + (box_h - 24) / 2;
-//	draw_text_message(frame, W, H, start_x, start_y, RGB(255,255,255), TEXT_START, 3);
-//
-//	// quit text
-//	const int quit_x = bx + (box_w - 96) / 2;
-//	const int quit_y = by1 + (box_h - 24) / 2;
-//	draw_text_message(frame, W, H, quit_x, quit_y, RGB(255,255,255), TEXT_QUIT, 3);
-
-
 }
 
 static void render_pause_overlay(uint32_t* frame, int sel){
@@ -254,21 +250,6 @@ static void render_pause_overlay(uint32_t* frame, int sel){
     else {
     	draw_border(frame, bx - 10, by1 - 10, box_w + 20, box_h + 20, 8, RGB(255, 255, 255));
     }
-
-//    // pause text
-//    const int pause_x = px + (pw - 120) / 2;
-//    const int pause_y = py + 40;
-//    draw_text_message(frame, W, H, pause_x, pause_y, RGB(255,255,255), TEXT_PAUSE, 3);
-//
-//    // resume text
-//    const int resume_x = bx + (box_w - 144) / 2;
-//    const int resume_y = by0 + (box_h - 24) / 2;
-//    draw_text_message(frame, W, H, resume_x, resume_y, RGB(255,255,255), TEXT_RESUME, 3);
-//
-//    // quit text
-//    const int quit_x = bx + (box_w - 96) / 2;
-//    const int quit_y = by1 + (box_h - 24) / 2;
-//    draw_text_message(frame, W, H, quit_x, quit_y, RGB(255,255,255), TEXT_QUIT, 3);
 }
 
 /**
@@ -288,10 +269,9 @@ void game_init(){
 	g_ob_valid = false;
 	g_forward_step_count = 0;
 
-//	// lane violation demo
-//	g_lane_violation = false;
-//	g_warning_bright_phase = false;
-//	g_warning_flash_counter = 0;
+	text_ctrl_init();
+	text_ctrl_sync();
+
 }
 
 GameState get_game_state(){
@@ -310,11 +290,13 @@ bool game_step(uint32_t* frame, uint32_t events){
 		g_pause_dirty = true;
 		render_main_menu(frame, g_main_menu_sel);
 		drew = true;
+		text_ctrl_sync();
 		return drew;
 	}
 
 	if(g_quit_requested){
 		fill_screen(frame, RGB(0, 0, 0)); // make screen black
+		text_ctrl_sync();
 		return true;
 	}
 
@@ -366,11 +348,13 @@ bool game_step(uint32_t* frame, uint32_t events){
 				g_still_dirty_game_still = true;
 				g_still_dirty_hud = true;
 //				render_game_still(frame);
+				text_ctrl_sync();
 				return false;
 			}
 			else{ // quit
 				g_quit_requested = true;
 				fill_screen(frame, COL_BLACK);
+				text_ctrl_sync();
 				return true;
 			}
 		}
@@ -413,12 +397,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_still_dirty_hud = true;
 		}
 
-//		g_lane_violation = input_lane_violation_demo();
-
-//		if(warning_flash_tick(g_lane_violation)){
-//		    g_still_dirty_hud = true;
-//		}
-
 		if(events & ~(EV_PAUSE)){
 			g_still_dirty_game_still = true;
 		}
@@ -435,11 +413,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 		if(g_still_dirty_game_still){
 			render_game_still(frame);
 
-			// old code for software rendering
-//			if(g_ob_valid){
-//				draw_obstacle(frame, &g_ob_hw, RGB(255, 0, 0));
-//			}
-
 			g_still_dirty_game_still = false;
 			drew = true;
 		}
@@ -448,23 +421,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 			bool left_vis  = (g_blinker_state == BLINKER_LEFT)  && g_blink_visible;
 			bool right_vis = (g_blinker_state == BLINKER_RIGHT) && g_blink_visible;
 			render_game_blinker_arrows(frame, left_vis, right_vis);
-
-//			// lane violation warning
-//			// WARNING is 7 chars, scale 3 => width = 7 * 8 * 3 = 168
-//			// text height = 8 * 3 = 24
-//			const int warn_x = (W - 168) / 2;
-//			const int warn_y = (90 - 24) / 2;
-//
-//			uint32_t warn_color;
-//			if(g_lane_violation && g_warning_bright_phase){
-//				warn_color = RGB(255, 255, 0);   // bright yellow
-//			}
-//			else {
-//				warn_color = RGB(30, 30, 30);   // faint grey almost black
-//			}
-//
-//			draw_text_message(frame, W, H, warn_x, warn_y, warn_color, TEXT_WARNING, 3);
-
 
 			g_still_dirty_hud = false;
 			drew = true;
@@ -475,20 +431,14 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_state = STATE_PAUSED;
 			g_pause_menu_sel = 0;
 			g_game_to_pause = true;
-//			render_pause_overlay(frame, g_pause_menu_sel);
-//			g_game_to_pause = false;
-//			drew = true;
 			g_pause_dirty = true;
+			text_ctrl_sync();
 			return false;
 		}
 	}break;
 
 	case STATE_PAUSED: {
 		bool changed = false;
-
-//		if(g_game_to_pause){ // only re-render game still if going from game still to pause
-//			render_game_still(frame);
-//		}
 
 		if(up || down){
 			g_pause_menu_sel = 1 - g_pause_menu_sel;
@@ -500,6 +450,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_still_dirty_border = true;
 			g_still_dirty_game_still = true;
 			g_still_dirty_hud = true;
+			text_ctrl_sync();
 			return false;
 		}
 
@@ -510,6 +461,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 				g_still_dirty_game_still = true;
 				g_still_dirty_hud = true;
 				render_game_still(frame);
+				text_ctrl_sync();
 				return true;
 			}
 
@@ -518,6 +470,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 				g_main_menu_sel = 0;
 				g_menu_dirty = true;
 				render_main_menu(frame, g_main_menu_sel);
+				text_ctrl_sync();
 				return true;
 			}
 		}
@@ -535,7 +488,9 @@ bool game_step(uint32_t* frame, uint32_t events){
 		g_state = STATE_MAIN_MENU;
 		g_main_menu_sel = 0;
 		render_main_menu(frame, g_main_menu_sel);
+		text_ctrl_sync();
 		break;
 	}
+	text_ctrl_sync();
 	return drew;
 }

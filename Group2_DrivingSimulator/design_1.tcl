@@ -37,6 +37,13 @@ if { [string first $scripts_vivado_version $current_vivado_version] == -1 } {
 # To test this script, run the following commands from Vivado Tcl console:
 # source design_1_script.tcl
 
+
+# The design that will be created by this Tcl script contains the following 
+# module references:
+# obstacle_render, text_render_wrapper
+
+# Please add the sources of those modules before sourcing this Tcl script.
+
 # If there is no project opened, this script will create a
 # project, but make sure you do not have an existing project
 # <./myproj/project_1.xpr> in the current working folder.
@@ -132,9 +139,10 @@ xilinx.com:user:obstacle_pos:1.0\
 xilinx.com:ip:proc_sys_reset:5.0\
 xilinx.com:ip:processing_system7:5.5\
 xilinx.com:ip:smartconnect:1.0\
-xilinx.com:user:text_render:1.0\
-user.org:user:vga_controller:1.0\
+xilinx.com:ip:util_vector_logic:2.0\
+user.org:user:vga_controller:1.1\
 xilinx.com:ip:xlconcat:2.1\
+xilinx.com:ip:xlconstant:1.1\
 "
 
    set list_ips_missing ""
@@ -152,6 +160,32 @@ xilinx.com:ip:xlconcat:2.1\
       set bCheckIPsPassed 0
    }
 
+}
+
+##################################################################
+# CHECK Modules
+##################################################################
+set bCheckModules 1
+if { $bCheckModules == 1 } {
+   set list_check_mods "\ 
+obstacle_render\
+text_render_wrapper\
+"
+
+   set list_mods_missing ""
+   common::send_gid_msg -ssname BD::TCL -id 2020 -severity "INFO" "Checking if the following modules exist in the project's sources: $list_check_mods ."
+
+   foreach mod_vlnv $list_check_mods {
+      if { [can_resolve_reference $mod_vlnv] == 0 } {
+         lappend list_mods_missing $mod_vlnv
+      }
+   }
+
+   if { $list_mods_missing ne "" } {
+      catch {common::send_gid_msg -ssname BD::TCL -id 2021 -severity "ERROR" "The following module(s) are not found in the project: $list_mods_missing" }
+      common::send_gid_msg -ssname BD::TCL -id 2022 -severity "INFO" "Please add source files for the missing module(s) above."
+      set bCheckIPsPassed 0
+   }
 }
 
 if { $bCheckIPsPassed != 1 } {
@@ -238,6 +272,13 @@ proc create_root_design { parentCell } {
    CONFIG.GPIO_BOARD_INTERFACE {leds_8bits} \
  ] $axi_gpio_1
 
+  # Create instance: axi_gpio_2, and set properties
+  set axi_gpio_2 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 axi_gpio_2 ]
+  set_property -dict [ list \
+   CONFIG.C_ALL_OUTPUTS {1} \
+   CONFIG.C_GPIO_WIDTH {5} \
+ ] $axi_gpio_2
+
   # Create instance: axi_timer_0, and set properties
   set axi_timer_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_timer:2.0 axi_timer_0 ]
 
@@ -259,6 +300,17 @@ proc create_root_design { parentCell } {
   # Create instance: obstacle_pos_0, and set properties
   set obstacle_pos_0 [ create_bd_cell -type ip -vlnv xilinx.com:user:obstacle_pos:1.0 obstacle_pos_0 ]
 
+  # Create instance: obstacle_render_0, and set properties
+  set block_name obstacle_render
+  set block_cell_name obstacle_render_0
+  if { [catch {set obstacle_render_0 [create_bd_cell -type module -reference $block_name $block_cell_name] } errmsg] } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2095 -severity "ERROR" "Unable to add referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   } elseif { $obstacle_render_0 eq "" } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   }
+  
   # Create instance: proc_sys_reset_0, and set properties
   set proc_sys_reset_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 proc_sys_reset_0 ]
 
@@ -666,11 +718,26 @@ proc create_root_design { parentCell } {
    CONFIG.NUM_MI {6} \
  ] $smartconnect_0
 
-  # Create instance: text_render_1, and set properties
-  set text_render_1 [ create_bd_cell -type ip -vlnv xilinx.com:user:text_render:1.0 text_render_1 ]
+  # Create instance: text_render_wrapper_0, and set properties
+  set block_name text_render_wrapper
+  set block_cell_name text_render_wrapper_0
+  if { [catch {set text_render_wrapper_0 [create_bd_cell -type module -reference $block_name $block_cell_name] } errmsg] } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2095 -severity "ERROR" "Unable to add referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   } elseif { $text_render_wrapper_0 eq "" } {
+     catch {common::send_gid_msg -ssname BD::TCL -id 2096 -severity "ERROR" "Unable to referenced block <$block_name>. Please add the files for ${block_name}'s definition into the project."}
+     return 1
+   }
+  
+  # Create instance: util_vector_logic_0, and set properties
+  set util_vector_logic_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:util_vector_logic:2.0 util_vector_logic_0 ]
+  set_property -dict [ list \
+   CONFIG.C_OPERATION {not} \
+   CONFIG.LOGO_FILE {data/sym_notgate.png} \
+ ] $util_vector_logic_0
 
-  # Create instance: vga_controller_0, and set properties
-  set vga_controller_0 [ create_bd_cell -type ip -vlnv user.org:user:vga_controller:1.0 vga_controller_0 ]
+  # Create instance: vga_controller_1, and set properties
+  set vga_controller_1 [ create_bd_cell -type ip -vlnv user.org:user:vga_controller:1.1 vga_controller_1 ]
   set_property -dict [ list \
    CONFIG.h_back_porch {248} \
    CONFIG.h_front_porch {48} \
@@ -678,19 +745,28 @@ proc create_root_design { parentCell } {
    CONFIG.h_sync_pulse {112} \
    CONFIG.horizontal_length {1280} \
    CONFIG.image_buffer1_baseaddr {0x00900000} \
-   CONFIG.image_buffer2_baseaddr {0x00E00000} \
    CONFIG.v_back_porch {38} \
    CONFIG.v_front_porch {1} \
    CONFIG.v_sync_polarity {"1"} \
    CONFIG.v_sync_pulse {3} \
    CONFIG.vertical_length {1024} \
- ] $vga_controller_0
+ ] $vga_controller_1
 
   # Create instance: xlconcat_0, and set properties
   set xlconcat_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconcat:2.1 xlconcat_0 ]
   set_property -dict [ list \
    CONFIG.NUM_PORTS {16} \
  ] $xlconcat_0
+
+  # Create instance: xlconstant_0, and set properties
+  set xlconstant_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_0 ]
+
+  # Create instance: xlconstant_1, and set properties
+  set xlconstant_1 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant:1.1 xlconstant_1 ]
+  set_property -dict [ list \
+   CONFIG.CONST_VAL {00001} \
+   CONFIG.CONST_WIDTH {5} \
+ ] $xlconstant_1
 
   # Create interface connections
   connect_bd_intf_net -intf_net axi_gpio_0_GPIO [get_bd_intf_ports btns_5bits] [get_bd_intf_pins axi_gpio_0/GPIO]
@@ -704,34 +780,48 @@ proc create_root_design { parentCell } {
   connect_bd_intf_net -intf_net smartconnect_0_M02_AXI [get_bd_intf_pins axi_gpio_1/S_AXI] [get_bd_intf_pins smartconnect_0/M02_AXI]
   connect_bd_intf_net -intf_net smartconnect_0_M03_AXI [get_bd_intf_pins lfsr_ip_0/S00_AXI] [get_bd_intf_pins smartconnect_0/M03_AXI]
   connect_bd_intf_net -intf_net smartconnect_0_M04_AXI [get_bd_intf_pins obstacle_pos_0/S00_AXI] [get_bd_intf_pins smartconnect_0/M04_AXI]
-  connect_bd_intf_net -intf_net smartconnect_0_M05_AXI [get_bd_intf_pins smartconnect_0/M05_AXI] [get_bd_intf_pins text_render_1/S00_AXI]
-  connect_bd_intf_net -intf_net vga_controller_0_M_AXI [get_bd_intf_pins processing_system7_0/S_AXI_HP0] [get_bd_intf_pins vga_controller_0/M_AXI]
+  connect_bd_intf_net -intf_net smartconnect_0_M05_AXI [get_bd_intf_pins axi_gpio_2/S_AXI] [get_bd_intf_pins smartconnect_0/M05_AXI]
+  connect_bd_intf_net -intf_net vga_controller_1_M_AXI [get_bd_intf_pins processing_system7_0/S_AXI_HP0] [get_bd_intf_pins vga_controller_1/M_AXI]
 
   # Create port connections
   connect_bd_net -net axi_gpio_0_ip2intc_irpt [get_bd_pins axi_gpio_0/ip2intc_irpt] [get_bd_pins xlconcat_0/In1]
   connect_bd_net -net axi_timer_0_interrupt [get_bd_pins axi_timer_0/interrupt] [get_bd_pins xlconcat_0/In0]
-  connect_bd_net -net clk_wiz_0_clk_out1 [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins proc_sys_reset_0/slowest_sync_clk] [get_bd_pins vga_controller_0/pixel_clk]
+  connect_bd_net -net clk_wiz_0_clk_out1 [get_bd_pins clk_wiz_0/clk_out1] [get_bd_pins proc_sys_reset_0/slowest_sync_clk] [get_bd_pins text_render_wrapper_0/clk] [get_bd_pins vga_controller_1/pixel_clk]
+  connect_bd_net -net obstacle_pos_0_obs_h [get_bd_pins obstacle_pos_0/obs_h] [get_bd_pins obstacle_render_0/obs_h]
+  connect_bd_net -net obstacle_pos_0_obs_w [get_bd_pins obstacle_pos_0/obs_w] [get_bd_pins obstacle_render_0/obs_w]
+  connect_bd_net -net obstacle_pos_0_obs_x [get_bd_pins obstacle_pos_0/obs_x] [get_bd_pins obstacle_render_0/obs_x]
+  connect_bd_net -net obstacle_pos_0_obs_y [get_bd_pins obstacle_pos_0/obs_y] [get_bd_pins obstacle_render_0/obs_y]
+  connect_bd_net -net obstacle_render_0_obstacle_on [get_bd_pins obstacle_render_0/obstacle_on] [get_bd_pins vga_controller_1/obstacle_on]
+  connect_bd_net -net obstacle_render_0_obstacle_rgb [get_bd_pins obstacle_render_0/obstacle_rgb] [get_bd_pins vga_controller_1/obstacle_rgb]
   connect_bd_net -net proc_sys_reset_0_interconnect_aresetn [get_bd_pins proc_sys_reset_0/interconnect_aresetn] [get_bd_pins smartconnect_0/aresetn]
-  connect_bd_net -net proc_sys_reset_0_peripheral_aresetn [get_bd_pins axi_gpio_0/s_axi_aresetn] [get_bd_pins axi_gpio_1/s_axi_aresetn] [get_bd_pins axi_timer_0/s_axi_aresetn] [get_bd_pins lfsr_ip_0/s00_axi_aresetn] [get_bd_pins obstacle_pos_0/s00_axi_aresetn] [get_bd_pins proc_sys_reset_0/peripheral_aresetn] [get_bd_pins text_render_1/s00_axi_aresetn] [get_bd_pins vga_controller_0/pixel_rstn] [get_bd_pins vga_controller_0/rstn]
-  connect_bd_net -net proc_sys_reset_0_peripheral_reset [get_bd_pins proc_sys_reset_0/peripheral_reset] [get_bd_pins vga_controller_0/fifo_rst]
-  connect_bd_net -net processing_system7_0_FCLK_CLK0 [get_bd_pins axi_gpio_0/s_axi_aclk] [get_bd_pins axi_gpio_1/s_axi_aclk] [get_bd_pins axi_timer_0/s_axi_aclk] [get_bd_pins clk_wiz_0/clk_in1] [get_bd_pins lfsr_ip_0/s00_axi_aclk] [get_bd_pins obstacle_pos_0/s00_axi_aclk] [get_bd_pins processing_system7_0/FCLK_CLK0] [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK] [get_bd_pins processing_system7_0/S_AXI_HP0_ACLK] [get_bd_pins smartconnect_0/aclk] [get_bd_pins text_render_1/s00_axi_aclk] [get_bd_pins vga_controller_0/clk]
+  connect_bd_net -net proc_sys_reset_0_peripheral_aresetn [get_bd_pins axi_gpio_0/s_axi_aresetn] [get_bd_pins axi_gpio_1/s_axi_aresetn] [get_bd_pins axi_gpio_2/s_axi_aresetn] [get_bd_pins axi_timer_0/s_axi_aresetn] [get_bd_pins lfsr_ip_0/s00_axi_aresetn] [get_bd_pins obstacle_pos_0/s00_axi_aresetn] [get_bd_pins proc_sys_reset_0/peripheral_aresetn] [get_bd_pins util_vector_logic_0/Op1] [get_bd_pins vga_controller_1/pixel_rstn] [get_bd_pins vga_controller_1/rstn]
+  connect_bd_net -net proc_sys_reset_0_peripheral_reset [get_bd_pins proc_sys_reset_0/peripheral_reset] [get_bd_pins vga_controller_1/fifo_rst]
+  connect_bd_net -net processing_system7_0_FCLK_CLK0 [get_bd_pins axi_gpio_0/s_axi_aclk] [get_bd_pins axi_gpio_1/s_axi_aclk] [get_bd_pins axi_gpio_2/s_axi_aclk] [get_bd_pins axi_timer_0/s_axi_aclk] [get_bd_pins clk_wiz_0/clk_in1] [get_bd_pins lfsr_ip_0/s00_axi_aclk] [get_bd_pins obstacle_pos_0/s00_axi_aclk] [get_bd_pins processing_system7_0/FCLK_CLK0] [get_bd_pins processing_system7_0/M_AXI_GP0_ACLK] [get_bd_pins processing_system7_0/S_AXI_HP0_ACLK] [get_bd_pins smartconnect_0/aclk] [get_bd_pins vga_controller_1/clk]
   connect_bd_net -net processing_system7_0_FCLK_RESET0_N [get_bd_pins clk_wiz_0/resetn] [get_bd_pins proc_sys_reset_0/ext_reset_in] [get_bd_pins processing_system7_0/FCLK_RESET0_N]
-  connect_bd_net -net processing_system7_0_S_AXI_HP0_RCOUNT [get_bd_pins processing_system7_0/S_AXI_HP0_RCOUNT] [get_bd_pins vga_controller_0/rfifo_count]
-  connect_bd_net -net vga_controller_0_VGA_B [get_bd_ports VGA_B] [get_bd_pins vga_controller_0/VGA_B]
-  connect_bd_net -net vga_controller_0_VGA_G [get_bd_ports VGA_G] [get_bd_pins vga_controller_0/VGA_G]
-  connect_bd_net -net vga_controller_0_VGA_HS [get_bd_ports VGA_HS] [get_bd_pins vga_controller_0/VGA_HS]
-  connect_bd_net -net vga_controller_0_VGA_R [get_bd_ports VGA_R] [get_bd_pins vga_controller_0/VGA_R]
-  connect_bd_net -net vga_controller_0_VGA_VS [get_bd_ports VGA_VS] [get_bd_pins vga_controller_0/VGA_VS]
+  connect_bd_net -net processing_system7_0_S_AXI_HP0_RCOUNT [get_bd_pins processing_system7_0/S_AXI_HP0_RCOUNT] [get_bd_pins vga_controller_1/rfifo_count]
+  connect_bd_net -net text_render_wrapper_0_text_on [get_bd_pins text_render_wrapper_0/text_on] [get_bd_pins vga_controller_1/text_on]
+  connect_bd_net -net text_render_wrapper_0_text_rgb [get_bd_pins text_render_wrapper_0/text_rgb] [get_bd_pins vga_controller_1/text_rgb]
+  connect_bd_net -net util_vector_logic_0_Res [get_bd_pins text_render_wrapper_0/rst] [get_bd_pins util_vector_logic_0/Res]
+  connect_bd_net -net vga_controller_1_VGA_B [get_bd_ports VGA_B] [get_bd_pins vga_controller_1/VGA_B]
+  connect_bd_net -net vga_controller_1_VGA_G [get_bd_ports VGA_G] [get_bd_pins vga_controller_1/VGA_G]
+  connect_bd_net -net vga_controller_1_VGA_HS [get_bd_ports VGA_HS] [get_bd_pins vga_controller_1/VGA_HS]
+  connect_bd_net -net vga_controller_1_VGA_R [get_bd_ports VGA_R] [get_bd_pins vga_controller_1/VGA_R]
+  connect_bd_net -net vga_controller_1_VGA_VS [get_bd_ports VGA_VS] [get_bd_pins vga_controller_1/VGA_VS]
+  connect_bd_net -net vga_controller_1_pix_x [get_bd_pins obstacle_render_0/pix_x] [get_bd_pins text_render_wrapper_0/pix_x] [get_bd_pins vga_controller_1/pix_x]
+  connect_bd_net -net vga_controller_1_pix_y [get_bd_pins obstacle_render_0/pix_y] [get_bd_pins text_render_wrapper_0/pix_y] [get_bd_pins vga_controller_1/pix_y]
+  connect_bd_net -net vga_controller_1_video_on [get_bd_pins obstacle_render_0/video_on] [get_bd_pins vga_controller_1/video_on]
   connect_bd_net -net xlconcat_0_dout [get_bd_pins processing_system7_0/IRQ_F2P] [get_bd_pins xlconcat_0/dout]
+  connect_bd_net -net xlconstant_0_dout [get_bd_pins obstacle_render_0/obstacle_enable] [get_bd_pins xlconstant_0/dout]
+  connect_bd_net -net xlconstant_1_dout [get_bd_pins text_render_wrapper_0/text_ctrl] [get_bd_pins xlconstant_1/dout]
 
   # Create address segments
   assign_bd_address -offset 0x41200000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_gpio_0/S_AXI/Reg] -force
   assign_bd_address -offset 0x41210000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_gpio_1/S_AXI/Reg] -force
+  assign_bd_address -offset 0x41220000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_gpio_2/S_AXI/Reg] -force
   assign_bd_address -offset 0x40000000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_timer_0/S_AXI/Reg] -force
   assign_bd_address -offset 0x43C00000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs lfsr_ip_0/S00_AXI/S00_AXI_reg] -force
   assign_bd_address -offset 0x43C10000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs obstacle_pos_0/S00_AXI/S00_AXI_reg] -force
-  assign_bd_address -offset 0x43C20000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs text_render_1/S00_AXI/S00_AXI_reg] -force
-  assign_bd_address -offset 0x00000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces vga_controller_0/M_AXI] [get_bd_addr_segs processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM] -force
+  assign_bd_address -offset 0x00000000 -range 0x20000000 -target_address_space [get_bd_addr_spaces vga_controller_1/M_AXI] [get_bd_addr_segs processing_system7_0/S_AXI_HP0/HP0_DDR_LOWOCM] -force
 
 
   # Restore current instance
