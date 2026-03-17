@@ -12,6 +12,9 @@
 extern int drive_car_x;
 extern int drive_forward;
 
+static int g_lane = 1;         // current lane: 0 = left, 1 = center, 2 = right
+static int g_target_lane = 1;  // where the car is moving to
+
 enum GameState : uint8_t {
     STATE_MAIN_MENU = 0,
     STATE_GAME_STILL,
@@ -23,6 +26,8 @@ enum BlinkerState : uint8_t {
 	BLINKER_LEFT,
 	BLINKER_RIGHT
 };
+
+static BlinkerState g_blinker = BLINKER_OFF;
 
 // Call once at startup
 void game_init();

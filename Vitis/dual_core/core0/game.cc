@@ -16,6 +16,12 @@
 int drive_car_x = 0;    // left/right position of pixels
 int drive_forward = 0;  // drive car forward
 
+// milestone 4
+int drive_speed = 0;         // current speed
+int drive_odometer = 0;      // accumulated distance
+bool drive_gas_on = false;
+bool drive_brake_on = false;
+
 // blinker states
 static BlinkerState g_blinker_state = BLINKER_OFF; // off by default
 static bool g_blink_visible = false;
@@ -55,6 +61,11 @@ static const int STEER_MAX = 30;          // clamp
 static const int STEER_STEP = 2;          // per tick while held
 static const int STEER_RETURN_STEP = 1;   // per tick toward 0 when straight
 static const int CANCEL_OPPOSITE_THRESH = 18; // how "far" opposite needed
+
+static int g_signal_move_count = 0;
+static const int SIGNAL_CANCEL_PRESSES = 3;
+static int g_blink_start_x = 0;
+static bool g_blink_tracking = false;
 
 /**
  * ===============
@@ -146,6 +157,13 @@ static bool blinker_tick(){
 		g_blinker_state = desired;
 		g_blink_counter = 0;
 		g_blink_visible = (desired != BLINKER_OFF);
+		if(desired != BLINKER_OFF){
+			g_blink_start_x = drive_car_x;   // remember where lane change started
+			g_blink_tracking = true;
+		}
+		else{
+			g_blink_tracking = false;
+		}
 		changed = true;
 	}
 
@@ -153,6 +171,7 @@ static bool blinker_tick(){
 	if(g_blinker_state == BLINKER_OFF){
 		if(g_blink_visible) changed = true;
 		g_blink_visible = false;
+		g_blink_tracking = false;
 		blinker_apply_leds();
 		return changed;
 	}
@@ -211,7 +230,7 @@ static void render_main_menu(uint32_t* frame, int sel){
 
 static void render_pause_overlay(uint32_t* frame, int sel){
     if(g_game_to_pause){
-    	// Darken what’s already on screen
+    	// Darken whatï¿½s already on screen
     	darken_frame(frame);
     }
 
@@ -260,6 +279,12 @@ void game_init(){
 	drive_car_x = right_lane_start();  // left lane start
 	drive_forward = 0;
 
+	g_blinker_state = BLINKER_OFF;
+	g_blink_visible = false;
+	g_blink_counter = 0;
+	g_blink_start_x = 0;
+	g_blink_tracking = false;
+
 	xil_printf("User starting position = %d\r\n", drive_car_x);
 }
 
@@ -295,6 +320,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 	const bool confirm = (events & EV_CONFIRM) != 0;
 	const bool pause = (events & EV_PAUSE) != 0;
 
+
 	if(g_state == STATE_GAME_STILL){
 		SteerDir sd = input_get_steer_dir();
 
@@ -314,12 +340,12 @@ bool game_step(uint32_t* frame, uint32_t events){
 		if(g_steer_pos > STEER_MAX) g_steer_pos = STEER_MAX;
 		if(g_steer_pos < -STEER_MAX) g_steer_pos = -STEER_MAX;
 
-		if(input_left_blinker_armed() && g_steer_pos >= CANCEL_OPPOSITE_THRESH){
-			input_cancel_left_blinker();   // latch cancels until switch off then on
-		}
-		if(input_right_blinker_armed() && g_steer_pos <= -CANCEL_OPPOSITE_THRESH){
-			input_cancel_right_blinker();
-		}
+//		if(input_left_blinker_armed() && g_steer_pos >= CANCEL_OPPOSITE_THRESH){
+//			input_cancel_left_blinker();   // latch cancels until switch off then on
+//		}
+//		if(input_right_blinker_armed() && g_steer_pos <= -CANCEL_OPPOSITE_THRESH){
+//			input_cancel_right_blinker();
+//		}
 	}
 
 	switch(g_state){
@@ -339,12 +365,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 				// initialize driving position
 				drive_car_x = right_lane_start();
 				drive_forward = 0;
-
-				int road_center = (W / 2) + drive_car_x;
-
-				xil_printf("START DRIVE:\r\n");
-				xil_printf("  car_offset = %d\r\n", drive_car_x);
-				xil_printf("  road_center = %d\r\n", road_center);
 
 				g_still_dirty_border = true;
 				g_still_dirty_game_still = true;
@@ -367,6 +387,88 @@ bool game_step(uint32_t* frame, uint32_t events){
 	}break;
 
 	case STATE_GAME_STILL: {
+
+		// ***** This part is elaine's milestone 3 + 4
+		// *****
+
+		if(right){ // steer right
+			drive_car_x -= 40;
+			g_still_dirty_game_still = true;
+
+		}
+		if(left){ // steer left
+			drive_car_x += 40;
+			g_still_dirty_game_still = true;
+		}
+
+		// clamp so it doesn't go insane
+		if(drive_car_x < -250) drive_car_x = -250;
+		if(drive_car_x >  250) drive_car_x =  250;
+
+		int lane_divider_x = get_lane_divider_x_near_car();
+
+		// cancel blinker once car has crossed the lane divider
+		if(g_blink_tracking){
+		    const int car_screen_x = W / 2;
+
+		    // this value will change depending on our sprite
+		    const int CAR_HALF_W = 30;
+
+		    // extra safety margin so it turns off a little later
+		    const int CLEAR_MARGIN = 6;
+
+		    if(g_blinker_state == BLINKER_LEFT){
+		        // divider must pass the car's RIGHT edge
+		        if(lane_divider_x > (car_screen_x + CAR_HALF_W + CLEAR_MARGIN)){
+		            input_cancel_left_blinker();
+		            g_blink_tracking = false;
+		            g_still_dirty_hud = true;
+		        }
+		    }
+		    else if(g_blinker_state == BLINKER_RIGHT){
+		        // divider must pass the car's LEFT edge
+		        if(lane_divider_x < (car_screen_x - CAR_HALF_W - CLEAR_MARGIN)){
+		            input_cancel_right_blinker();
+		            g_blink_tracking = false;
+		            g_still_dirty_hud = true;
+		        }
+		    }
+		}
+
+		if(up)
+//			drive_forward += 40;
+		{
+			drive_gas_on = up;
+			drive_brake_on = down;
+
+			// vehicle physics
+			if (drive_gas_on && !drive_brake_on) {
+			    drive_speed += 2;
+			}
+			else if (drive_brake_on && !drive_gas_on) {
+			    drive_speed -= 4;
+			}
+			else {
+			    drive_speed -= 1; // slowdown
+			}
+
+			// clamp speed
+			if (drive_speed < 0) drive_speed = 0;
+			if (drive_speed > 180) drive_speed = 180;
+
+			// accumulate motion / odometer
+			drive_forward += drive_speed;
+			drive_odometer += drive_speed;
+
+			// if any of these changed, redraw HUD + road
+			g_still_dirty_game_still = true;
+			g_still_dirty_hud = true;
+		}
+
+		// *****
+		// 		end of elaine's milestone 3 + 4
+		// *****
+
 		if(blinker_tick()){
 			g_still_dirty_hud = true;
 		}
@@ -393,45 +495,11 @@ bool game_step(uint32_t* frame, uint32_t events){
 		if(g_still_dirty_hud){
 			bool left_vis  = (g_blinker_state == BLINKER_LEFT)  && g_blink_visible;
 			bool right_vis = (g_blinker_state == BLINKER_RIGHT) && g_blink_visible;
+			render_game_hud(frame);
 			render_game_blinker_arrows(frame, left_vis, right_vis);
 			g_still_dirty_hud = false;
 			drew = true;
 		}
-
-		// ***** This part is elaine's milestone 3
-		//		need to see how to integrate with darrens milestone 3
-		// *****
-
-		if(right){ // steer right
-			drive_car_x -= 40;
-
-			int road_center = (W / 2) + drive_car_x;
-
-			xil_printf("STEER RIGHT:\r\n");
-			xil_printf("  car_offset = %d\r\n", drive_car_x);
-			xil_printf("  road_center = %d\r\n", road_center);
-
-		}
-		if(left){ // steer left
-			drive_car_x += 40;
-
-			int road_center = (W / 2) + drive_car_x;
-
-			xil_printf("STEER LEFT:\r\n");
-			xil_printf("  car_offset = %d\r\n", drive_car_x);
-			xil_printf("  road_center = %d\r\n", road_center);
-		}
-
-		// clamp so it doesn't go insane
-		if(drive_car_x < -250) drive_car_x = -250;
-		if(drive_car_x >  250) drive_car_x =  250;
-
-		// confirm = "forward"
-		if(confirm) drive_forward += 40;
-
-		// *****
-		// 		end of elaine's milestone 3
-		// *****
 
 		// if pause button, then bring up pause menu
 		if(pause){

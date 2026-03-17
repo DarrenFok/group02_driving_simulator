@@ -14,6 +14,10 @@ static const int UI_TOP_H = 90;
 static const int UI_BOT_H = 90;
 static const int MARGIN_X = 70;
 
+extern int drive_speed;
+extern int drive_odometer;
+extern bool drive_gas_on;
+extern bool drive_brake_on;
 /**
  * ================
  * Helper Functions
@@ -28,6 +32,42 @@ static inline void get_playfield_rect(int &px0,int &py0,int &pw,int &ph){
     int py1 = H - UI_BOT_H - 1;
     pw = px1 - px0 + 1;
     ph = py1 - py0 + 1;
+}
+
+// white line on road
+int get_lane_divider_x_near_car(){
+    int px0, py0, play_w, play_h;
+    get_playfield_rect(px0, py0, play_w, play_h);
+
+    int px1 = px0 + play_w - 1;
+    int py1 = py0 + play_h - 1;
+
+    int sky_h = play_h / 6;
+    int y_horizon = py0 + sky_h;
+
+    const int midX = (px0 + px1) / 2;
+
+    const int halfW_far  = (int)(play_w * 0.18f);
+    const int halfW_near = (int)(play_w * 0.48f);
+
+    // pick a row near the bottom where the car visually is
+    int y = py1 - 40;
+
+    float t = (float)(y - y_horizon) / (float)(py1 - y_horizon);
+    if(t < 0.0f) t = 0.0f;
+    if(t > 1.0f) t = 1.0f;
+
+    int halfW = (int)(halfW_far * (1.0f - t) + halfW_near * t);
+
+    int car_x = drive_car_x;
+
+    const float steer_min = 0.05f;
+    float steer = steer_min + (1.0f - steer_min) * t;
+
+    int cx = midX + (int)(car_x * steer);
+
+    // white divider center
+    return cx;
 }
 
 // arrow geometry (same as your render_game_still)
@@ -284,6 +324,127 @@ void render_game_border(uint32_t* frame){
 }
 
 /**
+ * Functions to draw 7-segment display
+ */
+
+// sources: https://cplusplus.com/forum/general/235116/
+//			https://www.geeksforgeeks.org/digital-logic/seven-segment-displays/
+
+static void draw_segment_h(uint32_t* frame, int x, int y, int w, int t, uint32_t col){
+    draw_rect(frame, x, y, w, t, col);
+}
+
+static void draw_segment_v(uint32_t* frame, int x, int y, int t, int h, uint32_t col){
+    draw_rect(frame, x, y, t, h, col);
+}
+
+static void draw_digit_7seg(uint32_t* frame, int x, int y, int scale, int digit, uint32_t on_col, uint32_t off_col){
+    // segment sizes
+    int t = 3 * scale;      // thickness
+    int w = 14 * scale;     // horizontal length
+    int h = 18 * scale;     // vertical length
+
+    // segment positions
+    //   a
+    // f   b
+    //   g
+    // e   c
+    //   d
+
+    bool a=0,b=0,c=0,d=0,e=0,f=0,g=0;
+
+    switch(digit){
+        case 0: a=b=c=d=e=f=1; break;
+        case 1: b=c=1; break;
+        case 2: a=b=d=e=g=1; break;
+        case 3: a=b=c=d=g=1; break;
+        case 4: b=c=f=g=1; break;
+        case 5: a=c=d=f=g=1; break;
+        case 6: a=c=d=e=f=g=1; break;
+        case 7: a=b=c=1; break;
+        case 8: a=b=c=d=e=f=g=1; break;
+        case 9: a=b=c=d=f=g=1; break;
+        default: break;
+    }
+
+    uint32_t ca = a ? on_col : off_col;
+    uint32_t cb = b ? on_col : off_col;
+    uint32_t cc = c ? on_col : off_col;
+    uint32_t cd = d ? on_col : off_col;
+    uint32_t ce = e ? on_col : off_col;
+    uint32_t cf = f ? on_col : off_col;
+    uint32_t cg = g ? on_col : off_col;
+
+    // a
+    draw_segment_h(frame, x + t,         y,             w, t, ca);
+    // b
+    draw_segment_v(frame, x + t + w,     y + t,         t, h, cb);
+    // c
+    draw_segment_v(frame, x + t + w,     y + 2*t + h,   t, h, cc);
+    // d
+    draw_segment_h(frame, x + t,         y + 2*t + 2*h, w, t, cd);
+    // e
+    draw_segment_v(frame, x,             y + 2*t + h,   t, h, ce);
+    // f
+    draw_segment_v(frame, x,             y + t,         t, h, cf);
+    // g
+    draw_segment_h(frame, x + t,         y + t + h,     w, t, cg);
+}
+
+static void draw_number_7seg(uint32_t* frame, int x, int y, int scale,
+                             int value, int digits,
+                             uint32_t on_col, uint32_t off_col)
+{
+    if (value < 0) value = 0;
+
+    int place_div = 1;
+    for (int i = 1; i < digits; i++) place_div *= 10;
+
+    int digit_w = (14 * scale) + 2 * (3 * scale);   // total digit width
+    int spacing = 6 * scale;
+
+    for (int i = 0; i < digits; i++) {
+        int d = (value / place_div) % 10;
+        draw_digit_7seg(frame, x + i * (digit_w + spacing), y, scale, d, on_col, off_col);
+        place_div /= 10;
+    }
+}
+
+/**
+ * End of 7-segment display
+ */
+
+void render_game_hud(uint32_t* frame){
+    // clear HUD strips
+    draw_rect(frame, 0, 0, W, UI_TOP_H, COL_BLACK);
+    draw_rect(frame, 0, H - UI_BOT_H, W, UI_BOT_H, COL_BLACK);
+
+    uint32_t on_col  = RGB(255, 0, 0);
+    uint32_t off_col = RGB(60, 20, 20);
+
+    // speed: 3 digits
+    int speed_val = drive_speed;
+    if (speed_val > 999) speed_val = 999;
+    draw_number_7seg(frame, W/2 - 40, 20, 1, speed_val, 3, on_col, off_col);
+
+    // odometer: 6 digits
+    int odo_val = drive_odometer % 1000000;
+    draw_number_7seg(frame, W/2 - 80, H - UI_BOT_H + 20, 1, odo_val, 6, RGB(0,255,180), RGB(20,60,50));
+}
+
+void render_game_border(uint32_t* frame){
+    // Entire screen black (HUD bars + outside frame)
+    fill_screen(frame, COL_BLACK);
+
+    // Draw border around playfield
+    int px0, py0, pw, ph;
+    get_playfield_rect(px0, py0, pw, ph);
+    draw_border(frame, px0, py0, pw, ph, 2, RGB(10,10,10));
+
+    // HUD text will go here later
+}
+
+/**
  * Render game still, including UI, blinker arrows, grass, road and sky
  */
 void render_game_still(uint32_t* frame){
@@ -347,8 +508,8 @@ void render_game_still(uint32_t* frame){
 	int car_x = drive_car_x;
 	int drive = drive_forward;
 
-	for(int y = y_horizon; y <= px1; y++){
-		float t = (float)(y - y_horizon) / (float)(px1 - y_horizon); // 0..1
+	for(int y = y_horizon; y <= py1; y++){
+		float t = (float)(y - y_horizon) / (float)(py1 - y_horizon); // 0..1
 
 		// road widens toward bottom
 		int halfW = (int)(halfW_far * (1.0f - t) + halfW_near * t);
