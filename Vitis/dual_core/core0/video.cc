@@ -311,6 +311,18 @@ void fill_triangle(uint32_t* frame, int x0, int y0, int x1, int y1, int x2, int 
 	}
 }
 
+void render_game_border(uint32_t* frame){
+    // Entire screen black (HUD bars + outside frame)
+    fill_screen(frame, COL_BLACK);
+
+    // Draw border around playfield
+    int px0, py0, pw, ph;
+    get_playfield_rect(px0, py0, pw, ph);
+    draw_border(frame, px0, py0, pw, ph, 2, RGB(10,10,10));
+
+    // HUD text will go here later
+}
+
 /**
  * Functions to draw 7-segment display
  */

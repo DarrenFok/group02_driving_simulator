@@ -22,6 +22,7 @@ static const uint32_t BTN_CENTRE_MASK = 0x01; // btn1
 
 // switch masks
 static const uint32_t SW_RIGHT_MASK = 1u << 0; // right most switch (right signal)
+static const uint32_t SW_LANE_VIOLATION_DEMO_MASK = 1u << 4;
 static const uint32_t SW_LEFT_MASK = 1u << 7; // left most switch (left signal)
 
 // Debounce constants
@@ -48,7 +49,7 @@ static const int GPIO_1_LED_CH = 1;
 
 /*
  * Takes red, green and blue values and converts it into a RGB color code
- * Desired format: 0x00RRGGBB
+ * Desired format: 0x00BBGGRR
  * Source: https://www.w3schools.com/html/html_colors_hex.asp
  *
  * int r: Red value
@@ -61,6 +62,10 @@ static inline uint32_t RGB(uint8_t r, uint8_t g, uint8_t b){
 	return ((uint32_t)b << 16 | (uint32_t)g << 8 | (uint32_t)r);
 }
 
+static inline int clamp_int(int v, int low, int high){
+	return (v < low) ? low : (v > high) ? high : v;
+}
+
 // colors
 static const uint32_t COL_BLACK = RGB(0, 0, 0);
 static const uint32_t COL_SKY   = RGB(24, 178, 235);
@@ -71,5 +76,19 @@ static const uint32_t COL_ARROW = RGB(0, 140, 0);
 
 static const uintptr_t FB0_ADDR = 0x00900000;
 static const uintptr_t FB1_ADDR = 0x00E00000;
+
+// obstacle rendering block
+#define OBST_BASEADDR XPAR_OBSTACLE_POS_0_S00_AXI_BASEADDR
+#define OBST_REG_CTRL 0x00
+#define OBST_REG_SEED 0x04
+#define OBST_REG_XY 0x08
+#define OBST_REG_WH 0x0C
+
+// LFSR
+#define LFSR_BASEADDR XPAR_LFSR_IP_0_S00_AXI_BASEADDR
+
+// text rendering
+#define TEXT_CTRL_GPIO_DEVICE_ID XPAR_AXI_GPIO_2_DEVICE_ID
+#define TEXT_CTRL_GPIO_CHANNEL 1
 
 #endif

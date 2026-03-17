@@ -9,8 +9,9 @@
 #include "video.h"
 #include "config.h"
 
+#include "xparameters.h"
 #include "xgpio.h"
-#include "xil_printf.h"
+#include <xil_printf.h>
 
 // blinker states
 static BlinkerState g_blinker_state = BLINKER_OFF; // off by default
@@ -21,36 +22,36 @@ static const int BLINK_HALF_PERIOD_TICKS = 3;
 
 static GameState g_state = STATE_MAIN_MENU;
 
-// menu selection: 0 = start, 1 = quit
-static int g_main_menu_sel = 0;
-
-// pause menu: 0 = continue, 1 = quit to main menu
-static int g_pause_menu_sel = 0;
-
-// if user quits at menu, show black screen and halt program
-static bool g_quit_requested = false;
-
-// if going from game still to pause, to avoid re-rendering game still, then pause
-static bool g_game_to_pause = false;
+static int g_main_menu_sel = 0; // menu selection: 0 = start, 1 = quit
+static int g_pause_menu_sel = 0; // pause menu: 0 = continue, 1 = quit to main menu
+static bool g_quit_requested = false; // if user quits at menu, show black screen and halt program
+static bool g_game_to_pause = false; // if going from game still to pause, to avoid re-rendering game still, then pause
 
 extern XGpio Gpio_1;
 
+// variables determining whether still needs to be re-rendered
 static bool g_menu_dirty = true;
 static bool g_still_dirty_border = true;
 static bool g_still_dirty_game_still = true;
 static bool g_still_dirty_hud = true;
 static bool g_pause_dirty = true;
 
-//static SteerDir g_last_steer = STEER_STRAIGHT;
+static int g_steer_pos = 0; // steering position: negative = left, positive = right
 
-// steering position: negative = left, positive = right
-static int g_steer_pos = 0;
-
-// tune these
+// TODO: tune these
 static const int STEER_MAX = 30;          // clamp
 static const int STEER_STEP = 2;          // per tick while held
 static const int STEER_RETURN_STEP = 1;   // per tick toward 0 when straight
 static const int CANCEL_OPPOSITE_THRESH = 18; // how "far" opposite needed
+
+// obstacle spawning
+static ObstaclePosition g_ob_hw;
+static bool g_ob_valid = false;
+static int g_forward_step_count = 0;
+static const int OB_FORWARD_SPAWN_RATE = 5; // every 5 forward steps, new obstacle drawn
+
+static XGpio GpioTextCtrl;
+static bool g_text_gpio_ready = false;
 
 /**
  * ===============
@@ -58,24 +59,9 @@ static const int CANCEL_OPPOSITE_THRESH = 18; // how "far" opposite needed
  * ===============
  */
 
-//static void blinker_set(BlinkerState s){
-//	if(g_blinker_state == s) return;
-//
-//	g_blinker_state = s;
-//
-//	// reset blinking phase when changing states
-//	g_blink_counter = 0;
-//	g_blink_visible = (s != BLINKER_OFF);
-//
-////	// debug print (to remove later)
-////	switch(s){
-////	case BLINKER_OFF: xil_printf("blinker OFF\r\n"); break;
-////	case BLINKER_LEFT: xil_printf("blinker left ARMED \r\n"); break;
-////	case BLINKER_RIGHT: xil_printf("blinker right ARMED \r\n"); break;
-////
-////	}
-//}
-
+/**
+ * Turns on certain turn LEDs (leftmost or rightmost) depending on blinker state and whether it should be visible
+ */
 static void blinker_apply_leds(){
 	uint32_t led = 0;
 
@@ -90,6 +76,9 @@ static void blinker_apply_leds(){
 	XGpio_DiscreteWrite(&Gpio_1, GPIO_1_LED_CH, led);
 }
 
+/**
+ *
+ */
 static bool blinker_tick(){
 	bool changed = false;
 
@@ -133,6 +122,60 @@ static bool blinker_tick(){
 	return changed;
 }
 
+// Text render helpers
+
+/**
+ * Initialize the AXI GPIO peripheral used to send control bits to the text rendering hardware
+ */
+static void text_ctrl_init(){
+    int status = XGpio_Initialize(&GpioTextCtrl, TEXT_CTRL_GPIO_DEVICE_ID);
+    if(status == XST_SUCCESS){
+        XGpio_SetDataDirection(&GpioTextCtrl, TEXT_CTRL_GPIO_CHANNEL, 0x00000000); // all outputs
+        g_text_gpio_ready = true;
+    }
+    else{
+        g_text_gpio_ready = false;
+    }
+}
+
+/**
+ * Build bit field representing the game state, and writes to the FPGA
+ */
+static void text_ctrl_write(bool state_main_menu,
+                            bool state_pause,
+                            uint8_t menu_sel,
+                            bool lane_violation_demo){
+    if(!g_text_gpio_ready) return;
+
+    uint32_t v = 0;
+    v |= (state_main_menu ? 1u : 0u) << 0; // are we in main menu?
+    v |= (state_pause ? 1u : 0u) << 1; // are we paused?
+    v |= ((uint32_t)(menu_sel & 0x3)) << 2; // which menu selection is made
+    v |= (lane_violation_demo ? 1u : 0u) << 4; // is the lane violation demo signal being emitted
+
+    XGpio_DiscreteWrite(&GpioTextCtrl, TEXT_CTRL_GPIO_CHANNEL, v);
+}
+
+/**
+ * Determines the game state and updates the FPGA with the current control signals
+ */
+static void text_ctrl_sync(){
+    bool state_main_menu = (g_state == STATE_MAIN_MENU);
+    bool state_pause = (g_state == STATE_PAUSED);
+
+    uint8_t sel = 0;
+    if(g_state == STATE_MAIN_MENU){
+        sel = (uint8_t)g_main_menu_sel;
+    }
+    else if(g_state == STATE_PAUSED){
+        sel = (uint8_t)g_pause_menu_sel;
+    }
+
+    bool lane_violation_demo = input_lane_violation_demo();
+
+    text_ctrl_write(state_main_menu, state_pause, sel, lane_violation_demo);
+}
+
 /**
  * ========================
  * Private Render functions
@@ -171,6 +214,7 @@ static void render_main_menu(uint32_t* frame, int sel){
 	else {
 		draw_border(frame, bx - 10, by1 - 10, box_w + 20, box_h + 20, 8, RGB(255, 255, 255));
 	}
+
 }
 
 static void render_pause_overlay(uint32_t* frame, int sel){
@@ -220,6 +264,14 @@ void game_init(){
 	g_pause_menu_sel = 0;
 	g_quit_requested = false;
 	g_menu_dirty = true;
+
+	// obstacles
+	g_ob_valid = false;
+	g_forward_step_count = 0;
+
+	text_ctrl_init();
+	text_ctrl_sync();
+
 }
 
 GameState get_game_state(){
@@ -238,11 +290,13 @@ bool game_step(uint32_t* frame, uint32_t events){
 		g_pause_dirty = true;
 		render_main_menu(frame, g_main_menu_sel);
 		drew = true;
+		text_ctrl_sync();
 		return drew;
 	}
 
 	if(g_quit_requested){
 		fill_screen(frame, RGB(0, 0, 0)); // make screen black
+		text_ctrl_sync();
 		return true;
 	}
 
@@ -294,11 +348,13 @@ bool game_step(uint32_t* frame, uint32_t events){
 				g_still_dirty_game_still = true;
 				g_still_dirty_hud = true;
 //				render_game_still(frame);
+				text_ctrl_sync();
 				return false;
 			}
 			else{ // quit
 				g_quit_requested = true;
 				fill_screen(frame, COL_BLACK);
+				text_ctrl_sync();
 				return true;
 			}
 		}
@@ -311,6 +367,32 @@ bool game_step(uint32_t* frame, uint32_t events){
 	}break;
 
 	case STATE_GAME_STILL: {
+		if(up){
+			g_forward_step_count++; // increase step count
+			xil_printf("up step=%d\r\n", g_forward_step_count);
+
+			if(g_forward_step_count >= OB_FORWARD_SPAWN_RATE){ // if 5 steps reached
+				g_forward_step_count = 0; // reset count
+
+				// get random seed from LFSR
+				uint32_t r = hw_lfsr_read();
+				xil_printf("SPAWN! lfsr=0x%08lx\r\n", (unsigned long)r);
+
+				// feed into obstacle_pos module
+				hw_obstacle_set_seed((uint8_t)(r & 0xFF));
+
+				// read new obstacle from HW
+				g_ob_hw = hw_obstacle_read();
+				g_ob_valid = true;
+
+				xil_printf("OB x=%d y=%d w=%d h=%d\r\n",
+				                   g_ob_hw.x, g_ob_hw.y, g_ob_hw.w, g_ob_hw.h);
+
+				// re-draw so that it appears
+				g_still_dirty_game_still = true;
+			}
+		}
+
 		if(blinker_tick()){
 			g_still_dirty_hud = true;
 		}
@@ -330,6 +412,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 		// re-draw whats needed
 		if(g_still_dirty_game_still){
 			render_game_still(frame);
+
 			g_still_dirty_game_still = false;
 			drew = true;
 		}
@@ -338,6 +421,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 			bool left_vis  = (g_blinker_state == BLINKER_LEFT)  && g_blink_visible;
 			bool right_vis = (g_blinker_state == BLINKER_RIGHT) && g_blink_visible;
 			render_game_blinker_arrows(frame, left_vis, right_vis);
+
 			g_still_dirty_hud = false;
 			drew = true;
 		}
@@ -347,20 +431,14 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_state = STATE_PAUSED;
 			g_pause_menu_sel = 0;
 			g_game_to_pause = true;
-//			render_pause_overlay(frame, g_pause_menu_sel);
-//			g_game_to_pause = false;
-//			drew = true;
 			g_pause_dirty = true;
+			text_ctrl_sync();
 			return false;
 		}
 	}break;
 
 	case STATE_PAUSED: {
 		bool changed = false;
-
-//		if(g_game_to_pause){ // only re-render game still if going from game still to pause
-//			render_game_still(frame);
-//		}
 
 		if(up || down){
 			g_pause_menu_sel = 1 - g_pause_menu_sel;
@@ -372,6 +450,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_still_dirty_border = true;
 			g_still_dirty_game_still = true;
 			g_still_dirty_hud = true;
+			text_ctrl_sync();
 			return false;
 		}
 
@@ -382,6 +461,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 				g_still_dirty_game_still = true;
 				g_still_dirty_hud = true;
 				render_game_still(frame);
+				text_ctrl_sync();
 				return true;
 			}
 
@@ -390,6 +470,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 				g_main_menu_sel = 0;
 				g_menu_dirty = true;
 				render_main_menu(frame, g_main_menu_sel);
+				text_ctrl_sync();
 				return true;
 			}
 		}
@@ -407,7 +488,9 @@ bool game_step(uint32_t* frame, uint32_t events){
 		g_state = STATE_MAIN_MENU;
 		g_main_menu_sel = 0;
 		render_main_menu(frame, g_main_menu_sel);
+		text_ctrl_sync();
 		break;
 	}
+	text_ctrl_sync();
 	return drew;
 }

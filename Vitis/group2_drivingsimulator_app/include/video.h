@@ -8,6 +8,7 @@
 #define VIDEO_H
 
 #include <stdint.h>
+#include <obstacle_pos.h>
 
 // fill entire screen with one color
 void fill_screen(uint32_t* frame, uint32_t color);
@@ -34,5 +35,8 @@ void fill_triangle(uint32_t* frame, int x0, int y0, int x1, int y1, int x2, int 
 void render_game_border(uint32_t* frame);
 void render_game_still(uint32_t* frame);
 void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis);
+
+// draw obstacle
+void draw_obstacle(uint32_t* frame, const ObstaclePosition* o, uint32_t color);
 
 #endif

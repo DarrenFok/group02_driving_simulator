@@ -9,6 +9,8 @@
 
 #include <algorithm>    // std::min/std::max
 
+#include <xil_printf.h>
+
 static const int UI_TOP_H = 90;
 static const int UI_BOT_H = 90;
 static const int MARGIN_X = 70;
@@ -337,20 +339,15 @@ void render_game_still(uint32_t* frame){
 
 void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
 {
-    // These match your render_game_still() arrow geometry
     const int UI_TOP_H = 90;
     const int ay = UI_TOP_H / 2;
     const int arrow_h = 40;
     const int arrow_w = 70;
 
-    // A little padding so we fully clear the arrow drawings
-    const int pad = 6;
+    // padding so we fully clear the arrow drawings
+    const int pad = 4;
 
-    // ---------
-    // Clear LEFT arrow region back to HUD background (black)
-    // Left arrow spans roughly:
-    // x: [30 .. 30+arrow_w+60], y: [ay-arrow_h .. ay+arrow_h]
-    // ---------
+    // left arrow background
     {
         const int x0 = 30 - pad;
         const int y0 = (ay - arrow_h) - pad;
@@ -359,11 +356,7 @@ void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
         draw_rect(frame, x0, y0, w, h, COL_BLACK);
     }
 
-    // ---------
-    // Clear RIGHT arrow region back to HUD background (black)
-    // Right arrow spans roughly:
-    // x: [W-30-arrow_w-60 .. W-30], y: [ay-arrow_h .. ay+arrow_h]
-    // ---------
+    // right arrow background
     {
         const int x0 = (W - 30 - arrow_w - 60) - pad;
         const int y0 = (ay - arrow_h) - pad;
@@ -372,9 +365,7 @@ void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
         draw_rect(frame, x0, y0, w, h, COL_BLACK);
     }
 
-    // ---------
-    // Draw arrows if visible
-    // ---------
+    // check visibility of arrow before rendering
     if(left_vis){
         // left arrow head
         fill_triangle(frame,
@@ -409,3 +400,27 @@ void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
             COL_ARROW);
     }
 }
+
+//void draw_obstacle(uint32_t* frame, const ObstaclePosition* o, uint32_t color){
+//	// create 4 points for the rectangle
+//	int x0 = o->x;
+//	int y0 = o->y;
+//	int x1 = (int)o->x + (int)o->w;
+//	int y1 = (int)o->y + (int)o->h;
+//
+//	// clamp points so it stays within the frame
+//	// TODO: For demo purposes, for now we will hard-code a rectangle in the road for obstacles to spawn. Later we need to change it to be
+//	//		within the trapezoid the road is presented as
+//	x0 = clamp_int(x0, 275, 811 - o->w);
+//	y0 = clamp_int(y0, 230, 933 - o->h);
+//	x1 = x0 + o->w;
+//	y1 = y0 + o->h;
+//
+//	for(int y = y0; y < y1; y++){
+//		uint32_t* row = frame + y * W;
+//		for(int x = x0; x < x1; x++){
+//			row[x] = color;
+//		}
+//	}
+//
+//}
