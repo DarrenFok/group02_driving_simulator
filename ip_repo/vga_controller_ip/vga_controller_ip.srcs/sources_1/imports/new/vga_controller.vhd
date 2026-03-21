@@ -50,6 +50,11 @@ entity vga_controller is
            obstacle_on : in STD_LOGIC;
            obstacle_rgb : in STD_LOGIC_VECTOR(11 downto 0);
            
+           text_on : in STD_LOGIC;
+           text_rgb : in STD_LOGIC_VECTOR(11 downto 0);
+           
+           show_obstacles : in STD_LOGIC;
+           
            clk : in STD_LOGIC;
            pixel_clk: in STD_LOGIC;
            rstn : in STD_LOGIC;
@@ -429,10 +434,16 @@ process(h_count)
 begin
         --if (fifo_empty = '0') then
             if(h_count < horizontal_length) then
-                if(obstacle_on = '1') then
+                if(text_on = '1') then
+                    VGA_R <= text_rgb(11 downto 8);
+                    VGA_G <= text_rgb(7 downto 4);
+                    VGA_B <= text_rgb(3 downto 0);
+                    
+                elsif(show_obstacles = '1' and obstacle_on = '1') then
                     VGA_R  <= obstacle_rgb(11 downto 8);
                     VGA_G  <= obstacle_rgb(7 downto 4);
                     VGA_B  <= obstacle_rgb(3 downto 0);
+                    
                 else
                     VGA_R  <= d_out(7 downto 4);
                     VGA_G  <= d_out(15 downto 12);
