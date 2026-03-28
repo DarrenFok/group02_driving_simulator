@@ -163,7 +163,7 @@ module LabTest_processing_system7_0_0 (
   input bit [5 : 0] S_AXI_HP0_WID,
   input bit [63 : 0] S_AXI_HP0_WDATA,
   input bit [7 : 0] S_AXI_HP0_WSTRB,
-  input bit [1 : 0] IRQ_F2P,
+  input bit [2 : 0] IRQ_F2P,
   output bit_as_bool FCLK_CLK0,
   output bit_as_bool FCLK_CLK1,
   output bit_as_bool FCLK_CLK2,
@@ -294,7 +294,7 @@ module LabTest_processing_system7_0_0 (I2C0_SDA_I,I2C0_SDA_O,I2C0_SDA_T,I2C0_SCL
   input bit [5 : 0] S_AXI_HP0_WID;
   input bit [63 : 0] S_AXI_HP0_WDATA;
   input bit [7 : 0] S_AXI_HP0_WSTRB;
-  input bit [1 : 0] IRQ_F2P;
+  input bit [2 : 0] IRQ_F2P;
   output wire FCLK_CLK0;
   output wire FCLK_CLK1;
   output wire FCLK_CLK2;
@@ -422,7 +422,7 @@ module LabTest_processing_system7_0_0 (I2C0_SDA_I,I2C0_SDA_O,I2C0_SDA_T,I2C0_SCL
   input bit [5 : 0] S_AXI_HP0_WID;
   input bit [63 : 0] S_AXI_HP0_WDATA;
   input bit [7 : 0] S_AXI_HP0_WSTRB;
-  input bit [1 : 0] IRQ_F2P;
+  input bit [2 : 0] IRQ_F2P;
   output wire FCLK_CLK0;
   output wire FCLK_CLK1;
   output wire FCLK_CLK2;

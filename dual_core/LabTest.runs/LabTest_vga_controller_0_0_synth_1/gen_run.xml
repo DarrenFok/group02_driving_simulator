@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="LabTest_vga_controller_0_0_synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1770853476">
+<GenRun Id="LabTest_vga_controller_0_0_synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1774729051">
   <File Type="PA-TCL" Name="LabTest_vga_controller_0_0.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="LabTest_vga_controller_0_0_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="LabTest_vga_controller_0_0_reports.tcl"/>
@@ -10,9 +10,8 @@
   <File Type="VDS-TIMINGSUMMARY" Name="LabTest_vga_controller_0_0_timing_summary_synth.rpt"/>
   <File Type="VDS-TIMING-PB" Name="LabTest_vga_controller_0_0_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/LabTest_vga_controller_0_0">
-    <File Path="$PSRCDIR/sources_1/bd/LabTest/ip/LabTest_vga_controller_0_0/LabTest_vga_controller_0_0.xci">
+    <File Path="$PSRCDIR/sources_1/bd/LabTest/ip/LabTest_vga_controller_0_0_2/LabTest_vga_controller_0_0.xci">
       <FileInfo>
-        <Attr Name="Library" Val="xil_defaultlib"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -24,9 +23,8 @@
     </Config>
   </FileSet>
   <FileSet Name="constrs_in" Type="BlockSrcs" RelSrcDir="$PSRCDIR/LabTest_vga_controller_0_0">
-    <File Path="$PSRCDIR/sources_1/bd/LabTest/ip/LabTest_vga_controller_0_0/LabTest_vga_controller_0_0.xci">
+    <File Path="$PSRCDIR/sources_1/bd/LabTest/ip/LabTest_vga_controller_0_0_2/LabTest_vga_controller_0_0.xci">
       <FileInfo>
-        <Attr Name="Library" Val="xil_defaultlib"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -44,7 +42,9 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020"/>
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020">
+      <Desc>Vivado Synthesis Defaults</Desc>
+    </StratHandle>
     <Step Id="synth_design"/>
   </Strategy>
 </GenRun>

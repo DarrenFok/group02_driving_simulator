@@ -1,8 +1,8 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Mon Feb  9 17:37:31 2026
-| Host         : lainey running 64-bit major release  (build 9200)
+| Date         : Sat Mar 28 13:18:30 2026
+| Host         : DESKTOP-RSLQOLI running 64-bit major release  (build 9200)
 | Command      : report_utilization -file LabTest_processing_system7_0_0_utilization_synth.rpt -pb LabTest_processing_system7_0_0_utilization_synth.pb
 | Design       : LabTest_processing_system7_0_0
 | Device       : 7z020clg484-1

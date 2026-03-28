@@ -17,7 +17,7 @@ proc create_report { reportName command } {
   }
 }
 namespace eval ::optrace {
-  variable script "C:/ENSC452/dual_core/LabTest.runs/impl_1/LabTest_wrapper.tcl"
+  variable script "E:/ENSC452/dual_core/LabTest.runs/impl_1/LabTest_wrapper.tcl"
   variable category "vivado_impl"
 }
 
@@ -115,6 +115,7 @@ proc step_failed { step } {
 OPTRACE "impl_1" END { }
 }
 
+set_msg_config -id {HDL-1065} -limit 10000
 
 OPTRACE "impl_1" START { ROLLUP_1 }
 OPTRACE "Phase: Init Design" START { ROLLUP_AUTO }
@@ -122,7 +123,7 @@ start_step init_design
 set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
-  set_param chipscope.maxJobs 5
+  set_param chipscope.maxJobs 3
 OPTRACE "create in-memory project" START { }
   create_project -in_memory -part xc7z020clg484-1
   set_property board_part em.avnet.com:zed:part0:1.4 [current_project]
@@ -130,29 +131,30 @@ OPTRACE "create in-memory project" START { }
   set_param project.singleFileAddWarning.threshold 0
 OPTRACE "create in-memory project" END { }
 OPTRACE "set parameters" START { }
-  set_property webtalk.parent_dir C:/ENSC452/dual_core/LabTest.cache/wt [current_project]
-  set_property parent.project_path C:/ENSC452/dual_core/LabTest.xpr [current_project]
+  set_property webtalk.parent_dir E:/ENSC452/dual_core/LabTest.cache/wt [current_project]
+  set_property parent.project_path E:/ENSC452/dual_core/LabTest.xpr [current_project]
   set_property ip_repo_paths {
-  C:/ENSC452/ip_repo
-  C:/ENSC452/vga_tutorial_students/vga_tutorial_students/vga_controller_ip
-  C:/ENSC452/dual_core/ac.uk_user_lms_pcore_1.0
-  C:/ENSC452/dual_core/led_controller_1.0
-  C:/ENSC452/dual_core/xilinx_com_hls_nco_1_0
-  C:/ENSC452/dual_core/zed_audio_ctrl_og
+  e:/ENSC452/ip_repo/lfsr_ip_1.0
+  e:/ENSC452/dual_core/ac.uk_user_lms_pcore_1.0
+  e:/ENSC452/dual_core/led_controller_1.0
+  e:/ENSC452/dual_core/xilinx_com_hls_nco_1_0
+  e:/ENSC452/dual_core/zed_audio_ctrl_og
+  e:/ENSC452/ip_repo/vga_controller_ip
+  e:/ENSC452/ip_repo/obstacle_pos_1.0
 } [current_project]
   update_ip_catalog
-  set_property ip_output_repo C:/ENSC452/dual_core/LabTest.cache/ip [current_project]
+  set_property ip_output_repo E:/ENSC452/dual_core/LabTest.cache/ip [current_project]
   set_property ip_cache_permissions {read write} [current_project]
   set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY} [current_project]
 OPTRACE "set parameters" END { }
 OPTRACE "add files" START { }
-  add_files -quiet C:/ENSC452/dual_core/LabTest.runs/synth_1/LabTest_wrapper.dcp
+  add_files -quiet E:/ENSC452/dual_core/LabTest.runs/synth_1/LabTest_wrapper.dcp
   set_msg_config -source 4 -id {BD 41-1661} -limit 0
   set_param project.isImplRun true
-  add_files C:/ENSC452/dual_core/LabTest.srcs/sources_1/bd/LabTest/LabTest.bd
+  add_files E:/ENSC452/dual_core/LabTest.srcs/sources_1/bd/LabTest/LabTest.bd
   set_param project.isImplRun false
 OPTRACE "read constraints: implementation" START { }
-  read_xdc C:/ENSC452/dual_core/LabTest.srcs/constrs_1/imports/constraints/adventures_with_ip.xdc
+  read_xdc E:/ENSC452/dual_core/LabTest.srcs/constrs_1/imports/constraints/adventures_with_ip.xdc
 OPTRACE "read constraints: implementation" END { }
 OPTRACE "add files" END { }
 OPTRACE "link_design" START { }

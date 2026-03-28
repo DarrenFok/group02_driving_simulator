@@ -1,8 +1,8 @@
 //Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-//Date        : Wed Feb 11 15:44:34 2026
-//Host        : lainey running 64-bit major release  (build 9200)
+//Date        : Sat Mar 28 13:32:36 2026
+//Host        : DESKTOP-RSLQOLI running 64-bit major release  (build 9200)
 //Command     : generate_target LabTest_wrapper.bd
 //Design      : LabTest_wrapper
 //Purpose     : IP block netlist
@@ -45,6 +45,7 @@ module LabTest_wrapper
     VGA_R,
     VGA_VS,
     btns_5bits_tri_i,
+    leds_8bits_tri_o,
     sws_8bits_tri_i);
   output BCLK_0;
   inout [14:0]DDR_addr;
@@ -81,6 +82,7 @@ module LabTest_wrapper
   output [3:0]VGA_R;
   output VGA_VS;
   input [4:0]btns_5bits_tri_i;
+  output [7:0]leds_8bits_tri_o;
   input [7:0]sws_8bits_tri_i;
 
   wire BCLK_0;
@@ -131,6 +133,7 @@ module LabTest_wrapper
   wire [3:0]VGA_R;
   wire VGA_VS;
   wire [4:0]btns_5bits_tri_i;
+  wire [7:0]leds_8bits_tri_o;
   wire [7:0]sws_8bits_tri_i;
 
   IOBUF GPIO_0_tri_iobuf_0
@@ -195,5 +198,6 @@ module LabTest_wrapper
         .VGA_R(VGA_R),
         .VGA_VS(VGA_VS),
         .btns_5bits_tri_i(btns_5bits_tri_i),
+        .leds_8bits_tri_o(leds_8bits_tri_o),
         .sws_8bits_tri_i(sws_8bits_tri_i));
 endmodule

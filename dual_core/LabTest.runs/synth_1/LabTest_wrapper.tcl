@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/ENSC452/dual_core/LabTest.runs/synth_1/LabTest_wrapper.tcl"
+  variable script "E:/ENSC452/dual_core/LabTest.runs/synth_1/LabTest_wrapper.tcl"
   variable category "vivado_synth"
 }
 
@@ -70,6 +70,8 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param chipscope.maxJobs 3
+set_msg_config -id {HDL-1065} -limit 10000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7z020clg484-1
 
@@ -77,59 +79,67 @@ set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir C:/ENSC452/dual_core/LabTest.cache/wt [current_project]
-set_property parent.project_path C:/ENSC452/dual_core/LabTest.xpr [current_project]
+set_property webtalk.parent_dir E:/ENSC452/dual_core/LabTest.cache/wt [current_project]
+set_property parent.project_path E:/ENSC452/dual_core/LabTest.xpr [current_project]
 set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part em.avnet.com:zed:part0:1.4 [current_project]
 set_property ip_repo_paths {
-  c:/ENSC452/ip_repo
-  c:/ENSC452/vga_tutorial_students/vga_tutorial_students/vga_controller_ip
-  c:/ENSC452/dual_core/ac.uk_user_lms_pcore_1.0
-  c:/ENSC452/dual_core/led_controller_1.0
-  c:/ENSC452/dual_core/xilinx_com_hls_nco_1_0
-  c:/ENSC452/dual_core/zed_audio_ctrl_og
+  e:/ENSC452/ip_repo/lfsr_ip_1.0
+  e:/ENSC452/dual_core/ac.uk_user_lms_pcore_1.0
+  e:/ENSC452/dual_core/led_controller_1.0
+  e:/ENSC452/dual_core/xilinx_com_hls_nco_1_0
+  e:/ENSC452/dual_core/zed_audio_ctrl_og
+  e:/ENSC452/ip_repo/vga_controller_ip
+  e:/ENSC452/ip_repo/obstacle_pos_1.0
 } [current_project]
 update_ip_catalog
-set_property ip_output_repo c:/ENSC452/dual_core/LabTest.cache/ip [current_project]
+set_property ip_output_repo e:/ENSC452/dual_core/LabTest.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_verilog -library xil_defaultlib C:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/hdl/LabTest_wrapper.v
-add_files C:/ENSC452/dual_core/LabTest.srcs/sources_1/bd/LabTest/LabTest.bd
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_processing_system7_0_0/LabTest_processing_system7_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xbar_0/LabTest_xbar_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0_board.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_0_0/LabTest_axi_gpio_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_0_0/LabTest_axi_gpio_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_0_0/LabTest_axi_gpio_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_1_0/LabTest_axi_gpio_1_0_board.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_1_0/LabTest_axi_gpio_1_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_1_0/LabTest_axi_gpio_1_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/fifo_generator_0/fifo_generator_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/fifo_generator_0/fifo_generator_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_timer_0_0/LabTest_axi_timer_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_timer_0_0/LabTest_axi_timer_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_proc_sys_reset_0_0/LabTest_proc_sys_reset_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_proc_sys_reset_0_0/LabTest_proc_sys_reset_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_proc_sys_reset_0_0/LabTest_proc_sys_reset_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_125M_0/LabTest_rst_ps7_0_125M_0_board.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_125M_0/LabTest_rst_ps7_0_125M_0.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_125M_0/LabTest_rst_ps7_0_125M_0_ooc.xdc]
-set_property used_in_synthesis false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_1/LabTest_auto_cc_1_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_1/LabTest_auto_cc_1_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_1/LabTest_auto_cc_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_pc_0/LabTest_auto_pc_0_ooc.xdc]
-set_property used_in_synthesis false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/LabTest_ooc.xdc]
+read_verilog -library xil_defaultlib E:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/hdl/LabTest_wrapper.v
+add_files E:/ENSC452/dual_core/LabTest.srcs/sources_1/bd/LabTest/LabTest.bd
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_processing_system7_0_0/LabTest_processing_system7_0_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xbar_0/LabTest_xbar_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0_board.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_0_0/LabTest_axi_gpio_0_0_board.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_0_0/LabTest_axi_gpio_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_0_0/LabTest_axi_gpio_0_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_1_0/LabTest_axi_gpio_1_0_board.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_1_0/LabTest_axi_gpio_1_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_1_0/LabTest_axi_gpio_1_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0_board.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_timer_0_0/LabTest_axi_timer_0_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_timer_0_0/LabTest_axi_timer_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_proc_sys_reset_0_0/LabTest_proc_sys_reset_0_0_board.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_proc_sys_reset_0_0/LabTest_proc_sys_reset_0_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_proc_sys_reset_0_0/LabTest_proc_sys_reset_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_125M_0/LabTest_rst_ps7_0_125M_0_board.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_125M_0/LabTest_rst_ps7_0_125M_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_125M_0/LabTest_rst_ps7_0_125M_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_2_0/LabTest_axi_gpio_2_0_board.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_2_0/LabTest_axi_gpio_2_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_2_0/LabTest_axi_gpio_2_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/fifo_generator_0/fifo_generator_0.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/fifo_generator_0/fifo_generator_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_3_0/LabTest_axi_gpio_3_0_board.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_3_0/LabTest_axi_gpio_3_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_3_0/LabTest_axi_gpio_3_0.xdc]
+set_property used_in_synthesis false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_1/LabTest_auto_cc_1_clocks.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_1/LabTest_auto_cc_1_clocks.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_1/LabTest_auto_cc_1_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_pc_0/LabTest_auto_pc_0_ooc.xdc]
+set_property used_in_synthesis false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_s00_mmu_0/LabTest_s00_mmu_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/LabTest_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -140,8 +150,8 @@ OPTRACE "Adding files" END { }
 foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
-read_xdc C:/ENSC452/dual_core/LabTest.srcs/constrs_1/imports/constraints/adventures_with_ip.xdc
-set_property used_in_implementation false [get_files C:/ENSC452/dual_core/LabTest.srcs/constrs_1/imports/constraints/adventures_with_ip.xdc]
+read_xdc E:/ENSC452/dual_core/LabTest.srcs/constrs_1/imports/constraints/adventures_with_ip.xdc
+set_property used_in_implementation false [get_files E:/ENSC452/dual_core/LabTest.srcs/constrs_1/imports/constraints/adventures_with_ip.xdc]
 
 read_xdc dont_touch.xdc
 set_property used_in_implementation false [get_files dont_touch.xdc]

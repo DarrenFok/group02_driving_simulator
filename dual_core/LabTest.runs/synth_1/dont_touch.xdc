@@ -27,9 +27,6 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_axi
 # IP: bd/LabTest/ip/LabTest_zed_audio_ctrl_0_5/LabTest_zed_audio_ctrl_0_5.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_zed_audio_ctrl_0_5 || ORIG_REF_NAME==LabTest_zed_audio_ctrl_0_5} -quiet] -quiet
 
-# IP: bd/LabTest/ip/LabTest_vga_controller_0_0/LabTest_vga_controller_0_0.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_vga_controller_0_0 || ORIG_REF_NAME==LabTest_vga_controller_0_0} -quiet] -quiet
-
 # IP: bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_clk_wiz_0_0 || ORIG_REF_NAME==LabTest_clk_wiz_0_0} -quiet] -quiet
 
@@ -45,6 +42,33 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_xlc
 # IP: bd/LabTest/ip/LabTest_rst_ps7_0_125M_0/LabTest_rst_ps7_0_125M_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_rst_ps7_0_125M_0 || ORIG_REF_NAME==LabTest_rst_ps7_0_125M_0} -quiet] -quiet
 
+# IP: bd/LabTest/ip/LabTest_axi_gpio_2_0/LabTest_axi_gpio_2_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_axi_gpio_2_0 || ORIG_REF_NAME==LabTest_axi_gpio_2_0} -quiet] -quiet
+
+# IP: bd/LabTest/ip/LabTest_obstacle_pos_0_0/LabTest_obstacle_pos_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_obstacle_pos_0_0 || ORIG_REF_NAME==LabTest_obstacle_pos_0_0} -quiet] -quiet
+
+# IP: bd/LabTest/ip/LabTest_obstacle_render_0_0/LabTest_obstacle_render_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_obstacle_render_0_0 || ORIG_REF_NAME==LabTest_obstacle_render_0_0} -quiet] -quiet
+
+# IP: bd/LabTest/ip/LabTest_xlconstant_0_0/LabTest_xlconstant_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_xlconstant_0_0 || ORIG_REF_NAME==LabTest_xlconstant_0_0} -quiet] -quiet
+
+# IP: bd/LabTest/ip/LabTest_lfsr_ip_0_0/LabTest_lfsr_ip_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_lfsr_ip_0_0 || ORIG_REF_NAME==LabTest_lfsr_ip_0_0} -quiet] -quiet
+
+# IP: bd/LabTest/ip/LabTest_vga_controller_0_0_2/LabTest_vga_controller_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_vga_controller_0_0 || ORIG_REF_NAME==LabTest_vga_controller_0_0} -quiet] -quiet
+
+# IP: bd/LabTest/ip/LabTest_text_render_wrapper_0_0/LabTest_text_render_wrapper_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_text_render_wrapper_0_0 || ORIG_REF_NAME==LabTest_text_render_wrapper_0_0} -quiet] -quiet
+
+# IP: bd/LabTest/ip/LabTest_util_vector_logic_0_0/LabTest_util_vector_logic_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_util_vector_logic_0_0 || ORIG_REF_NAME==LabTest_util_vector_logic_0_0} -quiet] -quiet
+
+# IP: bd/LabTest/ip/LabTest_axi_gpio_3_0/LabTest_axi_gpio_3_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_axi_gpio_3_0 || ORIG_REF_NAME==LabTest_axi_gpio_3_0} -quiet] -quiet
+
 # IP: bd/LabTest/ip/LabTest_auto_cc_1/LabTest_auto_cc_1.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_auto_cc_1 || ORIG_REF_NAME==LabTest_auto_cc_1} -quiet] -quiet
 
@@ -54,4 +78,7 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_aut
 # IP: bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_auto_cc_0 || ORIG_REF_NAME==LabTest_auto_cc_0} -quiet] -quiet
 
-# XDC: c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/LabTest_ooc.xdc
+# IP: bd/LabTest/ip/LabTest_s00_mmu_0/LabTest_s00_mmu_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_s00_mmu_0 || ORIG_REF_NAME==LabTest_s00_mmu_0} -quiet] -quiet
+
+# XDC: e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/LabTest_ooc.xdc
