@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date         : Sat Mar 28 13:34:20 2026
+| Date         : Sat Mar 28 22:27:31 2026
 | Host         : DESKTOP-RSLQOLI running 64-bit major release  (build 9200)
 | Command      : report_utilization -file LabTest_wrapper_utilization_synth.rpt -pb LabTest_wrapper_utilization_synth.pb
 | Design       : LabTest_wrapper
@@ -163,7 +163,6 @@ Table of Contents
 | LabTest_vga_controller_0_0      |    1 |
 | LabTest_util_vector_logic_0_0   |    1 |
 | LabTest_text_render_wrapper_0_0 |    1 |
-| LabTest_s00_mmu_0               |    1 |
 | LabTest_rst_ps7_0_125M_0        |    1 |
 | LabTest_rst_ps7_0_100M_0        |    1 |
 | LabTest_processing_system7_0_0  |    1 |

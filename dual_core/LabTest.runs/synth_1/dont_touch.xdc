@@ -78,7 +78,4 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_aut
 # IP: bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_auto_cc_0 || ORIG_REF_NAME==LabTest_auto_cc_0} -quiet] -quiet
 
-# IP: bd/LabTest/ip/LabTest_s00_mmu_0/LabTest_s00_mmu_0.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==LabTest_s00_mmu_0 || ORIG_REF_NAME==LabTest_s00_mmu_0} -quiet] -quiet
-
 # XDC: e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/LabTest_ooc.xdc

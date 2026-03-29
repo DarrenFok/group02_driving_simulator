@@ -3,8 +3,8 @@
 // Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
 // Date        : Sat Mar 28 13:18:30 2026
 // Host        : DESKTOP-RSLQOLI running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode synth_stub
-//               e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_processing_system7_0_0/LabTest_processing_system7_0_0_stub.v
+// Command     : write_verilog -force -mode synth_stub -rename_top LabTest_processing_system7_0_0 -prefix
+//               LabTest_processing_system7_0_0_ LabTest_processing_system7_0_0_stub.v
 // Design      : LabTest_processing_system7_0_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xc7z020clg484-1

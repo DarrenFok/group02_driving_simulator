@@ -138,7 +138,6 @@ set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/L
 set_property used_in_synthesis false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_s00_mmu_0/LabTest_s00_mmu_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/LabTest_ooc.xdc]
 
 OPTRACE "Adding files" END { }

@@ -1,10 +1,10 @@
 // Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-// Date        : Tue Feb  3 16:53:28 2026
+// Date        : Tue Feb  3 16:53:27 2026
 // Host        : lainey running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim
-//               c:/ENSC452/LabTest/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_zed_audio_ctrl_0_5/LabTest_zed_audio_ctrl_0_5_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top LabTest_zed_audio_ctrl_0_5 -prefix
+//               LabTest_zed_audio_ctrl_0_5_ LabTest_zed_audio_ctrl_0_5_sim_netlist.v
 // Design      : LabTest_zed_audio_ctrl_0_5
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -113,7 +113,6 @@ module LabTest_zed_audio_ctrl_0_5
         .s_axi_rvalid_i_reg(S_AXI_RVALID));
 endmodule
 
-(* ORIG_REF_NAME = "address_decoder" *) 
 module LabTest_zed_audio_ctrl_0_5_address_decoder
    (\GEN_BKEND_CE_REGISTERS[4].ce_out_i_reg[4]_0 ,
     \GEN_BKEND_CE_REGISTERS[3].ce_out_i_reg[3]_0 ,
@@ -1123,7 +1122,6 @@ module LabTest_zed_audio_ctrl_0_5_address_decoder
         .O(\FSM_onehot_state_reg[3] ));
 endmodule
 
-(* ORIG_REF_NAME = "axi_lite_ipif" *) 
 module LabTest_zed_audio_ctrl_0_5_axi_lite_ipif
    (\GEN_BKEND_CE_REGISTERS[4].ce_out_i_reg ,
     \GEN_BKEND_CE_REGISTERS[3].ce_out_i_reg ,
@@ -1254,7 +1252,6 @@ module LabTest_zed_audio_ctrl_0_5_axi_lite_ipif
         .s_axi_rvalid_i_reg_0(s_axi_rvalid_i_reg));
 endmodule
 
-(* ORIG_REF_NAME = "i2s_ctrl" *) 
 module LabTest_zed_audio_ctrl_0_5_i2s_ctrl
    (S_AXI_RDATA,
     out,
@@ -1387,7 +1384,6 @@ module LabTest_zed_audio_ctrl_0_5_i2s_ctrl
         .data_rdy_bit_reg_0(AXI_LITE_IPIF_I_n_12));
 endmodule
 
-(* ORIG_REF_NAME = "iis_deser" *) 
 module LabTest_zed_audio_ctrl_0_5_iis_deser
    (lrclk_d1,
     sclk_d1,
@@ -2093,7 +2089,6 @@ module LabTest_zed_audio_ctrl_0_5_iis_deser
         .O(\clk_cntr_reg[4]_0 ));
 endmodule
 
-(* ORIG_REF_NAME = "iis_ser" *) 
 module LabTest_zed_audio_ctrl_0_5_iis_ser
    (SDATA_O,
     \FSM_onehot_iis_state_reg[2]_0 ,
@@ -3233,7 +3228,6 @@ module LabTest_zed_audio_ctrl_0_5_iis_ser
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "slave_attachment" *) 
 module LabTest_zed_audio_ctrl_0_5_slave_attachment
    (\GEN_BKEND_CE_REGISTERS[4].ce_out_i_reg[4] ,
     \GEN_BKEND_CE_REGISTERS[3].ce_out_i_reg[3] ,
@@ -3792,7 +3786,6 @@ module LabTest_zed_audio_ctrl_0_5_slave_attachment
         .R(rst));
 endmodule
 
-(* ORIG_REF_NAME = "user_logic" *) 
 module LabTest_zed_audio_ctrl_0_5_user_logic
    (\GEN_BKEND_CE_REGISTERS[4].ce_out_i_reg[4] ,
     Q,

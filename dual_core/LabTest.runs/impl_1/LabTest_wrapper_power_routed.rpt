@@ -1,7 +1,7 @@
 Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-| Date             : Sat Mar 28 13:39:16 2026
+| Date             : Sat Mar 28 22:35:09 2026
 | Host             : DESKTOP-RSLQOLI running 64-bit major release  (build 9200)
 | Command          : report_power -file LabTest_wrapper_power_routed.rpt -pb LabTest_wrapper_power_summary_routed.pb -rpx LabTest_wrapper_power_routed.rpx
 | Design           : LabTest_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 1.684        |
+| Total On-Chip Power (W)  | 1.706        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 1.539        |
-| Device Static (W)        | 0.144        |
+| Dynamic (W)              | 1.561        |
+| Device Static (W)        | 0.145        |
 | Effective TJA (C/W)      | 11.5         |
-| Max Ambient (C)          | 65.6         |
-| Junction Temperature (C) | 44.4         |
+| Max Ambient (C)          | 65.3         |
+| Junction Temperature (C) | 44.7         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,21 +52,22 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.020 |        8 |       --- |             --- |
-| Slice Logic              |     0.005 |     7185 |       --- |             --- |
-|   LUT as Logic           |     0.004 |     2019 |     53200 |            3.80 |
-|   Register               |    <0.001 |     3645 |    106400 |            3.43 |
+| Clocks                   |     0.022 |        8 |       --- |             --- |
+| Slice Logic              |     0.010 |     8260 |       --- |             --- |
+|   LUT as Logic           |     0.008 |     2845 |     53200 |            5.35 |
+|   CARRY4                 |    <0.001 |      231 |     13300 |            1.74 |
 |   LUT as Distributed RAM |    <0.001 |      152 |     17400 |            0.87 |
-|   CARRY4                 |    <0.001 |       97 |     13300 |            0.73 |
-|   F7/F8 Muxes            |    <0.001 |       32 |     53200 |            0.06 |
+|   Register               |    <0.001 |     3608 |    106400 |            3.39 |
+|   F7/F8 Muxes            |    <0.001 |       43 |     53200 |            0.08 |
 |   LUT as Shift Register  |    <0.001 |       64 |     17400 |            0.37 |
-|   Others                 |     0.000 |      500 |       --- |             --- |
-| Signals                  |     0.007 |     5207 |       --- |             --- |
+|   Others                 |     0.000 |      527 |       --- |             --- |
+| Signals                  |     0.012 |     6061 |       --- |             --- |
+| Block RAM                |     0.001 |        5 |       140 |            3.57 |
 | MMCM                     |     0.123 |        1 |         4 |           25.00 |
-| I/O                      |     0.004 |       44 |       200 |           22.00 |
+| I/O                      |     0.013 |       44 |       200 |           22.00 |
 | PS7                      |     1.380 |        1 |       --- |             --- |
-| Static Power             |     0.144 |          |           |                 |
-| Total                    |     1.683 |          |           |                 |
+| Static Power             |     0.145 |          |           |                 |
+| Total                    |     1.706 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -76,9 +77,9 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.048 |       0.033 |      0.015 |       NA    | Unspecified | NA         |
-| Vccaux    |       1.800 |     0.084 |       0.068 |      0.015 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.002 |       0.001 |      0.001 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.060 |       0.045 |      0.015 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     0.084 |       0.069 |      0.015 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.005 |       0.004 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -154,30 +155,30 @@ Table of Contents
 3.1 By Hierarchy
 ----------------
 
-+--------------------------+-----------+
-| Name                     | Power (W) |
-+--------------------------+-----------+
-| LabTest_wrapper          |     1.539 |
-|   LabTest_i              |     1.535 |
-|     axi_gpio_1           |     0.001 |
-|       U0                 |     0.001 |
-|     axi_timer_0          |     0.005 |
-|       U0                 |     0.005 |
-|     clk_wiz_0            |     0.124 |
-|       inst               |     0.124 |
-|     lfsr_ip_0            |     0.001 |
-|       inst               |     0.001 |
-|     processing_system7_0 |     1.380 |
-|       inst               |     1.380 |
-|     ps7_0_axi_periph     |     0.017 |
-|       m03_couplers       |     0.001 |
-|       s00_couplers       |     0.013 |
-|       s00_mmu            |     0.002 |
-|       xbar               |     0.001 |
-|     vga_controller_0     |     0.003 |
-|       U0                 |     0.003 |
-|     zed_audio_ctrl_0     |     0.001 |
-|       U0                 |     0.001 |
-+--------------------------+-----------+
++---------------------------+-----------+
+| Name                      | Power (W) |
++---------------------------+-----------+
+| LabTest_wrapper           |     1.561 |
+|   LabTest_i               |     1.547 |
+|     axi_gpio_1            |     0.001 |
+|       U0                  |     0.001 |
+|     axi_timer_0           |     0.005 |
+|       U0                  |     0.005 |
+|     clk_wiz_0             |     0.124 |
+|       inst                |     0.124 |
+|     lfsr_ip_0             |     0.001 |
+|       inst                |     0.001 |
+|     processing_system7_0  |     1.380 |
+|       inst                |     1.380 |
+|     ps7_0_axi_periph      |     0.016 |
+|       m03_couplers        |     0.001 |
+|       s00_couplers        |     0.014 |
+|     text_render_wrapper_0 |     0.008 |
+|       inst                |     0.008 |
+|     vga_controller_0      |     0.007 |
+|       U0                  |     0.007 |
+|     zed_audio_ctrl_0      |     0.001 |
+|       U0                  |     0.001 |
++---------------------------+-----------+
 
 

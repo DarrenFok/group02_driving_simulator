@@ -1,10 +1,10 @@
 // Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-// Date        : Mon Feb  9 17:16:40 2026
+// Date        : Mon Feb  9 17:16:39 2026
 // Host        : lainey running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode synth_stub
-//               c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_125M_0/LabTest_rst_ps7_0_125M_0_stub.v
+// Command     : write_verilog -force -mode synth_stub -rename_top LabTest_rst_ps7_0_125M_0 -prefix
+//               LabTest_rst_ps7_0_125M_0_ LabTest_rst_ps7_0_125M_0_stub.v
 // Design      : LabTest_rst_ps7_0_125M_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xc7z020clg484-1

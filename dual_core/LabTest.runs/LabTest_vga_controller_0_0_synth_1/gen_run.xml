@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="LabTest_vga_controller_0_0_synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1774729051">
+<GenRun Id="LabTest_vga_controller_0_0_synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1774761946">
   <File Type="PA-TCL" Name="LabTest_vga_controller_0_0.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="LabTest_vga_controller_0_0_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="LabTest_vga_controller_0_0_reports.tcl"/>
