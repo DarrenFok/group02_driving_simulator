@@ -2,8 +2,8 @@
 # Vivado v2020.2 (64-bit)
 # SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
 # IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
-# Start of session at: Sat Mar 28 13:33:42 2026
-# Process ID: 36056
+# Start of session at: Sat Mar 28 22:26:52 2026
+# Process ID: 64528
 # Current directory: E:/ENSC452/dual_core/LabTest.runs/synth_1
 # Command line: vivado.exe -log LabTest_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source LabTest_wrapper.tcl
 # Log file: E:/ENSC452/dual_core/LabTest.runs/synth_1/LabTest_wrapper.vds
@@ -19,7 +19,7 @@ INFO: [IP_Flow 19-1700] Loaded user IP repository 'e:/ENSC452/dual_core/zed_audi
 INFO: [IP_Flow 19-1700] Loaded user IP repository 'e:/ENSC452/ip_repo/vga_controller_ip'.
 INFO: [IP_Flow 19-1700] Loaded user IP repository 'e:/ENSC452/ip_repo/obstacle_pos_1.0'.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/Xilinx/Vivado/2020.2/data/ip'.
-add_files: Time (s): cpu = 00:00:03 ; elapsed = 00:00:06 . Memory (MB): peak = 1021.734 ; gain = 0.000
+add_files: Time (s): cpu = 00:00:02 ; elapsed = 00:00:05 . Memory (MB): peak = 999.719 ; gain = 0.000
 Command: synth_design -top LabTest_wrapper -part xc7z020clg484-1
 Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
@@ -27,9 +27,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020
 INFO: [Device 21-403] Loading part xc7z020clg484-1
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 19356
+INFO: [Synth 8-7075] Helper process launched with PID 28700
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'LabTest_wrapper' [E:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/hdl/LabTest_wrapper.v:12]
 INFO: [Synth 8-6157] synthesizing module 'IOBUF' [E:/Xilinx/Vivado/2020.2/scripts/rt/data/unisim_comp.v:36242]
@@ -39,38 +39,38 @@ INFO: [Synth 8-6157] synthesizing module 'IOBUF' [E:/Xilinx/Vivado/2020.2/script
 	Parameter SLEW bound to: SLOW - type: string 
 INFO: [Synth 8-6155] done synthesizing module 'IOBUF' (1#1) [E:/Xilinx/Vivado/2020.2/scripts/rt/data/unisim_comp.v:36242]
 INFO: [Synth 8-6157] synthesizing module 'LabTest' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:13]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_gpio_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_gpio_0_0' (2#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_gpio_1_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_1_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_gpio_1_0' (3#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_1_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_gpio_2_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_2_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_gpio_2_0' (4#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_2_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_gpio_3_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_3_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_gpio_3_0' (5#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_3_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_timer_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_timer_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_timer_0_0' (6#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_axi_timer_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_gpio_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_gpio_0_0' (2#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_gpio_1_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_1_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_gpio_1_0' (3#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_1_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_gpio_2_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_2_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_gpio_2_0' (4#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_2_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_gpio_3_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_3_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_gpio_3_0' (5#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_gpio_3_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_axi_timer_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_timer_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_axi_timer_0_0' (6#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_axi_timer_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'generateout0' of module 'LabTest_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:500]
 WARNING: [Synth 8-7071] port 'generateout1' of module 'LabTest_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:500]
 WARNING: [Synth 8-7071] port 'pwm0' of module 'LabTest_axi_timer_0_0' is unconnected for instance 'axi_timer_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:500]
 WARNING: [Synth 8-7023] instance 'axi_timer_0' of module 'LabTest_axi_timer_0_0' has 26 connections declared, but only 23 given [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:500]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_clk_wiz_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_clk_wiz_0_0_stub.v:5]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_clk_wiz_0_0' (7#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_clk_wiz_0_0_stub.v:5]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_clk_wiz_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_clk_wiz_0_0_stub.v:5]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_clk_wiz_0_0' (7#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_clk_wiz_0_0_stub.v:5]
 WARNING: [Synth 8-7071] port 'locked' of module 'LabTest_clk_wiz_0_0' is unconnected for instance 'clk_wiz_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:524]
 WARNING: [Synth 8-7023] instance 'clk_wiz_0' of module 'LabTest_clk_wiz_0_0' has 4 connections declared, but only 3 given [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:524]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_lfsr_ip_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_lfsr_ip_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_lfsr_ip_0_0' (8#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_lfsr_ip_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_obstacle_pos_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_obstacle_pos_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_obstacle_pos_0_0' (9#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_obstacle_pos_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_obstacle_render_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_obstacle_render_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_obstacle_render_0_0' (10#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_obstacle_render_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_proc_sys_reset_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_proc_sys_reset_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_proc_sys_reset_0_0' (11#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_proc_sys_reset_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_lfsr_ip_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_lfsr_ip_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_lfsr_ip_0_0' (8#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_lfsr_ip_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_obstacle_pos_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_obstacle_pos_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_obstacle_pos_0_0' (9#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_obstacle_pos_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_obstacle_render_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_obstacle_render_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_obstacle_render_0_0' (10#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_obstacle_render_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_proc_sys_reset_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_proc_sys_reset_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_proc_sys_reset_0_0' (11#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_proc_sys_reset_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'mb_reset' of module 'LabTest_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:587]
 WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'LabTest_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:587]
 WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'LabTest_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:587]
 WARNING: [Synth 8-7023] instance 'proc_sys_reset_0' of module 'LabTest_proc_sys_reset_0_0' has 10 connections declared, but only 7 given [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:587]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_processing_system7_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_processing_system7_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_processing_system7_0_0' (12#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_processing_system7_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_processing_system7_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_processing_system7_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_processing_system7_0_0' (12#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_processing_system7_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'TTC0_WAVE0_OUT' of module 'LabTest_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:595]
 WARNING: [Synth 8-7071] port 'TTC0_WAVE1_OUT' of module 'LabTest_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:595]
 WARNING: [Synth 8-7071] port 'TTC0_WAVE2_OUT' of module 'LabTest_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:595]
@@ -81,60 +81,58 @@ WARNING: [Synth 8-7071] port 'S_AXI_HP0_RACOUNT' of module 'LabTest_processing_s
 WARNING: [Synth 8-7071] port 'S_AXI_HP0_WACOUNT' of module 'LabTest_processing_system7_0_0' is unconnected for instance 'processing_system7_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:595]
 WARNING: [Synth 8-7023] instance 'processing_system7_0' of module 'LabTest_processing_system7_0_0' has 122 connections declared, but only 114 given [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:595]
 INFO: [Synth 8-6157] synthesizing module 'LabTest_ps7_0_axi_periph_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:1027]
-INFO: [Synth 8-6157] synthesizing module 'm00_couplers_imp_1K6X80C' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2529]
-INFO: [Synth 8-6155] done synthesizing module 'm00_couplers_imp_1K6X80C' (13#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2529]
-INFO: [Synth 8-6157] synthesizing module 'm01_couplers_imp_LEIN4F' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2661]
-INFO: [Synth 8-6155] done synthesizing module 'm01_couplers_imp_LEIN4F' (14#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2661]
-INFO: [Synth 8-6157] synthesizing module 'm02_couplers_imp_8IWW0B' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2793]
-INFO: [Synth 8-6155] done synthesizing module 'm02_couplers_imp_8IWW0B' (15#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2793]
-INFO: [Synth 8-6157] synthesizing module 'm03_couplers_imp_16HHJRC' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2925]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_auto_cc_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_auto_cc_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_auto_cc_0' (16#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_auto_cc_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'm_axi_awprot' of module 'LabTest_auto_cc_0' is unconnected for instance 'auto_cc' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3088]
-WARNING: [Synth 8-7071] port 'm_axi_arprot' of module 'LabTest_auto_cc_0' is unconnected for instance 'auto_cc' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3088]
-WARNING: [Synth 8-7023] instance 'auto_cc' of module 'LabTest_auto_cc_0' has 42 connections declared, but only 40 given [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3088]
-INFO: [Synth 8-6155] done synthesizing module 'm03_couplers_imp_16HHJRC' (17#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2925]
-INFO: [Synth 8-6157] synthesizing module 'm04_couplers_imp_1FHFJ0J' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3131]
-INFO: [Synth 8-6155] done synthesizing module 'm04_couplers_imp_1FHFJ0J' (18#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3131]
-INFO: [Synth 8-6157] synthesizing module 'm05_couplers_imp_H903SW' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3277]
-INFO: [Synth 8-6155] done synthesizing module 'm05_couplers_imp_H903SW' (19#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3277]
-INFO: [Synth 8-6157] synthesizing module 'm06_couplers_imp_UFPQYS' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3409]
-INFO: [Synth 8-6155] done synthesizing module 'm06_couplers_imp_UFPQYS' (20#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3409]
-INFO: [Synth 8-6157] synthesizing module 'm07_couplers_imp_1SY9K7B' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3555]
-INFO: [Synth 8-6155] done synthesizing module 'm07_couplers_imp_1SY9K7B' (21#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3555]
-INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_LKEJBK' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3687]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_auto_cc_1' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_auto_cc_1_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_auto_cc_1' (22#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_auto_cc_1_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_auto_pc_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_auto_pc_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_auto_pc_0' (23#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_auto_pc_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_LKEJBK' (24#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3687]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_s00_mmu_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_s00_mmu_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_s00_mmu_0' (25#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_s00_mmu_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_xbar_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_xbar_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_xbar_0' (26#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_xbar_0_stub.v:6]
-WARNING: [Synth 8-689] width (21) of port connection 'm_axi_arprot' does not match port width (24) of module 'LabTest_xbar_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2490]
-WARNING: [Synth 8-689] width (21) of port connection 'm_axi_awprot' does not match port width (24) of module 'LabTest_xbar_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2494]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_ps7_0_axi_periph_0' (27#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:1027]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_rst_ps7_0_100M_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_rst_ps7_0_100M_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_rst_ps7_0_100M_0' (28#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_rst_ps7_0_100M_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'm00_couplers_imp_1K6X80C' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2412]
+INFO: [Synth 8-6155] done synthesizing module 'm00_couplers_imp_1K6X80C' (13#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2412]
+INFO: [Synth 8-6157] synthesizing module 'm01_couplers_imp_LEIN4F' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2544]
+INFO: [Synth 8-6155] done synthesizing module 'm01_couplers_imp_LEIN4F' (14#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2544]
+INFO: [Synth 8-6157] synthesizing module 'm02_couplers_imp_8IWW0B' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2676]
+INFO: [Synth 8-6155] done synthesizing module 'm02_couplers_imp_8IWW0B' (15#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2676]
+INFO: [Synth 8-6157] synthesizing module 'm03_couplers_imp_16HHJRC' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2808]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_auto_cc_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_auto_cc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_auto_cc_0' (16#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_auto_cc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'm_axi_awprot' of module 'LabTest_auto_cc_0' is unconnected for instance 'auto_cc' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2971]
+WARNING: [Synth 8-7071] port 'm_axi_arprot' of module 'LabTest_auto_cc_0' is unconnected for instance 'auto_cc' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2971]
+WARNING: [Synth 8-7023] instance 'auto_cc' of module 'LabTest_auto_cc_0' has 42 connections declared, but only 40 given [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2971]
+INFO: [Synth 8-6155] done synthesizing module 'm03_couplers_imp_16HHJRC' (17#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2808]
+INFO: [Synth 8-6157] synthesizing module 'm04_couplers_imp_1FHFJ0J' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3014]
+INFO: [Synth 8-6155] done synthesizing module 'm04_couplers_imp_1FHFJ0J' (18#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3014]
+INFO: [Synth 8-6157] synthesizing module 'm05_couplers_imp_H903SW' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3160]
+INFO: [Synth 8-6155] done synthesizing module 'm05_couplers_imp_H903SW' (19#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3160]
+INFO: [Synth 8-6157] synthesizing module 'm06_couplers_imp_UFPQYS' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3292]
+INFO: [Synth 8-6155] done synthesizing module 'm06_couplers_imp_UFPQYS' (20#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3292]
+INFO: [Synth 8-6157] synthesizing module 'm07_couplers_imp_1SY9K7B' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3438]
+INFO: [Synth 8-6155] done synthesizing module 'm07_couplers_imp_1SY9K7B' (21#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3438]
+INFO: [Synth 8-6157] synthesizing module 's00_couplers_imp_LKEJBK' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3570]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_auto_cc_1' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_auto_cc_1_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_auto_cc_1' (22#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_auto_cc_1_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_auto_pc_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_auto_pc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_auto_pc_0' (23#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_auto_pc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 's00_couplers_imp_LKEJBK' (24#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:3570]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_xbar_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_xbar_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_xbar_0' (25#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_xbar_0_stub.v:6]
+WARNING: [Synth 8-689] width (21) of port connection 'm_axi_arprot' does not match port width (24) of module 'LabTest_xbar_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2373]
+WARNING: [Synth 8-689] width (21) of port connection 'm_axi_awprot' does not match port width (24) of module 'LabTest_xbar_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:2377]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_ps7_0_axi_periph_0' (26#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:1027]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_rst_ps7_0_100M_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_rst_ps7_0_100M_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_rst_ps7_0_100M_0' (27#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_rst_ps7_0_100M_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'mb_reset' of module 'LabTest_rst_ps7_0_100M_0' is unconnected for instance 'rst_ps7_0_100M' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:909]
 WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'LabTest_rst_ps7_0_100M_0' is unconnected for instance 'rst_ps7_0_100M' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:909]
 WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'LabTest_rst_ps7_0_100M_0' is unconnected for instance 'rst_ps7_0_100M' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:909]
 WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'LabTest_rst_ps7_0_100M_0' is unconnected for instance 'rst_ps7_0_100M' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:909]
 WARNING: [Synth 8-7023] instance 'rst_ps7_0_100M' of module 'LabTest_rst_ps7_0_100M_0' has 10 connections declared, but only 6 given [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:909]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_rst_ps7_0_125M_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_rst_ps7_0_125M_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_rst_ps7_0_125M_0' (29#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_rst_ps7_0_125M_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_rst_ps7_0_125M_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_rst_ps7_0_125M_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_rst_ps7_0_125M_0' (28#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_rst_ps7_0_125M_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'mb_reset' of module 'LabTest_rst_ps7_0_125M_0' is unconnected for instance 'rst_ps7_0_125M' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:916]
 WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'LabTest_rst_ps7_0_125M_0' is unconnected for instance 'rst_ps7_0_125M' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:916]
 WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'LabTest_rst_ps7_0_125M_0' is unconnected for instance 'rst_ps7_0_125M' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:916]
 WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'LabTest_rst_ps7_0_125M_0' is unconnected for instance 'rst_ps7_0_125M' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:916]
 WARNING: [Synth 8-7023] instance 'rst_ps7_0_125M' of module 'LabTest_rst_ps7_0_125M_0' has 10 connections declared, but only 6 given [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:916]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_text_render_wrapper_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_text_render_wrapper_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_text_render_wrapper_0_0' (30#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_text_render_wrapper_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_util_vector_logic_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_util_vector_logic_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_util_vector_logic_0_0' (31#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_util_vector_logic_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_vga_controller_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_vga_controller_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_vga_controller_0_0' (32#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_vga_controller_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_text_render_wrapper_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_text_render_wrapper_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_text_render_wrapper_0_0' (29#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_text_render_wrapper_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_util_vector_logic_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_util_vector_logic_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_util_vector_logic_0_0' (30#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_util_vector_logic_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_vga_controller_0_0' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_vga_controller_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_vga_controller_0_0' (31#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_vga_controller_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'base_rgb' of module 'LabTest_vga_controller_0_0' is unconnected for instance 'vga_controller_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:935]
 WARNING: [Synth 8-7071] port 'switch_buffer_ack' of module 'LabTest_vga_controller_0_0' is unconnected for instance 'vga_controller_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:935]
 WARNING: [Synth 8-7071] port 'M_AXI_AWUSER' of module 'LabTest_vga_controller_0_0' is unconnected for instance 'vga_controller_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:935]
@@ -272,31 +270,31 @@ INFO: [Synth 8-6157] synthesizing module 'xlconcat_v2_1_4_xlconcat' [e:/ENSC452/
 	Parameter IN127_WIDTH bound to: 1 - type: integer 
 	Parameter dout_width bound to: 3 - type: integer 
 	Parameter NUM_PORTS bound to: 3 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'xlconcat_v2_1_4_xlconcat' (33#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v:14]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_xlconcat_0_0' (34#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xlconcat_0_0/synth/LabTest_xlconcat_0_0.v:60]
+INFO: [Synth 8-6155] done synthesizing module 'xlconcat_v2_1_4_xlconcat' (32#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ipshared/4b67/hdl/xlconcat_v2_1_vl_rfs.v:14]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_xlconcat_0_0' (33#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xlconcat_0_0/synth/LabTest_xlconcat_0_0.v:60]
 INFO: [Synth 8-6157] synthesizing module 'LabTest_xlconstant_0_0' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xlconstant_0_0/synth/LabTest_xlconstant_0_0.v:57]
 INFO: [Synth 8-6157] synthesizing module 'xlconstant_v1_1_7_xlconstant' [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ipshared/fcfc/hdl/xlconstant_v1_1_vl_rfs.v:23]
 	Parameter CONST_VAL bound to: 1'b1 
 	Parameter CONST_WIDTH bound to: 1 - type: integer 
-INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_7_xlconstant' (35#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ipshared/fcfc/hdl/xlconstant_v1_1_vl_rfs.v:23]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_xlconstant_0_0' (36#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xlconstant_0_0/synth/LabTest_xlconstant_0_0.v:57]
-INFO: [Synth 8-6157] synthesizing module 'LabTest_zed_audio_ctrl_0_5' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_zed_audio_ctrl_0_5_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_zed_audio_ctrl_0_5' (37#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-36056-DESKTOP-RSLQOLI/realtime/LabTest_zed_audio_ctrl_0_5_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest' (38#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:13]
-INFO: [Synth 8-6155] done synthesizing module 'LabTest_wrapper' (39#1) [E:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/hdl/LabTest_wrapper.v:12]
+INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_7_xlconstant' (34#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ipshared/fcfc/hdl/xlconstant_v1_1_vl_rfs.v:23]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_xlconstant_0_0' (35#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xlconstant_0_0/synth/LabTest_xlconstant_0_0.v:57]
+INFO: [Synth 8-6157] synthesizing module 'LabTest_zed_audio_ctrl_0_5' [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_zed_audio_ctrl_0_5_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_zed_audio_ctrl_0_5' (36#1) [E:/ENSC452/dual_core/LabTest.runs/synth_1/.Xil/Vivado-64528-DESKTOP-RSLQOLI/realtime/LabTest_zed_audio_ctrl_0_5_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest' (37#1) [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/synth/LabTest.v:13]
+INFO: [Synth 8-6155] done synthesizing module 'LabTest_wrapper' (38#1) [E:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/hdl/LabTest_wrapper.v:12]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.035 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.035 . Memory (MB): peak = 999.719 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 4 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -313,8 +311,6 @@ Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTe
 Finished Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_pc_0/LabTest_auto_pc_0/LabTest_auto_pc_0_in_context.xdc] for cell 'LabTest_i/ps7_0_axi_periph/s00_couplers/auto_pc'
 Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0/LabTest_auto_cc_0_in_context.xdc] for cell 'LabTest_i/ps7_0_axi_periph/m03_couplers/auto_cc'
 Finished Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0/LabTest_auto_cc_0_in_context.xdc] for cell 'LabTest_i/ps7_0_axi_periph/m03_couplers/auto_cc'
-Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_s00_mmu_0/LabTest_s00_mmu_0/LabTest_s00_mmu_0_in_context.xdc] for cell 'LabTest_i/ps7_0_axi_periph/s00_mmu'
-Finished Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_s00_mmu_0/LabTest_s00_mmu_0/LabTest_s00_mmu_0_in_context.xdc] for cell 'LabTest_i/ps7_0_axi_periph/s00_mmu'
 Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0_in_context.xdc] for cell 'LabTest_i/rst_ps7_0_100M'
 Finished Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0/LabTest_rst_ps7_0_100M_0_in_context.xdc] for cell 'LabTest_i/rst_ps7_0_100M'
 Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_gpio_0_0/LabTest_axi_gpio_0_0/LabTest_axi_gpio_0_0_in_context.xdc] for cell 'LabTest_i/axi_gpio_0'
@@ -372,21 +368,21 @@ Parsing XDC File [E:/ENSC452/dual_core/LabTest.runs/synth_1/dont_touch.xdc]
 Finished Parsing XDC File [E:/ENSC452/dual_core/LabTest.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 999.719 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 4 instances were transformed.
   IOBUF => IOBUF (IBUF, OBUFT): 4 instances
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg484-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -657,7 +653,6 @@ Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/ps7_0_axi_periph/xbar. 
 Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/ps7_0_axi_periph/s00_couplers/auto_pc. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/ps7_0_axi_periph/m03_couplers/auto_cc. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/ps7_0_axi_periph/s00_mmu. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/ps7_0_axi_periph. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/rst_ps7_0_100M. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/axi_gpio_0. (constraint file  auto generated constraint).
@@ -678,10 +673,10 @@ Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/text_render_wrapper_0. 
 Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/util_vector_logic_0. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for LabTest_i/axi_gpio_3. (constraint file  auto generated constraint).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -703,25 +698,25 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 999.719 ; gain = 0.000
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1010.781 ; gain = 11.062
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1021.734 ; gain = 0.000
+Finished Timing Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1011.527 ; gain = 11.809
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1030.379 ; gain = 8.645
+Finished Technology Mapping : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1031.230 ; gain = 31.512
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -739,37 +734,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 1035.133 ; gain = 13.398
+Finished IO Insertion : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1036.617 ; gain = 36.898
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 1035.133 ; gain = 13.398
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1036.617 ; gain = 36.898
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1035.133 ; gain = 13.398
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1036.617 ; gain = 36.898
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1035.133 ; gain = 13.398
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1036.617 ; gain = 36.898
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1035.133 ; gain = 13.398
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1036.617 ; gain = 36.898
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1035.133 ; gain = 13.398
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1036.617 ; gain = 36.898
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -779,28 +774,27 @@ Report BlackBoxes:
 +------+--------------------------------+----------+
 |      |BlackBox name                   |Instances |
 +------+--------------------------------+----------+
-|1     |LabTest_s00_mmu_0               |         1|
-|2     |LabTest_xbar_0                  |         1|
-|3     |LabTest_auto_cc_0               |         1|
-|4     |LabTest_auto_cc_1               |         1|
-|5     |LabTest_auto_pc_0               |         1|
-|6     |LabTest_axi_gpio_0_0            |         1|
-|7     |LabTest_axi_gpio_1_0            |         1|
-|8     |LabTest_axi_gpio_2_0            |         1|
-|9     |LabTest_axi_gpio_3_0            |         1|
-|10    |LabTest_axi_timer_0_0           |         1|
-|11    |LabTest_clk_wiz_0_0             |         1|
-|12    |LabTest_lfsr_ip_0_0             |         1|
-|13    |LabTest_obstacle_pos_0_0        |         1|
-|14    |LabTest_obstacle_render_0_0     |         1|
-|15    |LabTest_proc_sys_reset_0_0      |         1|
-|16    |LabTest_processing_system7_0_0  |         1|
-|17    |LabTest_rst_ps7_0_100M_0        |         1|
-|18    |LabTest_rst_ps7_0_125M_0        |         1|
-|19    |LabTest_text_render_wrapper_0_0 |         1|
-|20    |LabTest_util_vector_logic_0_0   |         1|
-|21    |LabTest_vga_controller_0_0      |         1|
-|22    |LabTest_zed_audio_ctrl_0_5      |         1|
+|1     |LabTest_xbar_0                  |         1|
+|2     |LabTest_auto_cc_0               |         1|
+|3     |LabTest_auto_cc_1               |         1|
+|4     |LabTest_auto_pc_0               |         1|
+|5     |LabTest_axi_gpio_0_0            |         1|
+|6     |LabTest_axi_gpio_1_0            |         1|
+|7     |LabTest_axi_gpio_2_0            |         1|
+|8     |LabTest_axi_gpio_3_0            |         1|
+|9     |LabTest_axi_timer_0_0           |         1|
+|10    |LabTest_clk_wiz_0_0             |         1|
+|11    |LabTest_lfsr_ip_0_0             |         1|
+|12    |LabTest_obstacle_pos_0_0        |         1|
+|13    |LabTest_obstacle_render_0_0     |         1|
+|14    |LabTest_proc_sys_reset_0_0      |         1|
+|15    |LabTest_processing_system7_0_0  |         1|
+|16    |LabTest_rst_ps7_0_100M_0        |         1|
+|17    |LabTest_rst_ps7_0_125M_0        |         1|
+|18    |LabTest_text_render_wrapper_0_0 |         1|
+|19    |LabTest_util_vector_logic_0_0   |         1|
+|20    |LabTest_vga_controller_0_0      |         1|
+|21    |LabTest_zed_audio_ctrl_0_5      |         1|
 +------+--------------------------------+----------+
 
 Report Cell Usage: 
@@ -822,37 +816,36 @@ Report Cell Usage:
 |14    |LabTest_processing_system7_0  |     1|
 |15    |LabTest_rst_ps7_0_100M        |     1|
 |16    |LabTest_rst_ps7_0_125M        |     1|
-|17    |LabTest_s00_mmu               |     1|
-|18    |LabTest_text_render_wrapper_0 |     1|
-|19    |LabTest_util_vector_logic_0   |     1|
-|20    |LabTest_vga_controller_0      |     1|
-|21    |LabTest_xbar                  |     1|
-|22    |LabTest_zed_audio_ctrl_0      |     1|
-|23    |IBUF                          |    14|
-|24    |IOBUF                         |     4|
-|25    |OBUF                          |    26|
+|17    |LabTest_text_render_wrapper_0 |     1|
+|18    |LabTest_util_vector_logic_0   |     1|
+|19    |LabTest_vga_controller_0      |     1|
+|20    |LabTest_xbar                  |     1|
+|21    |LabTest_zed_audio_ctrl_0      |     1|
+|22    |IBUF                          |    14|
+|23    |IOBUF                         |     4|
+|24    |OBUF                          |    26|
 +------+------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1035.133 ; gain = 13.398
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1036.617 ; gain = 36.898
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:14 ; elapsed = 00:00:20 . Memory (MB): peak = 1035.133 ; gain = 13.398
-Synthesis Optimization Complete : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1035.133 ; gain = 13.398
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:21 . Memory (MB): peak = 1036.617 ; gain = 36.898
+Synthesis Optimization Complete : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1036.617 ; gain = 36.898
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 1035.133 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.025 . Memory (MB): peak = 1036.617 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 4 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1056.551 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1056.625 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 4 instances were transformed.
   IOBUF => IOBUF (IBUF, OBUFT): 4 instances
 
 INFO: [Common 17-83] Releasing license: Synthesis
-104 Infos, 56 Warnings, 0 Critical Warnings and 0 Errors encountered.
+102 Infos, 56 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:26 ; elapsed = 00:00:29 . Memory (MB): peak = 1056.551 ; gain = 34.816
+synth_design: Time (s): cpu = 00:00:27 ; elapsed = 00:00:30 . Memory (MB): peak = 1056.625 ; gain = 56.906
 INFO: [Common 17-1381] The checkpoint 'E:/ENSC452/dual_core/LabTest.runs/synth_1/LabTest_wrapper.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file LabTest_wrapper_utilization_synth.rpt -pb LabTest_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Sat Mar 28 13:34:20 2026...
+INFO: [Common 17-206] Exiting Vivado at Sat Mar 28 22:27:31 2026...

@@ -698,6 +698,19 @@ proc create_root_design { parentCell } {
 
   # Create instance: vga_controller_0, and set properties
   set vga_controller_0 [ create_bd_cell -type ip -vlnv user.org:user:vga_controller:1.1 vga_controller_0 ]
+  set_property -dict [ list \
+   CONFIG.h_back_porch {248} \
+   CONFIG.h_front_porch {48} \
+   CONFIG.h_sync_polarity {"1"} \
+   CONFIG.h_sync_pulse {112} \
+   CONFIG.horizontal_length {1280} \
+   CONFIG.image_buffer1_baseaddr {0x00900000} \
+   CONFIG.v_back_porch {38} \
+   CONFIG.v_front_porch {1} \
+   CONFIG.v_sync_polarity {"1"} \
+   CONFIG.v_sync_pulse {3} \
+   CONFIG.vertical_length {1024} \
+ ] $vga_controller_0
 
   # Create instance: xlconcat_0, and set properties
   set xlconcat_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:xlconcat:2.1 xlconcat_0 ]
@@ -774,6 +787,7 @@ proc create_root_design { parentCell } {
   assign_bd_address -offset 0x41200000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_gpio_0/S_AXI/Reg] -force
   assign_bd_address -offset 0x41210000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_gpio_1/S_AXI/Reg] -force
   assign_bd_address -offset 0x41220000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_gpio_2/S_AXI/Reg] -force
+  assign_bd_address -offset 0x41230000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_gpio_3/S_AXI/Reg] -force
   assign_bd_address -offset 0x42800000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs axi_timer_0/S_AXI/Reg] -force
   assign_bd_address -offset 0x43C10000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs lfsr_ip_0/S00_AXI/S00_AXI_reg] -force
   assign_bd_address -offset 0x43C20000 -range 0x00010000 -target_address_space [get_bd_addr_spaces processing_system7_0/Data] [get_bd_addr_segs obstacle_pos_0/S00_AXI/S00_AXI_reg] -force

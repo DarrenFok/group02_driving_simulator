@@ -2,8 +2,8 @@
 # Vivado v2020.2 (64-bit)
 # SW Build 3064766 on Wed Nov 18 09:12:45 MST 2020
 # IP Build 3064653 on Wed Nov 18 14:17:31 MST 2020
-# Start of session at: Sat Mar 28 13:17:41 2026
-# Process ID: 2812
+# Start of session at: Sat Mar 28 22:25:59 2026
+# Process ID: 63968
 # Current directory: E:/ENSC452/dual_core/LabTest.runs/LabTest_vga_controller_0_0_synth_1
 # Command line: vivado.exe -log LabTest_vga_controller_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source LabTest_vga_controller_0_0.tcl
 # Log file: E:/ENSC452/dual_core/LabTest.runs/LabTest_vga_controller_0_0_synth_1/LabTest_vga_controller_0_0.vds

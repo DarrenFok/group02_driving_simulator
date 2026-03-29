@@ -3,8 +3,8 @@
 -- Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
 -- Date        : Mon Feb  9 17:16:39 2026
 -- Host        : lainey running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode synth_stub
---               c:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0_stub.vhdl
+-- Command     : write_vhdl -force -mode synth_stub -rename_top LabTest_clk_wiz_0_0 -prefix
+--               LabTest_clk_wiz_0_0_ LabTest_clk_wiz_0_0_stub.vhdl
 -- Design      : LabTest_clk_wiz_0_0
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7z020clg484-1

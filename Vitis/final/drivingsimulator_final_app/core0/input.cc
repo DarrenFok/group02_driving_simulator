@@ -153,7 +153,7 @@ void input_poll_ps_buttons(){
 	uint32_t now = (pb1 ? 1u : 0u) | (pb2 ? 2u : 0u); // bit 0=PB1, bit 1 = PB2
 
 	// track state but don't generate event
-	if(debounce_ticks != 0){
+	if(btn_debounce_ticks != 0){
 		prev_pb_state = now;
 
 		return;

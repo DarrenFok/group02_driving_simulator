@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7z020clg484-1" LaunchTime="1774730069">
+<GenRun Id="impl_1" LaunchPart="xc7z020clg484-1" LaunchTime="1774761956">
   <File Type="BITSTR-BMM" Name="LabTest_wrapper_bd.bmm"/>
   <File Type="OPT-METHODOLOGY-DRC" Name="LabTest_wrapper_methodology_drc_opted.rpt"/>
   <File Type="INIT-TIMING" Name="LabTest_wrapper_timing_summary_init.rpt"/>
@@ -164,23 +164,8 @@
     <Step Id="post_route_phys_opt_design"/>
     <Step Id="write_bitstream"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_proc_sys_reset_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_text_render_wrapper_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_processing_system7_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_axi_gpio_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="LabTest_xbar_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_rst_ps7_0_100M_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_axi_gpio_1_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_zed_audio_ctrl_0_5"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_s00_mmu_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_axi_timer_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_rst_ps7_0_125M_0"/>
   <BlockFileSet Type="BlockSrcs" Name="LabTest_vga_controller_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_clk_wiz_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_axi_gpio_2_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_obstacle_pos_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_lfsr_ip_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="LabTest_obstacle_render_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_axi_gpio_3_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_util_vector_logic_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="LabTest_text_render_wrapper_0_0"/>
 </GenRun>
