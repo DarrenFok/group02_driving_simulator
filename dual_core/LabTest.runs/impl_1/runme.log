@@ -44,8 +44,8 @@ INFO: [Project 1-454] Reading design checkpoint 'e:/ENSC452/dual_core/LabTest.ge
 INFO: [Project 1-454] Reading design checkpoint 'e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_0/LabTest_auto_cc_0.dcp' for cell 'LabTest_i/ps7_0_axi_periph/m03_couplers/auto_cc'
 INFO: [Project 1-454] Reading design checkpoint 'e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_cc_1/LabTest_auto_cc_1.dcp' for cell 'LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc'
 INFO: [Project 1-454] Reading design checkpoint 'e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_auto_pc_0/LabTest_auto_pc_0.dcp' for cell 'LabTest_i/ps7_0_axi_periph/s00_couplers/auto_pc'
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.160 . Memory (MB): peak = 1022.195 ; gain = 0.000
-INFO: [Netlist 29-17] Analyzing 328 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.164 . Memory (MB): peak = 999.070 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 354 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-479] Netlist was created with Vivado 2020.2
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -71,7 +71,7 @@ Finished Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest
 Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0.xdc] for cell 'LabTest_i/clk_wiz_0/inst'
 INFO: [Timing 38-35] Done setting XDC timing constraints. [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0.xdc:57]
 INFO: [Timing 38-2] Deriving generated clocks [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0.xdc:57]
-get_clocks: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 1388.953 ; gain = 366.758
+get_clocks: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 1391.504 ; gain = 392.434
 Finished Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_clk_wiz_0_0/LabTest_clk_wiz_0_0.xdc] for cell 'LabTest_i/clk_wiz_0/inst'
 Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_timer_0_0/LabTest_axi_timer_0_0.xdc] for cell 'LabTest_i/axi_timer_0/U0'
 Finished Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_axi_timer_0_0/LabTest_axi_timer_0_0.xdc] for cell 'LabTest_i/axi_timer_0/U0'
@@ -156,7 +156,7 @@ Finished Parsing XDC File [e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest
 INFO: [Project 1-1715] 4 XPM XDC files have been applied to the design.
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
 INFO: [Project 1-1687] 2 scoped IP constraints or related sub-commands were skipped due to synthesis logic optimizations usually triggered by constant connectivity or unconnected output pins. To review the skipped constraints and messages, run the command 'set_param netlist.IPMsgFiltering false' before opening the design.
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1388.953 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1391.504 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 48 instances were transformed.
   IOBUF => IOBUF (IBUF, OBUFT): 4 instances
@@ -164,7 +164,7 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 
 41 Infos, 22 Warnings, 16 Critical Warnings and 0 Errors encountered.
 link_design completed successfully
-link_design: Time (s): cpu = 00:00:18 ; elapsed = 00:00:24 . Memory (MB): peak = 1388.953 ; gain = 366.758
+link_design: Time (s): cpu = 00:00:19 ; elapsed = 00:00:26 . Memory (MB): peak = 1391.504 ; gain = 392.434
 Command: opt_design
 Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
 INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
@@ -175,57 +175,57 @@ INFO: [DRC 23-27] Running DRC with 2 threads
 INFO: [Project 1-461] DRC finished with 0 Errors
 INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1388.953 ; gain = 0.000
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1391.504 ; gain = 0.000
 
 Starting Cache Timing Information Task
 INFO: [Timing 38-35] Done setting XDC timing constraints.
-Ending Cache Timing Information Task | Checksum: 24d6d2ec0
+Ending Cache Timing Information Task | Checksum: 1abb2ad4a
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.343 . Memory (MB): peak = 1388.953 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.392 . Memory (MB): peak = 1391.504 ; gain = 0.000
 
 Starting Logic Optimization Task
 
 Phase 1 Retarget
-INFO: [Opt 31-138] Pushed 3 inverter(s) to 3 load pin(s).
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 1 load pin(s).
 INFO: [Opt 31-49] Retargeted 0 cell(s).
-Phase 1 Retarget | Checksum: 240b64251
+Phase 1 Retarget | Checksum: 1bb2290e7
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.408 . Memory (MB): peak = 1564.301 ; gain = 0.004
-INFO: [Opt 31-389] Phase Retarget created 67 cells and removed 157 cells
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.534 . Memory (MB): peak = 1579.176 ; gain = 0.328
+INFO: [Opt 31-389] Phase Retarget created 55 cells and removed 134 cells
 INFO: [Opt 31-1021] In phase Retarget, 52 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 
 Phase 2 Constant propagation
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Phase 2 Constant propagation | Checksum: 1b1fa79a9
+Phase 2 Constant propagation | Checksum: 15b6bbcba
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.496 . Memory (MB): peak = 1564.301 ; gain = 0.004
-INFO: [Opt 31-389] Phase Constant propagation created 23 cells and removed 105 cells
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.638 . Memory (MB): peak = 1579.176 ; gain = 0.328
+INFO: [Opt 31-389] Phase Constant propagation created 23 cells and removed 83 cells
 INFO: [Opt 31-1021] In phase Constant propagation, 38 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 
 Phase 3 Sweep
-Phase 3 Sweep | Checksum: 177a5ab3a
+Phase 3 Sweep | Checksum: 158c95a09
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.897 . Memory (MB): peak = 1564.301 ; gain = 0.004
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1579.176 ; gain = 0.328
 INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 277 cells
 INFO: [Opt 31-1021] In phase Sweep, 181 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 
 Phase 4 BUFG optimization
-Phase 4 BUFG optimization | Checksum: 177a5ab3a
+Phase 4 BUFG optimization | Checksum: 158c95a09
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1564.301 ; gain = 0.004
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1579.176 ; gain = 0.328
 INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
 
 Phase 5 Shift Register Optimization
 INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
-Phase 5 Shift Register Optimization | Checksum: 177a5ab3a
+Phase 5 Shift Register Optimization | Checksum: 158c95a09
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1564.301 ; gain = 0.004
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1579.176 ; gain = 0.328
 INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
 
 Phase 6 Post Processing Netlist
-Phase 6 Post Processing Netlist | Checksum: 177a5ab3a
+Phase 6 Post Processing Netlist | Checksum: 158c95a09
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1564.301 ; gain = 0.004
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1579.176 ; gain = 0.328
 INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
 INFO: [Opt 31-1021] In phase Post Processing Netlist, 55 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 Opt_design Change Summary
@@ -235,8 +235,8 @@ Opt_design Change Summary
 -------------------------------------------------------------------------------------------------------------------------
 |  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
 -------------------------------------------------------------------------------------------------------------------------
-|  Retarget                     |              67  |             157  |                                             52  |
-|  Constant propagation         |              23  |             105  |                                             38  |
+|  Retarget                     |              55  |             134  |                                             52  |
+|  Constant propagation         |              23  |              83  |                                             38  |
 |  Sweep                        |               0  |             277  |                                            181  |
 |  BUFG optimization            |               0  |               0  |                                              0  |
 |  Shift Register Optimization  |               0  |               0  |                                              0  |
@@ -247,10 +247,10 @@ Opt_design Change Summary
 
 Starting Connectivity Check Task
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1564.301 ; gain = 0.000
-Ending Logic Optimization Task | Checksum: 1abb69045
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 1579.176 ; gain = 0.000
+Ending Logic Optimization Task | Checksum: 248bcef86
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1564.301 ; gain = 0.004
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1579.176 ; gain = 0.328
 
 Starting Power Optimization Task
 INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
@@ -266,40 +266,40 @@ Starting PowerOpt Patch Enables Task
 INFO: [Pwropt 34-162] WRITE_MODE attribute of 5 BRAM(s) out of a total of 5 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
 INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
 Number of BRAM Ports augmented: 6 newly gated: 0 Total Ports: 10
-Ending PowerOpt Patch Enables Task | Checksum: 19eeb7a53
+Ending PowerOpt Patch Enables Task | Checksum: 15357dce2
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.062 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Ending Power Optimization Task | Checksum: 19eeb7a53
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.091 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Ending Power Optimization Task | Checksum: 15357dce2
 
-Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1733.926 ; gain = 169.625
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1752.172 ; gain = 172.996
 
 Starting Final Cleanup Task
 
 Starting Logic Optimization Task
 INFO: [Timing 38-35] Done setting XDC timing constraints.
-Ending Logic Optimization Task | Checksum: 10a787388
+Ending Logic Optimization Task | Checksum: 11a476aa8
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.616 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Ending Final Cleanup Task | Checksum: 10a787388
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.735 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Ending Final Cleanup Task | Checksum: 11a476aa8
 
-Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Starting Netlist Obfuscation Task
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Ending Netlist Obfuscation Task | Checksum: 10a787388
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 11a476aa8
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Common 17-83] Releasing license: Implementation
 68 Infos, 22 Warnings, 16 Critical Warnings and 0 Errors encountered.
 opt_design completed successfully
-opt_design: Time (s): cpu = 00:00:12 ; elapsed = 00:00:09 . Memory (MB): peak = 1733.926 ; gain = 344.973
+opt_design: Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 1752.172 ; gain = 360.668
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-480] Writing timing data to binary archive.
 Writing placer database...
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Write XDEF Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.085 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Write XDEF Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.080 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'E:/ENSC452/dual_core/LabTest.runs/impl_1/LabTest_wrapper_opt.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_drc -file LabTest_wrapper_drc_opted.rpt -pb LabTest_wrapper_drc_opted.pb -rpx LabTest_wrapper_drc_opted.rpx
 Command: report_drc -file LabTest_wrapper_drc_opted.rpt -pb LabTest_wrapper_drc_opted.pb -rpx LabTest_wrapper_drc_opted.rpx
@@ -345,48 +345,48 @@ INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 
 Phase 1 Placer Initialization
 
 Phase 1.1 Placer Initialization Netlist Sorting
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 1017fcfb6
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 1087d4bae
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.011 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
-Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 13dea22a9
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 11c348b24
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.715 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.889 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 1.3 Build Placer Netlist Model
-Phase 1.3 Build Placer Netlist Model | Checksum: 179017e00
+Phase 1.3 Build Placer Netlist Model | Checksum: 17a59be6c
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 1.4 Constrain Clocks/Macros
-Phase 1.4 Constrain Clocks/Macros | Checksum: 179017e00
+Phase 1.4 Constrain Clocks/Macros | Checksum: 17a59be6c
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 1 Placer Initialization | Checksum: 179017e00
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: 17a59be6c
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 2 Global Placement
 
 Phase 2.1 Floorplanning
-Phase 2.1 Floorplanning | Checksum: 1e9b4db77
+Phase 2.1 Floorplanning | Checksum: 148169734
 
-Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 2.2 Update Timing before SLR Path Opt
-Phase 2.2 Update Timing before SLR Path Opt | Checksum: 1d67f4d1e
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 1e0ec0bbb
 
-Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 2.3 Global Placement Core
 
 Phase 2.3.1 Physical Synthesis In Placer
-INFO: [Physopt 32-1035] Found 5 LUTNM shape to break, 224 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1035] Found 5 LUTNM shape to break, 243 LUT instances to create LUTNM shape
 INFO: [Physopt 32-1044] Break lutnm for timing: one critical 4, two critical 1, total 5, new lutff created 4
-INFO: [Physopt 32-775] End 1 Pass. Optimized 107 nets or cells. Created 5 new cells, deleted 102 existing cells and moved 0 existing cell
+INFO: [Physopt 32-775] End 1 Pass. Optimized 116 nets or cells. Created 5 new cells, deleted 111 existing cells and moved 0 existing cell
 INFO: [Physopt 32-65] No nets found for high-fanout optimization.
 INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
 INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
@@ -402,7 +402,7 @@ INFO: [Physopt 32-846] No candidate cells for URAM register optimization found i
 INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
 INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
 INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Summary of Physical Synthesis Optimizations
 ============================================
@@ -411,7 +411,7 @@ Summary of Physical Synthesis Optimizations
 -----------------------------------------------------------------------------------------------------------------------------------------------------------
 |  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
 -----------------------------------------------------------------------------------------------------------------------------------------------------------
-|  LUT Combining                                    |            5  |            102  |                   107  |           0  |           1  |  00:00:00  |
+|  LUT Combining                                    |            5  |            111  |                   116  |           0  |           1  |  00:00:00  |
 |  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
 |  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
 |  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
@@ -419,69 +419,69 @@ Summary of Physical Synthesis Optimizations
 |  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
 |  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
 |  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
-|  Total                                            |            5  |            102  |                   107  |           0  |           8  |  00:00:00  |
+|  Total                                            |            5  |            111  |                   116  |           0  |           8  |  00:00:00  |
 -----------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-Phase 2.3.1 Physical Synthesis In Placer | Checksum: 1febd98ca
+Phase 2.3.1 Physical Synthesis In Placer | Checksum: 1c62668b8
 
-Time (s): cpu = 00:00:14 ; elapsed = 00:00:10 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 2.3 Global Placement Core | Checksum: 13d571728
+Time (s): cpu = 00:00:16 ; elapsed = 00:00:11 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 2.3 Global Placement Core | Checksum: 1afb0ee95
 
-Time (s): cpu = 00:00:14 ; elapsed = 00:00:10 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 2 Global Placement | Checksum: 13d571728
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:12 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 2 Global Placement | Checksum: 1afb0ee95
 
-Time (s): cpu = 00:00:14 ; elapsed = 00:00:10 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:12 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3 Detail Placement
 
 Phase 3.1 Commit Multi Column Macros
-Phase 3.1 Commit Multi Column Macros | Checksum: 15ad55c27
+Phase 3.1 Commit Multi Column Macros | Checksum: 1b4c4b6b2
 
-Time (s): cpu = 00:00:15 ; elapsed = 00:00:10 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:12 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3.2 Commit Most Macros & LUTRAMs
-Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 178e2f694
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 1f1f73ae6
 
-Time (s): cpu = 00:00:16 ; elapsed = 00:00:11 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:12 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3.3 Area Swap Optimization
-Phase 3.3 Area Swap Optimization | Checksum: 16fe6b79c
+Phase 3.3 Area Swap Optimization | Checksum: 21f46b314
 
-Time (s): cpu = 00:00:16 ; elapsed = 00:00:11 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:13 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3.4 Pipeline Register Optimization
-Phase 3.4 Pipeline Register Optimization | Checksum: 161fd3f02
+Phase 3.4 Pipeline Register Optimization | Checksum: 136d70db3
 
-Time (s): cpu = 00:00:16 ; elapsed = 00:00:11 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:13 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3.5 Fast Optimization
-Phase 3.5 Fast Optimization | Checksum: 1206f3a84
+Phase 3.5 Fast Optimization | Checksum: 20ee93e3b
 
-Time (s): cpu = 00:00:17 ; elapsed = 00:00:13 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:15 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3.6 Small Shape Detail Placement
-Phase 3.6 Small Shape Detail Placement | Checksum: 2066dfa55
+Phase 3.6 Small Shape Detail Placement | Checksum: ed82442e
 
-Time (s): cpu = 00:00:20 ; elapsed = 00:00:15 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:16 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3.7 Re-assign LUT pins
-Phase 3.7 Re-assign LUT pins | Checksum: 23a54e73c
+Phase 3.7 Re-assign LUT pins | Checksum: 18934d537
 
-Time (s): cpu = 00:00:20 ; elapsed = 00:00:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:17 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3.8 Pipeline Register Optimization
-Phase 3.8 Pipeline Register Optimization | Checksum: 2283f71ea
+Phase 3.8 Pipeline Register Optimization | Checksum: 22cda82e1
 
-Time (s): cpu = 00:00:20 ; elapsed = 00:00:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:17 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3.9 Fast Optimization
-Phase 3.9 Fast Optimization | Checksum: 1e23c51e9
+Phase 3.9 Fast Optimization | Checksum: 1c595f54c
 
-Time (s): cpu = 00:00:22 ; elapsed = 00:00:17 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 3 Detail Placement | Checksum: 1e23c51e9
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:18 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 3 Detail Placement | Checksum: 1c595f54c
 
-Time (s): cpu = 00:00:22 ; elapsed = 00:00:17 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:18 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 4 Post Placement Optimization and Clean-Up
 
@@ -489,7 +489,7 @@ Phase 4.1 Post Commit Optimization
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 
 Phase 4.1.1 Post Placement Optimization
-Post Placement Optimization Initialization | Checksum: 1d9c1282f
+Post Placement Optimization Initialization | Checksum: 254ba7a4e
 
 Phase 4.1.1.1 BUFG Insertion
 
@@ -497,28 +497,28 @@ Starting Physical Synthesis Task
 
 Phase 1 Physical Synthesis Initialization
 INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.594 | TNS=-456.907 |
-Phase 1 Physical Synthesis Initialization | Checksum: 108407f41
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.639 | TNS=-537.357 |
+Phase 1 Physical Synthesis Initialization | Checksum: 18ff41e81
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.269 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.284 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to Illegal Netlist: 0.
-Ending Physical Synthesis Task | Checksum: 10f8d3bef
+Ending Physical Synthesis Task | Checksum: 191efeaed
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.288 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 4.1.1.1 BUFG Insertion | Checksum: 1d9c1282f
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.319 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 254ba7a4e
 
-Time (s): cpu = 00:00:25 ; elapsed = 00:00:19 . Memory (MB): peak = 1733.926 ; gain = 0.000
-INFO: [Place 30-746] Post Placement Timing Summary WNS=-1.434. For the most accurate timing information please run report_timing.
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:20 . Memory (MB): peak = 1752.172 ; gain = 0.000
+INFO: [Place 30-746] Post Placement Timing Summary WNS=-1.527. For the most accurate timing information please run report_timing.
 
-Time (s): cpu = 00:01:20 ; elapsed = 00:01:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 4.1 Post Commit Optimization | Checksum: 10f66c3f7
+Time (s): cpu = 00:01:53 ; elapsed = 00:01:51 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 4.1 Post Commit Optimization | Checksum: 206fabf17
 
-Time (s): cpu = 00:01:20 ; elapsed = 00:01:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:01:53 ; elapsed = 00:01:51 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 4.2 Post Placement Cleanup
-Phase 4.2 Post Placement Cleanup | Checksum: 10f66c3f7
+Phase 4.2 Post Placement Cleanup | Checksum: 206fabf17
 
-Time (s): cpu = 00:01:20 ; elapsed = 00:01:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:01:53 ; elapsed = 00:01:51 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 4.3 Placer Reporting
 
@@ -528,332 +528,219 @@ INFO: [Place 30-612] Post-Placement Estimated Congestion
 |           | Global Congestion | Short Congestion  |
 | Direction | Region Size       | Region Size       |
 |___________|___________________|___________________|
-|      North|                1x1|                4x4|
+|      North|                1x1|                2x2|
 |___________|___________________|___________________|
-|      South|                1x1|                2x2|
+|      South|                1x1|                4x4|
 |___________|___________________|___________________|
-|       East|                1x1|                1x1|
+|       East|                1x1|                2x2|
 |___________|___________________|___________________|
-|       West|                1x1|                1x1|
+|       West|                1x1|                4x4|
 |___________|___________________|___________________|
 
-Phase 4.3.1 Print Estimated Congestion | Checksum: 10f66c3f7
+Phase 4.3.1 Print Estimated Congestion | Checksum: 206fabf17
 
-Time (s): cpu = 00:01:20 ; elapsed = 00:01:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 4.3 Placer Reporting | Checksum: 10f66c3f7
+Time (s): cpu = 00:01:53 ; elapsed = 00:01:51 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 4.3 Placer Reporting | Checksum: 206fabf17
 
-Time (s): cpu = 00:01:20 ; elapsed = 00:01:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:01:53 ; elapsed = 00:01:51 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 4.4 Final Placement Cleanup
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
-Time (s): cpu = 00:01:20 ; elapsed = 00:01:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Phase 4 Post Placement Optimization and Clean-Up | Checksum: 121af95bf
+Time (s): cpu = 00:01:53 ; elapsed = 00:01:51 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: 1e6b3f463
 
-Time (s): cpu = 00:01:20 ; elapsed = 00:01:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Ending Placer Task | Checksum: 11f1df956
+Time (s): cpu = 00:01:53 ; elapsed = 00:01:51 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Ending Placer Task | Checksum: 157ae8a96
 
-Time (s): cpu = 00:01:20 ; elapsed = 00:01:16 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:01:53 ; elapsed = 00:01:51 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Common 17-83] Releasing license: Implementation
 108 Infos, 43 Warnings, 16 Critical Warnings and 0 Errors encountered.
 place_design completed successfully
-place_design: Time (s): cpu = 00:01:23 ; elapsed = 00:01:18 . Memory (MB): peak = 1733.926 ; gain = 0.000
+place_design: Time (s): cpu = 00:01:55 ; elapsed = 00:01:52 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Timing 38-480] Writing timing data to binary archive.
 Writing placer database...
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Write XDEF Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.749 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Write XDEF Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.799 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'E:/ENSC452/dual_core/LabTest.runs/impl_1/LabTest_wrapper_placed.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_io -file LabTest_wrapper_io_placed.rpt
-report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.070 . Memory (MB): peak = 1733.926 ; gain = 0.000
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.095 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [runtcl-4] Executing : report_utilization -file LabTest_wrapper_utilization_placed.rpt -pb LabTest_wrapper_utilization_placed.pb
 INFO: [runtcl-4] Executing : report_control_sets -verbose -file LabTest_wrapper_control_sets_placed.rpt
-report_control_sets: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 1733.926 ; gain = 0.000
+report_control_sets: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 1752.172 ; gain = 0.000
 Command: phys_opt_design
 Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
 INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Starting Physical Synthesis Task
 
 Phase 1 Physical Synthesis Initialization
 INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.434 | TNS=-434.826 |
-Phase 1 Physical Synthesis Initialization | Checksum: 1e42ae026
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.527 | TNS=-495.924 |
+Phase 1 Physical Synthesis Initialization | Checksum: 9d0195d9
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.848 . Memory (MB): peak = 1733.926 ; gain = 0.000
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.434 | TNS=-434.826 |
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.821 . Memory (MB): peak = 1752.172 ; gain = 0.000
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.527 | TNS=-495.924 |
 
 Phase 2 DSP Register Optimization
 INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
 INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
-Phase 2 DSP Register Optimization | Checksum: 1e42ae026
+Phase 2 DSP Register Optimization | Checksum: 9d0195d9
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.879 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.878 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 3 Critical Path Optimization
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.434 | TNS=-434.826 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.527 | TNS=-495.924 |
+INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[17].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[22]
+INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[17]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.527 | TNS=-495.646 |
+INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[18].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[23]
+INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[18]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.527 | TNS=-495.368 |
+INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[19].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[24]
+INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[19]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.527 | TNS=-495.090 |
+INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[20].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[25]
+INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[20]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.474 | TNS=-494.812 |
 INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[5].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[10]
 INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[5]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.434 | TNS=-434.492 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.474 | TNS=-494.587 |
 INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[6].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[11]
 INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[6]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.434 | TNS=-434.158 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.474 | TNS=-494.362 |
 INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[7].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[12]
 INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[7]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.434 | TNS=-433.824 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.474 | TNS=-494.137 |
 INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[13]
 INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.385 | TNS=-433.490 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[9].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[14]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[9]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.385 | TNS=-433.347 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[10].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[15]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[10]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.385 | TNS=-433.204 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[11].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[16]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[11]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.385 | TNS=-433.061 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[12].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[17]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[12]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.383 | TNS=-432.918 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[21].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[26]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[21]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.383 | TNS=-432.826 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[22].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[27]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[22]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.383 | TNS=-432.734 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[23].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[28]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[23]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.383 | TNS=-432.642 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[24].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[29]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[24]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.355 | TNS=-432.550 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[7].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[13].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[7]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.355 | TNS=-432.407 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[6].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[14].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[6]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.355 | TNS=-432.264 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[4].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[16].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[4]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.346 | TNS=-432.121 |
-INFO: [Physopt 32-663] Processed net LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg_n_0_[14].  Re-placed instance LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg[14]
-INFO: [Physopt 32-735] Processed net LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg_n_0_[14]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.346 | TNS=-431.883 |
-INFO: [Physopt 32-663] Processed net LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg_n_0_[23].  Re-placed instance LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg[23]
-INFO: [Physopt 32-735] Processed net LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg_n_0_[23]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.346 | TNS=-431.645 |
-INFO: [Physopt 32-663] Processed net LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg_n_0_[26].  Re-placed instance LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg[26]
-INFO: [Physopt 32-735] Processed net LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg_n_0_[26]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.346 | TNS=-431.407 |
-INFO: [Physopt 32-662] Processed net LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg_n_0_[7].  Did not re-place instance LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg[7]
-INFO: [Physopt 32-702] Processed net LabTest_i/text_render_wrapper_0/inst/u_blink_gen/count_reg_n_0_[7]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.460 | TNS=-494.095 |
+INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[1].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[6]
+INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[1]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.460 | TNS=-494.067 |
+INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[2].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[7]
+INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[2]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.460 | TNS=-494.039 |
+INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[3].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[8]
+INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[3]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.460 | TNS=-494.011 |
+INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[4].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[9]
+INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[4]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.432 | TNS=-493.983 |
+INFO: [Physopt 32-662] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8].  Did not re-place instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[13]
+INFO: [Physopt 32-702] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8]. Optimizations did not improve timing on the net.
 INFO: [Physopt 32-702] Processed net LabTest_i/clk_wiz_0/inst/clk_out1_LabTest_clk_wiz_0_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-572] Net LabTest_i/util_vector_logic_0/inst/Res[0] was not replicated.
+INFO: [Physopt 32-572] Net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0 was not replicated.
 Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
-INFO: [Physopt 32-662] Processed net LabTest_i/util_vector_logic_0/inst/Res[0].  Did not re-place instance LabTest_i/util_vector_logic_0/inst/Res[0]_INST_0
-INFO: [Physopt 32-702] Processed net LabTest_i/util_vector_logic_0/inst/Res[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0.  Did not re-place instance LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1
+INFO: [Physopt 32-702] Processed net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0. Optimizations did not improve timing on the net.
 INFO: [Physopt 32-572] Net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0] was not replicated.
 Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
 INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0].  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N
-INFO: [Physopt 32-81] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Replicated 3 times.
+INFO: [Physopt 32-81] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Replicated 1 times.
 INFO: [Physopt 32-735] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.308 | TNS=-414.929 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[17].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/LOAD_REG_GEN[14].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[17]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.308 | TNS=-414.549 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[7].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/LOAD_REG_GEN[24].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[7]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.308 | TNS=-414.169 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[2].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/LOAD_REG_GEN[29].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[2]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.308 | TNS=-413.789 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[1].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/LOAD_REG_GEN[30].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[1]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.308 | TNS=-413.648 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[2].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[18].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[2]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.308 | TNS=-413.535 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[0].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[20].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[0]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.308 | TNS=-413.461 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[13].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[7].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/COUNTER_0_I/LOAD_REG_GEN[0].LOAD_REG_I_0[13]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.302 | TNS=-413.387 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[22].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/LOAD_REG_GEN[9].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[22]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.295 | TNS=-413.252 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg.  Re-placed instance LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg[0]
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/GEN_BKEND_CE_REGISTERS[0].ce_out_i_reg. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.295 | TNS=-413.126 |
-INFO: [Physopt 32-662] Processed net LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]_0.  Did not re-place instance LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]
-INFO: [Physopt 32-702] Processed net LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/GEN_BKEND_CE_REGISTERS[1].ce_out_i_reg[1]_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/cs_ce_clr.  Re-placed instance LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/GEN_BKEND_CE_REGISTERS[7].ce_out_i[7]_i_1
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/AXI4_LITE_I/I_SLAVE_ATTACHMENT/I_DECODER/cs_ce_clr. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-412.944 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[12].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[12]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[12]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-412.671 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-427.893 |
+INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0].  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N
+INFO: [Physopt 32-572] Net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0] was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Optimizations did not improve timing on the net.
 INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[27].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[27]
 INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[27]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-412.398 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[2].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[2]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[2]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-412.125 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-427.629 |
 INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[30].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[30]
 INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[30]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-411.852 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[7].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[7]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[7]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-411.579 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[17].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[17]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[17]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-411.352 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[20].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[20]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[20]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-411.125 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[22].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[22]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[22]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-410.898 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[31].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[31]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[31]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-410.786 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[4].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2_reg[4]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[4]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-410.594 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[5].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2_reg[5]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[5]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-410.402 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg3[20].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg3_reg[20]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg3[20]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-410.210 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg3[5].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg3_reg[5]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg3[5]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-410.021 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[13].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[13]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[13]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-409.947 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[23].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[23]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[23]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-409.873 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[8].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[8]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[8]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-409.799 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-427.365 |
+INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[5].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[5]
+INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[5]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-427.101 |
 INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[9].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_rdata_reg[9]
 INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/s00_axi_rdata[9]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.294 | TNS=-409.725 |
-INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[10].  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[10]
-INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[10]. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-572] Net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0 was not replicated.
-Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
-INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0.  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1
-INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0].  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N
-INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[18].  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/LOAD_REG_GEN[13].LOAD_REG_I
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/loadReg_DBus_0[18]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.288 | TNS=-409.598 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/current_base_addr[0].  Re-placed instance LabTest_i/vga_controller_0/U0/current_base_addr_reg[0]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/current_base_addr[0]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.288 | TNS=-409.428 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/current_base_addr[12].  Re-placed instance LabTest_i/vga_controller_0/U0/current_base_addr_reg[12]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/current_base_addr[12]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.288 | TNS=-409.419 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/current_base_addr[15].  Re-placed instance LabTest_i/vga_controller_0/U0/current_base_addr_reg[15]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/current_base_addr[15]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.288 | TNS=-409.410 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/current_base_addr[17].  Re-placed instance LabTest_i/vga_controller_0/U0/current_base_addr_reg[17]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/current_base_addr[17]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.283 | TNS=-409.401 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[1].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[6]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[1]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.283 | TNS=-409.332 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[2].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[7]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[2]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.283 | TNS=-409.263 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[3].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[8]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[3]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.283 | TNS=-409.194 |
-INFO: [Physopt 32-663] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[4].  Re-placed instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[9]
-INFO: [Physopt 32-735] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[4]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-409.125 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[30]_0.  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[30]
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[30]_0. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-409.024 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[10].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[10]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[10]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.892 |
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-426.837 |
 INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[11]
 INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.760 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[12].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[12]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[12]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.628 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[13].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[13]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[13]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.496 |
-INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[1].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2_reg[1]
-INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[1]. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.348 |
-INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[23].  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2_reg[23]
-INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[23]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-426.818 |
+INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[14].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[14]
+INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[14]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-426.799 |
+INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[15].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[15]
+INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[15]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-426.780 |
+INFO: [Physopt 32-663] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[9].  Re-placed instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[9]
+INFO: [Physopt 32-735] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[9]. Optimization improves timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-426.761 |
+INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11].  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[11]
+INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-572] Net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0 was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0.  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1
+INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN.  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N_replica
+INFO: [Physopt 32-572] Net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN was not replicated.
+Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
+INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8].  Did not re-place instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[13]
+INFO: [Physopt 32-702] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8]. Optimizations did not improve timing on the net.
 INFO: [Physopt 32-702] Processed net LabTest_i/clk_wiz_0/inst/clk_out1_LabTest_clk_wiz_0_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0.  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1
-INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0.  Did not re-place instance LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1
+INFO: [Physopt 32-702] Processed net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0. Optimizations did not improve timing on the net.
 INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0].  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N
 INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.348 |
-Phase 3 Critical Path Optimization | Checksum: 1e42ae026
+INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11].  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[11]
+INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0.  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1
+INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN.  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N_replica
+INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-426.761 |
+Phase 3 Critical Path Optimization | Checksum: 9d0195d9
 
-Time (s): cpu = 00:00:08 ; elapsed = 00:00:05 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 1752.172 ; gain = 0.000
 
 Phase 4 Critical Path Optimization
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.348 |
-INFO: [Physopt 32-663] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[31]_0.  Re-placed instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[31]
-INFO: [Physopt 32-735] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[31]_0. Optimization improves timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.247 |
-INFO: [Physopt 32-662] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[4]_0.  Did not re-place instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[4]
-INFO: [Physopt 32-702] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[4]_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-426.761 |
+INFO: [Physopt 32-662] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8].  Did not re-place instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[13]
+INFO: [Physopt 32-702] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8]. Optimizations did not improve timing on the net.
 INFO: [Physopt 32-702] Processed net LabTest_i/clk_wiz_0/inst/clk_out1_LabTest_clk_wiz_0_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-572] Net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/s_axi_aresetn_0 was not replicated.
+INFO: [Physopt 32-572] Net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0 was not replicated.
 Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
-INFO: [Physopt 32-662] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/s_axi_aresetn_0.  Did not re-place instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/GenerateOut0_i_1
-INFO: [Physopt 32-702] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/s_axi_aresetn_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-572] Net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN_1 was not replicated.
+INFO: [Physopt 32-662] Processed net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0.  Did not re-place instance LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1
+INFO: [Physopt 32-702] Processed net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0].  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N
+INFO: [Physopt 32-572] Net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0] was not replicated.
 Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
-INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN_1.  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N_replica_1
-INFO: [Physopt 32-572] Net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN_1 was not replicated.
+INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11].  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[11]
+INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-572] Net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0 was not replicated.
 Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
-INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN_1. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[23].  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2_reg[23]
-INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[23]. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-572] Net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0 was not replicated.
+INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0.  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1
+INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN.  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N_replica
+INFO: [Physopt 32-572] Net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN was not replicated.
 Resolution: phys_opt_design can be forced to replicate a net driver using the option -force_replication_on_nets <list of net objects>.
-INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0.  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1
-INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8].  Did not re-place instance LabTest_i/vga_controller_0/U0/rd_addr_reg_reg[13]
+INFO: [Physopt 32-702] Processed net LabTest_i/vga_controller_0/U0/M_AXI_ARADDR[8]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-702] Processed net LabTest_i/clk_wiz_0/inst/clk_out1_LabTest_clk_wiz_0_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0.  Did not re-place instance LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1
+INFO: [Physopt 32-702] Processed net LabTest_i/vga_controller_0/U0/rd_addr_reg[31]_i_1_n_0. Optimizations did not improve timing on the net.
 INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0].  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N
 INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[4]_0.  Did not re-place instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[4]
-INFO: [Physopt 32-702] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[4]_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-702] Processed net LabTest_i/clk_wiz_0/inst/clk_out1_LabTest_clk_wiz_0_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/s_axi_aresetn_0.  Did not re-place instance LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/GenerateOut0_i_1
-INFO: [Physopt 32-702] Processed net LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/s_axi_aresetn_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN_1.  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N_replica_1
-INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN_1. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[23].  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2_reg[23]
-INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg2[23]. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0.  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1
-INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg1[0]_i_1_n_0. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0].  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N
-INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]. Optimizations did not improve timing on the net.
-INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.280 | TNS=-408.247 |
-Phase 4 Critical Path Optimization | Checksum: 1e42ae026
+INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11].  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0_reg[11]
+INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/slv_reg0[11]. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0.  Did not re-place instance LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1
+INFO: [Physopt 32-702] Processed net LabTest_i/obstacle_pos_0/inst/obstacle_pos_v1_0_S00_AXI_inst/axi_awready_i_1_n_0. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-662] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN.  Did not re-place instance LabTest_i/proc_sys_reset_0/U0/ACTIVE_LOW_PR_OUT_DFF[0].FDRE_PER_N_replica
+INFO: [Physopt 32-702] Processed net LabTest_i/proc_sys_reset_0/U0/peripheral_aresetn[0]_repN. Optimizations did not improve timing on the net.
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-1.421 | TNS=-426.761 |
+Phase 4 Critical Path Optimization | Checksum: 9d0195d9
 
-Time (s): cpu = 00:00:10 ; elapsed = 00:00:06 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.025 . Memory (MB): peak = 1733.926 ; gain = 0.000
-INFO: [Physopt 32-603] Post Physical Optimization Timing Summary | WNS=-1.280 | TNS=-408.247 |
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:05 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 1752.172 ; gain = 0.000
+INFO: [Physopt 32-603] Post Physical Optimization Timing Summary | WNS=-1.421 | TNS=-426.761 |
 
 Summary of Physical Synthesis Optimizations
 ============================================
@@ -863,25 +750,25 @@ Summary of Physical Synthesis Optimizations
 |  Optimization   |  WNS Gain (ns)  |  TNS Gain (ns)  |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 |  DSP Register   |          0.000  |          0.000  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
-|  Critical Path  |          0.154  |         26.579  |            3  |              0  |                    62  |           0  |           2  |  00:00:05  |
-|  Total          |          0.154  |         26.579  |            3  |              0  |                    62  |           0  |           3  |  00:00:05  |
+|  Critical Path  |          0.106  |         69.163  |            1  |              0  |                    21  |           0  |           2  |  00:00:04  |
+|  Total          |          0.106  |         69.163  |            1  |              0  |                    21  |           0  |           3  |  00:00:04  |
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1733.926 ; gain = 0.000
-Ending Physical Synthesis Task | Checksum: 182426943
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1752.172 ; gain = 0.000
+Ending Physical Synthesis Task | Checksum: 1483917f5
 
-Time (s): cpu = 00:00:11 ; elapsed = 00:00:06 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:05 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Common 17-83] Releasing license: Implementation
-365 Infos, 43 Warnings, 16 Critical Warnings and 0 Errors encountered.
+250 Infos, 43 Warnings, 16 Critical Warnings and 0 Errors encountered.
 phys_opt_design completed successfully
-phys_opt_design: Time (s): cpu = 00:00:13 ; elapsed = 00:00:07 . Memory (MB): peak = 1733.926 ; gain = 0.000
+phys_opt_design: Time (s): cpu = 00:00:10 ; elapsed = 00:00:06 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Timing 38-480] Writing timing data to binary archive.
 Writing placer database...
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Write XDEF Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.708 . Memory (MB): peak = 1733.926 ; gain = 0.000
+Write XDEF Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.779 . Memory (MB): peak = 1752.172 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'E:/ENSC452/dual_core/LabTest.runs/impl_1/LabTest_wrapper_physopt.dcp' has been generated.
 Command: route_design
 Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
@@ -897,53 +784,53 @@ INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more in
 
 Starting Routing Task
 INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 2 CPUs
-Checksum: PlaceDB: a84ae542 ConstDB: 0 ShapeSum: 8f754c22 RouteDB: 0
+Checksum: PlaceDB: 330288b4 ConstDB: 0 ShapeSum: 2dee31e9 RouteDB: 0
 
 Phase 1 Build RT Design
-Phase 1 Build RT Design | Checksum: 13aeec20b
+Phase 1 Build RT Design | Checksum: 32b8bddd
 
-Time (s): cpu = 00:00:22 ; elapsed = 00:00:18 . Memory (MB): peak = 1809.176 ; gain = 75.250
-Post Restoration Checksum: NetGraph: af16bbfd NumContArr: 8bd8060e Constraints: 0 Timing: 0
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:19 . Memory (MB): peak = 1811.992 ; gain = 59.820
+Post Restoration Checksum: NetGraph: 215c04d4 NumContArr: 115cb909 Constraints: 0 Timing: 0
 
 Phase 2 Router Initialization
 
 Phase 2.1 Create Timer
-Phase 2.1 Create Timer | Checksum: 13aeec20b
+Phase 2.1 Create Timer | Checksum: 32b8bddd
 
-Time (s): cpu = 00:00:22 ; elapsed = 00:00:18 . Memory (MB): peak = 1809.195 ; gain = 75.270
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:19 . Memory (MB): peak = 1811.992 ; gain = 59.820
 
 Phase 2.2 Fix Topology Constraints
-Phase 2.2 Fix Topology Constraints | Checksum: 13aeec20b
+Phase 2.2 Fix Topology Constraints | Checksum: 32b8bddd
 
-Time (s): cpu = 00:00:22 ; elapsed = 00:00:19 . Memory (MB): peak = 1815.770 ; gain = 81.844
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:19 . Memory (MB): peak = 1818.559 ; gain = 66.387
 
 Phase 2.3 Pre Route Cleanup
-Phase 2.3 Pre Route Cleanup | Checksum: 13aeec20b
+Phase 2.3 Pre Route Cleanup | Checksum: 32b8bddd
 
-Time (s): cpu = 00:00:22 ; elapsed = 00:00:19 . Memory (MB): peak = 1815.770 ; gain = 81.844
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:20 . Memory (MB): peak = 1818.559 ; gain = 66.387
  Number of Nodes with overlaps = 0
 
 Phase 2.4 Update Timing
-Phase 2.4 Update Timing | Checksum: 1d0968668
+Phase 2.4 Update Timing | Checksum: 12e645d7e
 
-Time (s): cpu = 00:00:25 ; elapsed = 00:00:21 . Memory (MB): peak = 1843.496 ; gain = 109.570
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.244 | TNS=-374.314| WHS=-0.664 | THS=-241.647|
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:22 . Memory (MB): peak = 1847.371 ; gain = 95.199
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.345 | TNS=-385.716| WHS=-0.663 | THS=-270.749|
 
 
 Phase 2.5 Update Timing for Bus Skew
 
 Phase 2.5.1 Update Timing
-Phase 2.5.1 Update Timing | Checksum: 140d847b7
+Phase 2.5.1 Update Timing | Checksum: 123ff1c52
 
-Time (s): cpu = 00:00:27 ; elapsed = 00:00:22 . Memory (MB): peak = 1843.496 ; gain = 109.570
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.244 | TNS=-377.772| WHS=N/A    | THS=N/A    |
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:23 . Memory (MB): peak = 1847.371 ; gain = 95.199
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.345 | TNS=-389.210| WHS=N/A    | THS=N/A    |
 
-Phase 2.5 Update Timing for Bus Skew | Checksum: 1a80922b7
+Phase 2.5 Update Timing for Bus Skew | Checksum: 15b00e0f2
 
-Time (s): cpu = 00:00:27 ; elapsed = 00:00:22 . Memory (MB): peak = 1848.316 ; gain = 114.391
-Phase 2 Router Initialization | Checksum: 1bf25ac1f
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:23 . Memory (MB): peak = 1853.410 ; gain = 101.238
+Phase 2 Router Initialization | Checksum: 16cd4c259
 
-Time (s): cpu = 00:00:27 ; elapsed = 00:00:22 . Memory (MB): peak = 1848.316 ; gain = 114.391
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:24 . Memory (MB): peak = 1853.410 ; gain = 101.238
 
 Router Utilization Summary
   Global Vertical Routing Utilization    = 0 %
@@ -951,9 +838,9 @@ Router Utilization Summary
   Routable Net Status*
   *Does not include unroutable nets such as driverless and loadless.
   Run report_route_status for detailed report.
-  Number of Failed Nets               = 6191
+  Number of Failed Nets               = 6468
     (Failed Nets is the sum of unrouted and partially routed nets)
-  Number of Unrouted Nets             = 6191
+  Number of Unrouted Nets             = 6468
   Number of Partially Routed Nets     = 0
   Number of Node Overlaps             = 0
 
@@ -961,24 +848,24 @@ Router Utilization Summary
 Phase 3 Initial Routing
 
 Phase 3.1 Global Routing
-Phase 3.1 Global Routing | Checksum: 1bf25ac1f
+Phase 3.1 Global Routing | Checksum: 16cd4c259
 
-Time (s): cpu = 00:00:27 ; elapsed = 00:00:22 . Memory (MB): peak = 1848.316 ; gain = 114.391
-Phase 3 Initial Routing | Checksum: 13cf8503b
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:24 . Memory (MB): peak = 1853.410 ; gain = 101.238
+Phase 3 Initial Routing | Checksum: 152a63450
 
-Time (s): cpu = 00:00:37 ; elapsed = 00:00:30 . Memory (MB): peak = 1863.715 ; gain = 129.789
-INFO: [Route 35-580] Design has 385 pins with tight setup and hold constraints.
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:28 . Memory (MB): peak = 1873.254 ; gain = 121.082
+INFO: [Route 35-580] Design has 421 pins with tight setup and hold constraints.
 
 The top 5 pins with tight setup and hold constraints:
 
 +--------------------------+--------------------------+----------------------------------------------------------------------------------------------------------+
 |       Launch Clock       |      Capture Clock       |                                                 Pin                                                      |
 +--------------------------+--------------------------+----------------------------------------------------------------------------------------------------------+
+| clk_out1_LabTest_clk_wiz_0_0 |               clk_fpga_2 |                                                             LabTest_i/vga_controller_0/U0/wr_en_reg_reg/D|
 | clk_out1_LabTest_clk_wiz_0_0 |               clk_fpga_2 |                                                            LabTest_i/vga_controller_0/U0/flush_done_reg/D|
 | clk_out1_LabTest_clk_wiz_0_0 |               clk_fpga_2 |                                               LabTest_i/vga_controller_0/U0/FSM_sequential_state_reg[0]/D|
 | clk_out1_LabTest_clk_wiz_0_0 |               clk_fpga_2 |                                                           LabTest_i/vga_controller_0/U0/ARVALID_reg_reg/D|
-| clk_out1_LabTest_clk_wiz_0_0 |               clk_fpga_2 |                                                             LabTest_i/vga_controller_0/U0/wr_en_reg_reg/D|
-| clk_out1_LabTest_clk_wiz_0_0 |               clk_fpga_2 |                                                          LabTest_i/vga_controller_0/U0/flush_rready_reg/D|
+| clk_out1_LabTest_clk_wiz_0_0 |               clk_fpga_2 |LabTest_i/axi_timer_0/U0/TC_CORE_I/GEN_SECOND_TIMER.COUNTER_1_I/COUNTER_I/INFERRED_GEN.icount_out_reg[32]/D|
 +--------------------------+--------------------------+----------------------------------------------------------------------------------------------------------+
 
 File with complete list of pins: tight_setup_hold_pins.txt
@@ -987,77 +874,75 @@ File with complete list of pins: tight_setup_hold_pins.txt
 Phase 4 Rip-up And Reroute
 
 Phase 4.1 Global Iteration 0
- Number of Nodes with overlaps = 382
- Number of Nodes with overlaps = 20
- Number of Nodes with overlaps = 11
+ Number of Nodes with overlaps = 456
+ Number of Nodes with overlaps = 18
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-2.553 | TNS=-932.552| WHS=N/A    | THS=N/A    |
+
+Phase 4.1 Global Iteration 0 | Checksum: 12d981949
+
+Time (s): cpu = 00:03:37 ; elapsed = 00:02:31 . Memory (MB): peak = 2043.418 ; gain = 291.246
+
+Phase 4.2 Global Iteration 1
+ Number of Nodes with overlaps = 19
  Number of Nodes with overlaps = 2
  Number of Nodes with overlaps = 1
  Number of Nodes with overlaps = 1
  Number of Nodes with overlaps = 0
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=-2.569 | TNS=-877.384| WHS=N/A    | THS=N/A    |
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-2.632 | TNS=-966.356| WHS=N/A    | THS=N/A    |
 
-Phase 4.1 Global Iteration 0 | Checksum: 17070faf3
+Phase 4.2 Global Iteration 1 | Checksum: 11a0619d2
 
-Time (s): cpu = 00:05:10 ; elapsed = 00:04:25 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:05 ; elapsed = 00:02:50 . Memory (MB): peak = 2043.418 ; gain = 291.246
+Phase 4 Rip-up And Reroute | Checksum: 11a0619d2
 
-Phase 4.2 Global Iteration 1
- Number of Nodes with overlaps = 41
- Number of Nodes with overlaps = 3
- Number of Nodes with overlaps = 1
- Number of Nodes with overlaps = 0
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=-2.591 | TNS=-902.289| WHS=N/A    | THS=N/A    |
-
-Phase 4.2 Global Iteration 1 | Checksum: 1ba8618e2
-
-Time (s): cpu = 00:06:01 ; elapsed = 00:05:02 . Memory (MB): peak = 1976.270 ; gain = 242.344
-Phase 4 Rip-up And Reroute | Checksum: 1ba8618e2
-
-Time (s): cpu = 00:06:01 ; elapsed = 00:05:02 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:05 ; elapsed = 00:02:50 . Memory (MB): peak = 2043.418 ; gain = 291.246
 
 Phase 5 Delay and Skew Optimization
 
 Phase 5.1 Delay CleanUp
 
 Phase 5.1.1 Update Timing
-Phase 5.1.1 Update Timing | Checksum: 119e8142c
+Phase 5.1.1 Update Timing | Checksum: 1828576cb
 
-Time (s): cpu = 00:06:02 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=-2.569 | TNS=-877.384| WHS=N/A    | THS=N/A    |
+Time (s): cpu = 00:04:06 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-2.553 | TNS=-932.552| WHS=N/A    | THS=N/A    |
 
-Phase 5.1 Delay CleanUp | Checksum: 1f57493fa
+Phase 5.1 Delay CleanUp | Checksum: 171531c83
 
-Time (s): cpu = 00:06:02 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:06 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
 
 Phase 5.2 Clock Skew Optimization
-Phase 5.2 Clock Skew Optimization | Checksum: 1f57493fa
+Phase 5.2 Clock Skew Optimization | Checksum: 171531c83
 
-Time (s): cpu = 00:06:02 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
-Phase 5 Delay and Skew Optimization | Checksum: 1f57493fa
+Time (s): cpu = 00:04:06 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
+Phase 5 Delay and Skew Optimization | Checksum: 171531c83
 
-Time (s): cpu = 00:06:02 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:06 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
 
 Phase 6 Post Hold Fix
 
 Phase 6.1 Hold Fix Iter
 
 Phase 6.1.1 Update Timing
-Phase 6.1.1 Update Timing | Checksum: 19428e3d9
+Phase 6.1.1 Update Timing | Checksum: 12c79efa6
 
-Time (s): cpu = 00:06:02 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=-2.569 | TNS=-877.384| WHS=0.022  | THS=0.000  |
+Time (s): cpu = 00:04:06 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=-2.553 | TNS=-932.552| WHS=0.025  | THS=0.000  |
 
-Phase 6.1 Hold Fix Iter | Checksum: 128748451
+Phase 6.1 Hold Fix Iter | Checksum: 195b79c31
 
-Time (s): cpu = 00:06:02 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
-Phase 6 Post Hold Fix | Checksum: 128748451
+Time (s): cpu = 00:04:06 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
+Phase 6 Post Hold Fix | Checksum: 195b79c31
 
-Time (s): cpu = 00:06:02 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:06 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
 
 Phase 7 Route finalize
 
 Router Utilization Summary
-  Global Vertical Routing Utilization    = 1.30698 %
-  Global Horizontal Routing Utilization  = 1.52654 %
+  Global Vertical Routing Utilization    = 1.43368 %
+  Global Horizontal Routing Utilization  = 1.65272 %
   Routable Net Status*
   *Does not include unroutable nets such as driverless and loadless.
   Run report_route_status for detailed report.
@@ -1068,10 +953,10 @@ Router Utilization Summary
   Number of Node Overlaps             = 0
 
 Congestion Report
-North Dir 1x1 Area, Max Cong = 56.7568%, No Congested Regions.
-South Dir 1x1 Area, Max Cong = 54.0541%, No Congested Regions.
-East Dir 1x1 Area, Max Cong = 61.7647%, No Congested Regions.
-West Dir 1x1 Area, Max Cong = 67.6471%, No Congested Regions.
+North Dir 1x1 Area, Max Cong = 58.5586%, No Congested Regions.
+South Dir 1x1 Area, Max Cong = 52.2523%, No Congested Regions.
+East Dir 1x1 Area, Max Cong = 64.7059%, No Congested Regions.
+West Dir 1x1 Area, Max Cong = 70.5882%, No Congested Regions.
 
 ------------------------------
 Reporting congestion hotspots
@@ -1093,45 +978,45 @@ Direction: West
 Congested clusters found at Level 0
 Effective congestion level: 0 Aspect Ratio: 1 Sparse Ratio: 0
 
-Phase 7 Route finalize | Checksum: 140d62ffa
+Phase 7 Route finalize | Checksum: d40f7f92
 
-Time (s): cpu = 00:06:03 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:07 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
 
 Phase 8 Verifying routed nets
 
  Verification completed successfully
-Phase 8 Verifying routed nets | Checksum: 140d62ffa
+Phase 8 Verifying routed nets | Checksum: d40f7f92
 
-Time (s): cpu = 00:06:03 ; elapsed = 00:05:03 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:07 ; elapsed = 00:02:51 . Memory (MB): peak = 2043.418 ; gain = 291.246
 
 Phase 9 Depositing Routes
-Phase 9 Depositing Routes | Checksum: 1ca338ba5
+Phase 9 Depositing Routes | Checksum: 121d9b8e5
 
-Time (s): cpu = 00:06:03 ; elapsed = 00:05:04 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:07 ; elapsed = 00:02:52 . Memory (MB): peak = 2043.418 ; gain = 291.246
 
 Phase 10 Post Router Timing
-INFO: [Route 35-57] Estimated Timing Summary | WNS=-2.569 | TNS=-877.384| WHS=0.022  | THS=0.000  |
+INFO: [Route 35-57] Estimated Timing Summary | WNS=-2.553 | TNS=-932.552| WHS=0.025  | THS=0.000  |
 
 WARNING: [Route 35-328] Router estimated timing not met.
 Resolution: For a complete and accurate timing signoff, report_timing_summary must be run after route_design. Alternatively, route_design can be run with the -timing_summary option to enable a complete timing signoff at the end of route_design.
-Phase 10 Post Router Timing | Checksum: 1ca338ba5
+Phase 10 Post Router Timing | Checksum: 121d9b8e5
 
-Time (s): cpu = 00:06:03 ; elapsed = 00:05:04 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:07 ; elapsed = 00:02:52 . Memory (MB): peak = 2043.418 ; gain = 291.246
 INFO: [Route 35-16] Router Completed Successfully
 
-Time (s): cpu = 00:06:03 ; elapsed = 00:05:04 . Memory (MB): peak = 1976.270 ; gain = 242.344
+Time (s): cpu = 00:04:07 ; elapsed = 00:02:52 . Memory (MB): peak = 2043.418 ; gain = 291.246
 
 Routing Is Done.
 INFO: [Common 17-83] Releasing license: Implementation
-385 Infos, 44 Warnings, 16 Critical Warnings and 0 Errors encountered.
+270 Infos, 44 Warnings, 16 Critical Warnings and 0 Errors encountered.
 route_design completed successfully
-route_design: Time (s): cpu = 00:06:08 ; elapsed = 00:05:06 . Memory (MB): peak = 1976.270 ; gain = 242.344
+route_design: Time (s): cpu = 00:04:12 ; elapsed = 00:02:55 . Memory (MB): peak = 2043.418 ; gain = 291.246
 INFO: [Timing 38-480] Writing timing data to binary archive.
 Writing placer database...
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Write XDEF Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.899 . Memory (MB): peak = 1976.270 ; gain = 0.000
+Write XDEF Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 2043.418 ; gain = 0.000
 INFO: [Common 17-1381] The checkpoint 'E:/ENSC452/dual_core/LabTest.runs/impl_1/LabTest_wrapper_routed.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_drc -file LabTest_wrapper_drc_routed.rpt -pb LabTest_wrapper_drc_routed.pb -rpx LabTest_wrapper_drc_routed.rpx
 Command: report_drc -file LabTest_wrapper_drc_routed.rpt -pb LabTest_wrapper_drc_routed.pb -rpx LabTest_wrapper_drc_routed.rpx
@@ -1151,7 +1036,7 @@ INFO: [Timing 38-35] Done setting XDC timing constraints.
 Running Vector-less Activity Propagation...
 
 Finished Running Vector-less Activity Propagation
-397 Infos, 44 Warnings, 16 Critical Warnings and 0 Errors encountered.
+282 Infos, 44 Warnings, 16 Critical Warnings and 0 Errors encountered.
 report_power completed successfully
 INFO: [runtcl-4] Executing : report_route_status -file LabTest_wrapper_route_status.rpt -pb LabTest_wrapper_route_status.pb
 INFO: [runtcl-4] Executing : report_timing_summary -max_paths 10 -file LabTest_wrapper_timing_summary_routed.rpt -pb LabTest_wrapper_timing_summary_routed.pb -rpx LabTest_wrapper_timing_summary_routed.rpx -warn_on_violation 
@@ -1172,6 +1057,8 @@ Running DRC as a precondition to command write_bitstream
 INFO: [IP_Flow 19-1839] IP Catalog is up to date.
 INFO: [DRC 23-27] Running DRC with 2 threads
 WARNING: [DRC CHECK-3] Report rule limit reached: REQP-1839 rule limit reached: 20 violations have been found.
+WARNING: [DRC PDRC-62] SLICEM_5lutO5_B5: Dangling output pin O5 on site SLICE_X12Y43:B5LUT. For this programming the O5 output pin should have a signal.
+WARNING: [DRC PDRC-63] SLICEM_5lutO5_A5: Dangling output pin O5 on site SLICE_X26Y43:A5LUT. For this programming the O5 output pin should have a signal.
 WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has an input control pin LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram/ADDRARDADDR[10] (net: LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/Q[7]) which is driven by a register (LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc1.count_d3_reg[7]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has an input control pin LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram/ADDRARDADDR[11] (net: LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/Q[8]) which is driven by a register (LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc1.count_d3_reg[8]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has an input control pin LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram/ADDRARDADDR[12] (net: LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/Q[9]) which is driven by a register (LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gic0.gc1.count_d3_reg[9]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
@@ -1192,8 +1079,8 @@ WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 LabTest_i/vga_
 WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has an input control pin LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram/ADDRBWRADDR[7] (net: LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram_3[5]) which is driven by a register (LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc1.count_d2_reg[5]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has an input control pin LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram/ADDRBWRADDR[8] (net: LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram_3[6]) which is driven by a register (LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc1.count_d2_reg[6]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
 WARNING: [DRC REQP-1839] RAMB36 async control check: The RAMB36E1 LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram has an input control pin LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram/ADDRBWRADDR[9] (net: LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.NO_BMM_INFO.SDP.SIMPLE_PRIM36.ram_3[7]) which is driven by a register (LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc1.count_d2_reg[7]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
-WARNING: [DRC RTSTAT-10] No routable loads: 55 net(s) have no routable loads. The problem bus(es) and/or net(s) are LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grach2.axi_rach/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwach2.axi_wach/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwrch2.axi_wrch/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwach2.axi_wach/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grach2.axi_rach/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwrch2.axi_wrch/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwas.wsts/ram_full_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwach2.axi_wach/grf.rf/rstblk/rd_rst_reg[2:0], LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwrch2.axi_wrch/grf.rf/rstblk/rd_rst_reg[2:0]... and (the first 15 of 31 listed).
-INFO: [Vivado 12-3199] DRC finished with 0 Errors, 22 Warnings
+WARNING: [DRC RTSTAT-10] No routable loads: 55 net(s) have no routable loads. The problem bus(es) and/or net(s) are LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwach2.axi_wach/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grach2.axi_rach/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwrch2.axi_wrch/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwrch2.axi_wrch/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gread_ch.grach2.axi_rach/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwach2.axi_wach/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i, LabTest_i/vga_controller_0/U0/fifo/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwas.wsts/ram_full_i, LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwrch2.axi_wrch/grf.rf/rstblk/rd_rst_reg[2:0], LabTest_i/ps7_0_axi_periph/s00_couplers/auto_cc/inst/gen_clock_conv.gen_async_conv.asyncfifo_axi/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/rstblk/rd_rst_reg[2:0]... and (the first 15 of 31 listed).
+INFO: [Vivado 12-3199] DRC finished with 0 Errors, 24 Warnings
 INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
 INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
 Loading data files...
@@ -1206,7 +1093,7 @@ Writing bitstream ./LabTest_wrapper.bit...
 INFO: [Vivado 12-1842] Bitgen Completed Successfully.
 INFO: [Project 1-120] WebTalk data collection is mandatory when using a WebPACK part without a full Vivado license. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
 INFO: [Common 17-83] Releasing license: Implementation
-12 Infos, 22 Warnings, 0 Critical Warnings and 0 Errors encountered.
+12 Infos, 24 Warnings, 0 Critical Warnings and 0 Errors encountered.
 write_bitstream completed successfully
-write_bitstream: Time (s): cpu = 00:00:20 ; elapsed = 00:00:17 . Memory (MB): peak = 2347.363 ; gain = 371.094
-INFO: [Common 17-206] Exiting Vivado at Sat Mar 28 22:35:27 2026...
+write_bitstream: Time (s): cpu = 00:00:21 ; elapsed = 00:00:18 . Memory (MB): peak = 2354.309 ; gain = 310.891
+INFO: [Common 17-206] Exiting Vivado at Mon Mar 30 13:03:59 2026...

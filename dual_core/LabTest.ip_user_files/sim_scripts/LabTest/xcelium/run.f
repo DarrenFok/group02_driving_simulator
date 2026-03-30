@@ -110,11 +110,17 @@
   "../../../bd/LabTest/ip/LabTest_axi_gpio_2_0/sim/LabTest_axi_gpio_2_0.vhd" \
 -endlib
 -makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/LabTest/ipshared/6fc1/hdl/obstacle_pos_v1_0_S00_AXI.v" \
-  "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/6fc1/hdl/obstacle_seed_core.v" \
-  "../../../bd/LabTest/ipshared/6fc1/hdl/obstacle_pos_v1_0.v" \
+  "../../../bd/LabTest/ip/fifo_generator_0/sim/fifo_generator_0.v" \
+-endlib
+-makelib xcelium_lib/xil_defaultlib \
+  "../../../bd/LabTest/ipshared/707c/vga_controller.vhd" \
+  "../../../bd/LabTest/ip/LabTest_vga_controller_0_0_2/sim/LabTest_vga_controller_0_0.vhd" \
+-endlib
+-makelib xcelium_lib/xil_defaultlib \
+  "../../../bd/LabTest/ipshared/5f46/hdl/obstacle_pos_v1_0_S00_AXI.v" \
+  "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/5f46/hdl/obstacle_seed_core.v" \
+  "../../../bd/LabTest/ipshared/5f46/hdl/obstacle_pos_v1_0.v" \
   "../../../bd/LabTest/ip/LabTest_obstacle_pos_0_0/sim/LabTest_obstacle_pos_0_0.v" \
-  "../../../bd/LabTest/ip/LabTest_obstacle_render_0_0/sim/LabTest_obstacle_render_0_0.v" \
 -endlib
 -makelib xcelium_lib/xlconstant_v1_1_7 \
   "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/fcfc/hdl/xlconstant_v1_1_vl_rfs.v" \
@@ -124,11 +130,17 @@
   "../../../bd/LabTest/ipshared/5092/hdl/lfsr_ip_v1_0_S00_AXI.v" \
   "../../../bd/LabTest/ipshared/5092/hdl/lfsr_ip_v1_0.v" \
   "../../../bd/LabTest/ip/LabTest_lfsr_ip_0_0/sim/LabTest_lfsr_ip_0_0.v" \
-  "../../../bd/LabTest/ip/fifo_generator_0/sim/fifo_generator_0.v" \
+  "../../../bd/LabTest/ip/LabTest_obstacle_render_0_0/sim/LabTest_obstacle_render_0_0.v" \
+  "../../../bd/LabTest/ip/LabTest_text_render_wrapper_0_0/sim/LabTest_text_render_wrapper_0_0.v" \
+-endlib
+-makelib xcelium_lib/util_vector_logic_v2_0_1 \
+  "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/3f90/hdl/util_vector_logic_v2_0_vl_rfs.v" \
 -endlib
 -makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/LabTest/ipshared/707c/vga_controller.vhd" \
-  "../../../bd/LabTest/ip/LabTest_vga_controller_0_0_2/sim/LabTest_vga_controller_0_0.vhd" \
+  "../../../bd/LabTest/ip/LabTest_util_vector_logic_0_0/sim/LabTest_util_vector_logic_0_0.v" \
+-endlib
+-makelib xcelium_lib/xil_defaultlib \
+  "../../../bd/LabTest/ip/LabTest_axi_gpio_3_0/sim/LabTest_axi_gpio_3_0.vhd" \
 -endlib
 -makelib xcelium_lib/axi_clock_converter_v2_1_21 \
   "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/1304/hdl/axi_clock_converter_v2_1_vl_rfs.v" \

@@ -46,6 +46,7 @@ module text_render_core #(
     localparam[2:0] TXT_PAUSE = 3'd4;
     localparam[2:0] TXT_RESUME = 3'd5;
     localparam[2:0] TXT_TITLE = 3'd6;
+    localparam[2:0] TXT_GAMEOVER = 3'd7;
     
     reg[4:0] msg_len; // how long is the message?
     reg[7:0] ascii_char; // which ascii char from lookup table
@@ -156,6 +157,21 @@ module text_render_core #(
                     14: ascii_char = "T";
                     15: ascii_char = "O";
                     16: ascii_char = "R";
+                endcase
+            end
+            
+            TXT_GAMEOVER : begin
+                msg_len = 9;
+                case (char_index)
+                    0:  ascii_char = "G";
+                    1:  ascii_char = "A";
+                    2:  ascii_char = "M";
+                    3:  ascii_char = "E";
+                    4:  ascii_char = " ";
+                    5:  ascii_char = "O";
+                    6:  ascii_char = "V";
+                    7:  ascii_char = "E";
+                    8:  ascii_char = "R";
                 endcase
             end
 

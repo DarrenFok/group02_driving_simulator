@@ -1,10 +1,10 @@
 // Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-// Date        : Sat Mar 28 22:10:00 2026
+// Date        : Sat Mar 28 22:09:59 2026
 // Host        : DESKTOP-RSLQOLI running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim
-//               e:/ENSC452/dual_core/LabTest.gen/sources_1/bd/LabTest/ip/LabTest_xbar_0/LabTest_xbar_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top LabTest_xbar_0 -prefix
+//               LabTest_xbar_0_ LabTest_xbar_0_sim_netlist.v
 // Design      : LabTest_xbar_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -305,7 +305,6 @@ module LabTest_xbar_0
         .s_axi_wvalid(s_axi_wvalid));
 endmodule
 
-(* ORIG_REF_NAME = "axi_crossbar_v2_1_23_addr_arbiter_sasd" *) 
 module LabTest_xbar_0_axi_crossbar_v2_1_23_addr_arbiter_sasd
    (m_valid_i,
     SR,
@@ -1974,13 +1973,13 @@ endmodule
 (* C_NUM_MASTER_SLOTS = "8" *) (* C_NUM_SLAVE_SLOTS = "1" *) (* C_R_REGISTER = "1" *) 
 (* C_S_AXI_ARB_PRIORITY = "0" *) (* C_S_AXI_BASE_ID = "0" *) (* C_S_AXI_READ_ACCEPTANCE = "1" *) 
 (* C_S_AXI_SINGLE_THREAD = "1" *) (* C_S_AXI_THREAD_ID_WIDTH = "0" *) (* C_S_AXI_WRITE_ACCEPTANCE = "1" *) 
-(* DowngradeIPIdentifiedWarnings = "yes" *) (* ORIG_REF_NAME = "axi_crossbar_v2_1_23_axi_crossbar" *) (* P_ADDR_DECODE = "1" *) 
-(* P_AXI3 = "1" *) (* P_AXI4 = "0" *) (* P_AXILITE = "2" *) 
-(* P_AXILITE_SIZE = "3'b010" *) (* P_FAMILY = "zynq" *) (* P_INCR = "2'b01" *) 
-(* P_LEN = "8" *) (* P_LOCK = "1" *) (* P_M_AXI_ERR_MODE = "256'b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000" *) 
-(* P_M_AXI_SUPPORTS_READ = "8'b11111111" *) (* P_M_AXI_SUPPORTS_WRITE = "8'b11111111" *) (* P_ONES = "65'b11111111111111111111111111111111111111111111111111111111111111111" *) 
-(* P_RANGE_CHECK = "1" *) (* P_S_AXI_BASE_ID = "64'b0000000000000000000000000000000000000000000000000000000000000000" *) (* P_S_AXI_HIGH_ID = "64'b0000000000000000000000000000000000000000000000000000000000000000" *) 
-(* P_S_AXI_SUPPORTS_READ = "1'b1" *) (* P_S_AXI_SUPPORTS_WRITE = "1'b1" *) 
+(* DowngradeIPIdentifiedWarnings = "yes" *) (* P_ADDR_DECODE = "1" *) (* P_AXI3 = "1" *) 
+(* P_AXI4 = "0" *) (* P_AXILITE = "2" *) (* P_AXILITE_SIZE = "3'b010" *) 
+(* P_FAMILY = "zynq" *) (* P_INCR = "2'b01" *) (* P_LEN = "8" *) 
+(* P_LOCK = "1" *) (* P_M_AXI_ERR_MODE = "256'b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000" *) (* P_M_AXI_SUPPORTS_READ = "8'b11111111" *) 
+(* P_M_AXI_SUPPORTS_WRITE = "8'b11111111" *) (* P_ONES = "65'b11111111111111111111111111111111111111111111111111111111111111111" *) (* P_RANGE_CHECK = "1" *) 
+(* P_S_AXI_BASE_ID = "64'b0000000000000000000000000000000000000000000000000000000000000000" *) (* P_S_AXI_HIGH_ID = "64'b0000000000000000000000000000000000000000000000000000000000000000" *) (* P_S_AXI_SUPPORTS_READ = "1'b1" *) 
+(* P_S_AXI_SUPPORTS_WRITE = "1'b1" *) 
 module LabTest_xbar_0_axi_crossbar_v2_1_23_axi_crossbar
    (aclk,
     aresetn,
@@ -2780,7 +2779,6 @@ module LabTest_xbar_0_axi_crossbar_v2_1_23_axi_crossbar
         .s_axi_wvalid(s_axi_wvalid));
 endmodule
 
-(* ORIG_REF_NAME = "axi_crossbar_v2_1_23_crossbar_sasd" *) 
 module LabTest_xbar_0_axi_crossbar_v2_1_23_crossbar_sasd
    (Q,
     \m_payload_i_reg[34] ,
@@ -3353,7 +3351,6 @@ module LabTest_xbar_0_axi_crossbar_v2_1_23_crossbar_sasd
         .s_axi_bready(s_axi_bready));
 endmodule
 
-(* ORIG_REF_NAME = "axi_crossbar_v2_1_23_decerr_slave" *) 
 module LabTest_xbar_0_axi_crossbar_v2_1_23_decerr_slave
    (mi_bvalid,
     mi_wready,
@@ -3616,7 +3613,6 @@ module LabTest_xbar_0_axi_crossbar_v2_1_23_decerr_slave
         .O(\s_axi_wready[0]_INST_0_i_4_n_0 ));
 endmodule
 
-(* ORIG_REF_NAME = "axi_crossbar_v2_1_23_splitter" *) 
 module LabTest_xbar_0_axi_crossbar_v2_1_23_splitter
    (m_ready_d0,
     m_ready_d,
@@ -3929,7 +3925,6 @@ module LabTest_xbar_0_axi_crossbar_v2_1_23_splitter__parameterized0
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "axi_register_slice_v2_1_22_axic_register_slice" *) 
 module LabTest_xbar_0_axi_register_slice_v2_1_22_axic_register_slice
    (sr_rvalid,
     aa_rready,

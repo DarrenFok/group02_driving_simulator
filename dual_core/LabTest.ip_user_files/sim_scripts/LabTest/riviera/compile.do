@@ -21,6 +21,7 @@ vlib riviera/lib_pkg_v1_0_2
 vlib riviera/axi_timer_v2_0_24
 vlib riviera/xlconcat_v2_1_4
 vlib riviera/xlconstant_v1_1_7
+vlib riviera/util_vector_logic_v2_0_1
 vlib riviera/axi_clock_converter_v2_1_21
 vlib riviera/axi_protocol_converter_v2_1_22
 
@@ -44,6 +45,7 @@ vmap lib_pkg_v1_0_2 riviera/lib_pkg_v1_0_2
 vmap axi_timer_v2_0_24 riviera/axi_timer_v2_0_24
 vmap xlconcat_v2_1_4 riviera/xlconcat_v2_1_4
 vmap xlconstant_v1_1_7 riviera/xlconstant_v1_1_7
+vmap util_vector_logic_v2_0_1 riviera/util_vector_logic_v2_0_1
 vmap axi_clock_converter_v2_1_21 riviera/axi_clock_converter_v2_1_21
 vmap axi_protocol_converter_v2_1_22 riviera/axi_protocol_converter_v2_1_22
 
@@ -159,11 +161,17 @@ vcom -work xil_defaultlib -93 \
 "../../../bd/LabTest/ip/LabTest_axi_gpio_2_0/sim/LabTest_axi_gpio_2_0.vhd" \
 
 vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/ec67/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/34f8/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/d0f7" "+incdir+E:/Xilinx/Vivado/2020.2/data/xilinx_vip/include" \
-"../../../bd/LabTest/ipshared/6fc1/hdl/obstacle_pos_v1_0_S00_AXI.v" \
-"../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/6fc1/hdl/obstacle_seed_core.v" \
-"../../../bd/LabTest/ipshared/6fc1/hdl/obstacle_pos_v1_0.v" \
+"../../../bd/LabTest/ip/fifo_generator_0/sim/fifo_generator_0.v" \
+
+vcom -work xil_defaultlib -93 \
+"../../../bd/LabTest/ipshared/707c/vga_controller.vhd" \
+"../../../bd/LabTest/ip/LabTest_vga_controller_0_0_2/sim/LabTest_vga_controller_0_0.vhd" \
+
+vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/ec67/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/34f8/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/d0f7" "+incdir+E:/Xilinx/Vivado/2020.2/data/xilinx_vip/include" \
+"../../../bd/LabTest/ipshared/5f46/hdl/obstacle_pos_v1_0_S00_AXI.v" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/5f46/hdl/obstacle_seed_core.v" \
+"../../../bd/LabTest/ipshared/5f46/hdl/obstacle_pos_v1_0.v" \
 "../../../bd/LabTest/ip/LabTest_obstacle_pos_0_0/sim/LabTest_obstacle_pos_0_0.v" \
-"../../../bd/LabTest/ip/LabTest_obstacle_render_0_0/sim/LabTest_obstacle_render_0_0.v" \
 
 vlog -work xlconstant_v1_1_7  -v2k5 "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/ec67/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/34f8/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/d0f7" "+incdir+E:/Xilinx/Vivado/2020.2/data/xilinx_vip/include" \
 "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/fcfc/hdl/xlconstant_v1_1_vl_rfs.v" \
@@ -173,11 +181,17 @@ vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../LabTest.gen/sources_1/bd/L
 "../../../bd/LabTest/ipshared/5092/hdl/lfsr_ip_v1_0_S00_AXI.v" \
 "../../../bd/LabTest/ipshared/5092/hdl/lfsr_ip_v1_0.v" \
 "../../../bd/LabTest/ip/LabTest_lfsr_ip_0_0/sim/LabTest_lfsr_ip_0_0.v" \
-"../../../bd/LabTest/ip/fifo_generator_0/sim/fifo_generator_0.v" \
+"../../../bd/LabTest/ip/LabTest_obstacle_render_0_0/sim/LabTest_obstacle_render_0_0.v" \
+"../../../bd/LabTest/ip/LabTest_text_render_wrapper_0_0/sim/LabTest_text_render_wrapper_0_0.v" \
+
+vlog -work util_vector_logic_v2_0_1  -v2k5 "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/ec67/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/34f8/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/d0f7" "+incdir+E:/Xilinx/Vivado/2020.2/data/xilinx_vip/include" \
+"../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/3f90/hdl/util_vector_logic_v2_0_vl_rfs.v" \
+
+vlog -work xil_defaultlib  -v2k5 "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/ec67/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/34f8/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/d0f7" "+incdir+E:/Xilinx/Vivado/2020.2/data/xilinx_vip/include" \
+"../../../bd/LabTest/ip/LabTest_util_vector_logic_0_0/sim/LabTest_util_vector_logic_0_0.v" \
 
 vcom -work xil_defaultlib -93 \
-"../../../bd/LabTest/ipshared/707c/vga_controller.vhd" \
-"../../../bd/LabTest/ip/LabTest_vga_controller_0_0_2/sim/LabTest_vga_controller_0_0.vhd" \
+"../../../bd/LabTest/ip/LabTest_axi_gpio_3_0/sim/LabTest_axi_gpio_3_0.vhd" \
 
 vlog -work axi_clock_converter_v2_1_21  -v2k5 "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/ec67/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/34f8/hdl" "+incdir+../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/d0f7" "+incdir+E:/Xilinx/Vivado/2020.2/data/xilinx_vip/include" \
 "../../../../LabTest.gen/sources_1/bd/LabTest/ipshared/1304/hdl/axi_clock_converter_v2_1_vl_rfs.v" \

@@ -50,7 +50,7 @@ static const int GPIO_1_LED_CH = 1;
 
 /*
  * Takes red, green and blue values and converts it into a RGB color code
- * Desired input format: 0x00BBGGRR
+ * Desired input format: 0xRRGGBB
  * Source: https://www.w3schools.com/html/html_colors_hex.asp
  *
  * int r: Red value

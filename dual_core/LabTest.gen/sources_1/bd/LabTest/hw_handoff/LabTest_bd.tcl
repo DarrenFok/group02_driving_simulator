@@ -221,7 +221,7 @@ proc create_root_design { parentCell } {
   set axi_gpio_3 [ create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 axi_gpio_3 ]
   set_property -dict [ list \
    CONFIG.C_ALL_OUTPUTS {1} \
-   CONFIG.C_GPIO_WIDTH {5} \
+   CONFIG.C_GPIO_WIDTH {6} \
  ] $axi_gpio_3
 
   # Create instance: axi_timer_0, and set properties

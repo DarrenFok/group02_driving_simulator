@@ -27,10 +27,10 @@ module obstacle_seed_core #(
     parameter integer MIN_SIZE = 16, // to ensure obstacle isn't too small
     
     // parameters to bound within road 
-    parameter integer ROAD_X_MIN = 275,
+    parameter integer ROAD_X_MIN = 450,
     parameter integer ROAD_X_MAX = 811,
     parameter integer ROAD_Y_MIN = 230,
-    parameter integer ROAD_Y_MAX = 933
+    parameter integer ROAD_Y_MAX = 320
     )(
     input wire[7:0] seed,
     output wire[15:0] x,

@@ -19,7 +19,8 @@ static int g_target_lane = 1;  // where the car is moving to
 enum GameState : uint8_t {
     STATE_MAIN_MENU = 0,
     STATE_GAME_STILL,
-    STATE_PAUSED
+    STATE_PAUSED,
+	STATE_COLLISION
 };
 
 enum BlinkerState : uint8_t {

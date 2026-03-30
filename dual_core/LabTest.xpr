@@ -59,13 +59,13 @@
     <Option Name="WTVcsLaunchSim" Val="0"/>
     <Option Name="WTRivieraLaunchSim" Val="0"/>
     <Option Name="WTActivehdlLaunchSim" Val="0"/>
-    <Option Name="WTXSimExportSim" Val="2"/>
-    <Option Name="WTModelSimExportSim" Val="2"/>
-    <Option Name="WTQuestaExportSim" Val="2"/>
-    <Option Name="WTIesExportSim" Val="2"/>
-    <Option Name="WTVcsExportSim" Val="2"/>
-    <Option Name="WTRivieraExportSim" Val="2"/>
-    <Option Name="WTActivehdlExportSim" Val="2"/>
+    <Option Name="WTXSimExportSim" Val="4"/>
+    <Option Name="WTModelSimExportSim" Val="4"/>
+    <Option Name="WTQuestaExportSim" Val="4"/>
+    <Option Name="WTIesExportSim" Val="4"/>
+    <Option Name="WTVcsExportSim" Val="4"/>
+    <Option Name="WTRivieraExportSim" Val="4"/>
+    <Option Name="WTActivehdlExportSim" Val="4"/>
     <Option Name="GenerateIPUpgradeLog" Val="TRUE"/>
     <Option Name="XSimRadix" Val="hex"/>
     <Option Name="XSimTimeUnit" Val="ns"/>
@@ -125,11 +125,14 @@
         <CompFileExtendedInfo CompFileName="LabTest.bd" FileRelPathName="ip/LabTest_text_render_wrapper_0_0/LabTest_text_render_wrapper_0_0.xci">
           <Proxy FileSetName="LabTest_text_render_wrapper_0_0"/>
         </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="LabTest.bd" FileRelPathName="ip/LabTest_axi_gpio_3_0/LabTest_axi_gpio_3_0.xci">
+          <Proxy FileSetName="LabTest_axi_gpio_3_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="LabTest.bd" FileRelPathName="ip/LabTest_obstacle_pos_0_0/LabTest_obstacle_pos_0_0.xci">
+          <Proxy FileSetName="LabTest_obstacle_pos_0_0"/>
+        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="LabTest.bd" FileRelPathName="ip/LabTest_obstacle_render_0_0/LabTest_obstacle_render_0_0.xci">
           <Proxy FileSetName="LabTest_obstacle_render_0_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="LabTest.bd" FileRelPathName="ip/LabTest_xbar_0/LabTest_xbar_0.xci">
-          <Proxy FileSetName="LabTest_xbar_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="LabTest.bd" FileRelPathName="ip/LabTest_vga_controller_0_0_2/LabTest_vga_controller_0_0.xci">
           <Proxy FileSetName="LabTest_vga_controller_0_0"/>
@@ -185,21 +188,27 @@
         <Option Name="TopAutoSet" Val="TRUE"/>
       </Config>
     </FileSet>
-    <FileSet Name="LabTest_xbar_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/LabTest_xbar_0" RelGenDir="$PGENDIR/LabTest_xbar_0">
-      <Config>
-        <Option Name="TopModule" Val="LabTest_xbar_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
     <FileSet Name="LabTest_vga_controller_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/LabTest_vga_controller_0_0" RelGenDir="$PGENDIR/LabTest_vga_controller_0_0">
       <Config>
         <Option Name="TopModule" Val="LabTest_vga_controller_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
+    <FileSet Name="LabTest_obstacle_pos_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/LabTest_obstacle_pos_0_0" RelGenDir="$PGENDIR/LabTest_obstacle_pos_0_0">
+      <Config>
+        <Option Name="TopModule" Val="LabTest_obstacle_pos_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
     <FileSet Name="LabTest_obstacle_render_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/LabTest_obstacle_render_0_0" RelGenDir="$PGENDIR/LabTest_obstacle_render_0_0">
       <Config>
         <Option Name="TopModule" Val="LabTest_obstacle_render_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="LabTest_axi_gpio_3_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/LabTest_axi_gpio_3_0" RelGenDir="$PGENDIR/LabTest_axi_gpio_3_0">
+      <Config>
+        <Option Name="TopModule" Val="LabTest_axi_gpio_3_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
@@ -239,7 +248,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="LabTest_xbar_0_synth_1" Type="Ft3:Synth" SrcSet="LabTest_xbar_0" Part="xc7z020clg484-1" ConstrsSet="LabTest_xbar_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/LabTest_xbar_0_synth_1" IncludeInArchive="true" AutoIncrementalDir="C:/ENSC452/LabTest/LabTest.srcs/utils_1/imports/LabTest_xbar_0_synth_1">
+    <Run Id="LabTest_vga_controller_0_0_synth_1" Type="Ft3:Synth" SrcSet="LabTest_vga_controller_0_0" Part="xc7z020clg484-1" ConstrsSet="LabTest_vga_controller_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/LabTest_vga_controller_0_0_synth_1" IncludeInArchive="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_vga_controller_0_0_synth_1">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020"/>
         <Step Id="synth_design"/>
@@ -249,11 +258,9 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="LabTest_vga_controller_0_0_synth_1" Type="Ft3:Synth" SrcSet="LabTest_vga_controller_0_0" Part="xc7z020clg484-1" ConstrsSet="LabTest_vga_controller_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/LabTest_vga_controller_0_0_synth_1" IncludeInArchive="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_vga_controller_0_0_synth_1">
+    <Run Id="LabTest_obstacle_pos_0_0_synth_1" Type="Ft3:Synth" SrcSet="LabTest_obstacle_pos_0_0" Part="xc7z020clg484-1" ConstrsSet="LabTest_obstacle_pos_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/LabTest_obstacle_pos_0_0_synth_1" IncludeInArchive="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_obstacle_pos_0_0_synth_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020">
-          <Desc>Vivado Synthesis Defaults</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020"/>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -262,6 +269,16 @@
       <RQSFiles/>
     </Run>
     <Run Id="LabTest_obstacle_render_0_0_synth_1" Type="Ft3:Synth" SrcSet="LabTest_obstacle_render_0_0" Part="xc7z020clg484-1" ConstrsSet="LabTest_obstacle_render_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/LabTest_obstacle_render_0_0_synth_1" IncludeInArchive="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_obstacle_render_0_0_synth_1">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020"/>
+        <Step Id="synth_design"/>
+      </Strategy>
+      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
+      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2020"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="LabTest_axi_gpio_3_0_synth_1" Type="Ft3:Synth" SrcSet="LabTest_axi_gpio_3_0" Part="xc7z020clg484-1" ConstrsSet="LabTest_axi_gpio_3_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/LabTest_axi_gpio_3_0_synth_1" IncludeInArchive="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_axi_gpio_3_0_synth_1">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020">
           <Desc>Vivado Synthesis Defaults</Desc>
@@ -303,7 +320,7 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="LabTest_xbar_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg484-1" ConstrsSet="LabTest_xbar_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="LabTest_xbar_0_synth_1" IncludeInArchive="false" GenFullBitstream="true" AutoIncrementalDir="C:/ENSC452/LabTest/LabTest.srcs/utils_1/imports/LabTest_xbar_0_impl_1">
+    <Run Id="LabTest_vga_controller_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg484-1" ConstrsSet="LabTest_vga_controller_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="LabTest_vga_controller_0_0_synth_1" IncludeInArchive="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_vga_controller_0_0_impl_1">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2020"/>
         <Step Id="init_design"/>
@@ -320,11 +337,9 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="LabTest_vga_controller_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg484-1" ConstrsSet="LabTest_vga_controller_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="LabTest_vga_controller_0_0_synth_1" IncludeInArchive="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_vga_controller_0_0_impl_1">
+    <Run Id="LabTest_obstacle_pos_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg484-1" ConstrsSet="LabTest_obstacle_pos_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="LabTest_obstacle_pos_0_0_synth_1" IncludeInArchive="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_obstacle_pos_0_0_impl_1">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2020">
-          <Desc>Default settings for Implementation.</Desc>
-        </StratHandle>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2020"/>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
@@ -340,6 +355,23 @@
       <RQSFiles/>
     </Run>
     <Run Id="LabTest_obstacle_render_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg484-1" ConstrsSet="LabTest_obstacle_render_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="LabTest_obstacle_render_0_0_synth_1" IncludeInArchive="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_obstacle_render_0_0_impl_1">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2020"/>
+        <Step Id="init_design"/>
+        <Step Id="opt_design"/>
+        <Step Id="power_opt_design"/>
+        <Step Id="place_design"/>
+        <Step Id="post_place_power_opt_design"/>
+        <Step Id="phys_opt_design"/>
+        <Step Id="route_design"/>
+        <Step Id="post_route_phys_opt_design"/>
+        <Step Id="write_bitstream"/>
+      </Strategy>
+      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2020"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="LabTest_axi_gpio_3_0_impl_1" Type="Ft2:EntireDesign" Part="xc7z020clg484-1" ConstrsSet="LabTest_axi_gpio_3_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="LabTest_axi_gpio_3_0_synth_1" IncludeInArchive="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/LabTest_axi_gpio_3_0_impl_1">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2020">
           <Desc>Default settings for Implementation.</Desc>

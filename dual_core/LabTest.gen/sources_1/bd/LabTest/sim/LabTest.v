@@ -1,7 +1,7 @@
 //Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
-//Date        : Sat Mar 28 22:25:42 2026
+//Date        : Mon Mar 30 12:55:45 2026
 //Host        : DESKTOP-RSLQOLI running 64-bit major release  (build 9200)
 //Command     : generate_target LabTest.bd
 //Design      : LabTest
@@ -107,7 +107,7 @@ module LabTest
   wire axi_gpio_1_ip2intc_irpt;
   wire [7:0]axi_gpio_2_GPIO_TRI_O;
   wire axi_gpio_2_ip2intc_irpt;
-  wire [4:0]axi_gpio_3_gpio_io_o;
+  wire [5:0]axi_gpio_3_gpio_io_o;
   wire axi_timer_0_interrupt;
   wire clk_wiz_0_clk_out1;
   wire [15:0]obstacle_pos_0_obs_h;
