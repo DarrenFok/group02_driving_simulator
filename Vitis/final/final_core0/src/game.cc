@@ -71,7 +71,10 @@ static bool g_blink_tracking = false;
 static ObstaclePosition g_ob_hw;
 static bool g_ob_valid = false;
 static int g_forward_step_count = 0;
-static const int OB_FORWARD_SPAWN_RATE = 5; // every 5 forward steps, new obstacle drawn
+static const int OB_FORWARD_SPAWN_RATE = 8; // every 5 forward steps, new obstacle drawn
+
+static uint8_t g_ob_progress = 0; // 0 is far, grows as obstacle gets closer
+static uint8_t g_ob_lane = 0; // right lane = 1 , left  = 0
 
 static XGpio GpioTextCtrl;
 static bool g_text_gpio_ready = false;
@@ -327,6 +330,71 @@ static void render_pause_overlay(uint32_t* frame, int sel){
 }
 
 /**
+ * Computes new coordinates/size of obstacle to pass to renderer for a new frame step (when up is pressed)
+ * Based upon Elaine's changes to render_game_still to change perspective
+ */
+static ObstaclePosition compute_obstacle_rect(uint8_t progress, uint8_t lane, int car_x){
+	ObstaclePosition o;
+
+	const int UI_TOP_H = 90;
+	const int UI_BOT_H = 90;
+	const int MARGIN_X = 70;
+
+	const int px0 = MARGIN_X;
+	const int px1 = W - MARGIN_X - 1;
+	const int py0 = UI_TOP_H;
+	const int py1 = H - UI_BOT_H - 1;
+
+	const int play_w = px1 - px0 + 1;
+	const int play_h = py1 - py0 + 1;
+
+	const int sky_h = play_h / 6;
+	const int y_horizon = py0 + sky_h;
+
+	const int midX = (px0 + px1) / 2;
+
+	const int halfW_far  = (int)(play_w * 0.18f);
+	const int halfW_near = (int)(play_w * 0.48f);
+
+	float t = (float)progress / 255.0f;
+
+	if(t < 0.0f) t = 0.0f;
+	if(t > 1.0f) t = 1.0f;
+
+	// obstacle moves downward as it gets closer
+	int y = y_horizon + (int)(t * (py1 - y_horizon));
+
+	// road width at this depth
+	int halfW = (int)(halfW_far * (1.0f - t) + halfW_near * t);
+
+	// same side-to-side perspective style as video.cpp
+	const float steer_min = 0.05f;
+	float steer = steer_min + (1.0f - steer_min) * t;
+	int cx = midX + (int)(car_x * steer);
+
+	// obstacle size grows with depth
+	const int w_far = 16;
+	const int w_near = 80;
+	const int h_far = 16;
+	const int h_near = 80;
+
+	int w = (int)(w_far * (1.0f - t) + w_near * t);
+	int h = (int)(h_far * (1.0f - t) + h_near * t);
+
+	// 2-lane road only
+	int lane_offset = (lane == 0) ? -(halfW / 2) : (halfW / 2);
+
+	int center_x = cx + lane_offset;
+
+	o.x = (uint16_t)(center_x - w / 2);
+	o.y = (uint16_t)y;
+	o.w = (uint16_t)w;
+	o.h = (uint16_t)h;
+
+	return o;
+}
+
+/**
  * ==========
  * Public API
  * ==========
@@ -353,6 +421,9 @@ void game_init(){
 	// obstacles init
 	g_ob_valid = false;
 	g_forward_step_count = 0;
+	g_ob_progress = 0;
+	g_ob_lane = 0;
+	g_ob_hw = {0,0,0,0};
 
 	// text rendering init
 	text_ctrl_init();
@@ -466,24 +537,59 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_forward_step_count++; // increase step count
 			xil_printf("up step=%d\r\n", g_forward_step_count);
 
-			if(g_forward_step_count >= OB_FORWARD_SPAWN_RATE){ // if 5 steps reached
+			if(!g_ob_valid && g_forward_step_count >= OB_FORWARD_SPAWN_RATE){ // if 8 steps reached
 				g_forward_step_count = 0; // reset count
 
 				// get random seed from LFSR
 				uint32_t r = hw_lfsr_read();
 				xil_printf("SPAWN! lfsr=0x%08lx\r\n", (unsigned long)r);
 
-				// feed into obstacle_pos module
-				hw_obstacle_set_seed((uint8_t)(r & 0xFF));
-
-				// read new obstacle from HW
-				g_ob_hw = hw_obstacle_read();
+//				// set spawn mode
+//				hw_obstacle_set_mode(0);
+//
+//				// feed into obstacle_pos module
+//				hw_obstacle_set_seed((uint8_t)(r & 0xFF));
+//
+//				// read new obstacle from HW
+//				g_ob_hw = hw_obstacle_read();
 				g_ob_valid = true;
 
 				xil_printf("OB x=%d y=%d w=%d h=%d\r\n", g_ob_hw.x, g_ob_hw.y, g_ob_hw.w, g_ob_hw.h);
 
+				g_ob_progress = 0;
+				g_ob_lane = (uint8_t)(r & 0x1);
+
+				// immediately hand off to software-controlled rectangle
+				g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
+				hw_obstacle_set_mode(1);
+				hw_obstacle_set_rect(g_ob_hw);
+
 				// re-draw so that it appears
 				g_still_dirty_game_still = true;
+			}
+
+			else if(g_ob_valid){
+				if(g_ob_progress < 240){
+					g_ob_progress += 24; // tune later if needed
+				}
+
+				else{
+					g_ob_valid = false;
+					g_ob_progress = 0;
+					xil_printf("obstacle expired\r\n");
+				}
+
+				if(g_ob_valid){
+					g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
+
+					// set mode to write position with software
+					hw_obstacle_set_mode(1);
+
+					// pass obstacle object with coordinates and details to hardware renderer
+					hw_obstacle_set_rect(g_ob_hw);
+
+					g_still_dirty_game_still = true;
+				}
 			}
 		}
 
@@ -503,6 +609,16 @@ bool game_step(uint32_t* frame, uint32_t events){
 		// clamp so it doesn't go insane
 		if(drive_car_x < -250) drive_car_x = -250;
 		if(drive_car_x >  250) drive_car_x =  250;
+
+		if(g_ob_valid){
+			g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
+
+			// set mode to write position with software
+			hw_obstacle_set_mode(1);
+
+			hw_obstacle_set_rect(g_ob_hw);
+			g_still_dirty_game_still = true;
+		}
 
 		int lane_divider_x = get_lane_divider_x_near_car();
 

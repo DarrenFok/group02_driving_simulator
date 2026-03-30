@@ -544,14 +544,14 @@ void render_game_still(uint32_t* frame){
 			if (a <= b) draw_hspan(frame, y, a, b, COL_WHITE);
 		}
 
-		// rectangle box to help visually confirm driving forward motion
-		int fwd_Y = (drive >> 1) % (py1 - y_horizon);
-		int rect_y = y_horizon + fwd_Y;
-		int rect_w = 30;
-		int rect_h = 20;
-//	    int cx = (px0 + px1) / 2;
-		int rect_x = cx - rect_w / 2;
-		draw_rect(frame, rect_x, rect_y, rect_w, rect_h, COL_WHITE);
+//		// debugging rectangle box to help visually confirm driving forward motion
+//		int fwd_Y = (drive >> 1) % (py1 - y_horizon);
+//		int rect_y = y_horizon + fwd_Y;
+//		int rect_w = 30;
+//		int rect_h = 20;
+////	    int cx = (px0 + px1) / 2;
+//		int rect_x = cx - rect_w / 2;
+//		draw_rect(frame, rect_x, rect_y, rect_w, rect_h, COL_WHITE);
 
 	}
 

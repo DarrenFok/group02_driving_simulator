@@ -83,7 +83,7 @@ static const uintptr_t FB1_ADDR = 0x00E00000;
 
 // obstacle rendering block
 #define OBST_BASEADDR XPAR_OBSTACLE_POS_0_S00_AXI_BASEADDR
-#define OBST_REG_CTRL 0x00
+#define OBST_REG_MODE 0x00
 #define OBST_REG_SEED 0x04
 #define OBST_REG_XY 0x08
 #define OBST_REG_WH 0x0C
