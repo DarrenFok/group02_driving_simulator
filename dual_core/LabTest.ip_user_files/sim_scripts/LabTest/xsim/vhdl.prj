@@ -19,5 +19,6 @@ vhdl xil_defaultlib  \
 "../../../bd/LabTest/ip/LabTest_axi_gpio_2_0/sim/LabTest_axi_gpio_2_0.vhd" \
 "../../../bd/LabTest/ipshared/707c/vga_controller.vhd" \
 "../../../bd/LabTest/ip/LabTest_vga_controller_0_0_2/sim/LabTest_vga_controller_0_0.vhd" \
+"../../../bd/LabTest/ip/LabTest_axi_gpio_3_0/sim/LabTest_axi_gpio_3_0.vhd" \
 
 nosort

@@ -134,13 +134,13 @@ OPTRACE "set parameters" START { }
   set_property webtalk.parent_dir E:/ENSC452/dual_core/LabTest.cache/wt [current_project]
   set_property parent.project_path E:/ENSC452/dual_core/LabTest.xpr [current_project]
   set_property ip_repo_paths {
-  e:/ENSC452/ip_repo/lfsr_ip_1.0
-  e:/ENSC452/dual_core/ac.uk_user_lms_pcore_1.0
-  e:/ENSC452/dual_core/led_controller_1.0
-  e:/ENSC452/dual_core/xilinx_com_hls_nco_1_0
-  e:/ENSC452/dual_core/zed_audio_ctrl_og
-  e:/ENSC452/ip_repo/vga_controller_ip
-  e:/ENSC452/ip_repo/obstacle_pos_1.0
+  E:/ENSC452/ip_repo/lfsr_ip_1.0
+  E:/ENSC452/dual_core/ac.uk_user_lms_pcore_1.0
+  E:/ENSC452/dual_core/led_controller_1.0
+  E:/ENSC452/dual_core/xilinx_com_hls_nco_1_0
+  E:/ENSC452/dual_core/zed_audio_ctrl_og
+  E:/ENSC452/ip_repo/vga_controller_ip
+  E:/ENSC452/ip_repo/obstacle_pos_1.0
 } [current_project]
   update_ip_catalog
   set_property ip_output_repo E:/ENSC452/dual_core/LabTest.cache/ip [current_project]

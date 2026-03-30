@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1774761951">
+<GenRun Id="synth_1" LaunchPart="xc7z020clg484-1" LaunchTime="1774900552">
   <File Type="PA-TCL" Name="LabTest_wrapper.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="LabTest_wrapper_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="LabTest_wrapper_reports.tcl"/>
@@ -90,8 +90,9 @@
     <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2020"/>
     <Step Id="synth_design"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_xbar_0"/>
   <BlockFileSet Type="BlockSrcs" Name="LabTest_vga_controller_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="LabTest_obstacle_render_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="LabTest_text_render_wrapper_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="LabTest_obstacle_pos_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="LabTest_obstacle_render_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="LabTest_axi_gpio_3_0"/>
 </GenRun>

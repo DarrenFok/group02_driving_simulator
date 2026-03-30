@@ -1,29 +1,29 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"0.769465",
-   "Default View_TopLeft":"1396,785",
+   "Default View_TopLeft":"1788,903",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.0r6  2020-01-29 bk=1.5227 VDI=41 GEI=36 GUI=JA:10.0 non-TLS
 #  -string -flagsOSRD
-preplace port DDR -pg 1 -lvl 8 -x 3250 -y 490 -defaultsOSRD
-preplace port FIXED_IO -pg 1 -lvl 8 -x 3250 -y 520 -defaultsOSRD
-preplace port IIC_0_0 -pg 1 -lvl 8 -x 3250 -y 550 -defaultsOSRD
-preplace port GPIO_0 -pg 1 -lvl 8 -x 3250 -y 80 -defaultsOSRD
-preplace port btns_5bits -pg 1 -lvl 8 -x 3250 -y 840 -defaultsOSRD
-preplace port sws_8bits -pg 1 -lvl 8 -x 3250 -y 870 -defaultsOSRD
-preplace port leds_8bits -pg 1 -lvl 8 -x 3250 -y 100 -defaultsOSRD
-preplace port BCLK_0 -pg 1 -lvl 8 -x 3250 -y 200 -defaultsOSRD
-preplace port LRCLK_0 -pg 1 -lvl 8 -x 3250 -y 230 -defaultsOSRD
+preplace port DDR -pg 1 -lvl 8 -x 3260 -y 490 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 8 -x 3260 -y 520 -defaultsOSRD
+preplace port IIC_0_0 -pg 1 -lvl 8 -x 3260 -y 550 -defaultsOSRD
+preplace port GPIO_0 -pg 1 -lvl 8 -x 3260 -y 80 -defaultsOSRD
+preplace port btns_5bits -pg 1 -lvl 8 -x 3260 -y 840 -defaultsOSRD
+preplace port sws_8bits -pg 1 -lvl 8 -x 3260 -y 870 -defaultsOSRD
+preplace port leds_8bits -pg 1 -lvl 8 -x 3260 -y 100 -defaultsOSRD
+preplace port BCLK_0 -pg 1 -lvl 8 -x 3260 -y 200 -defaultsOSRD
+preplace port LRCLK_0 -pg 1 -lvl 8 -x 3260 -y 230 -defaultsOSRD
 preplace port SDATA_I_0 -pg 1 -lvl 0 -x -50 -y 410 -defaultsOSRD
-preplace port SDATA_O_0 -pg 1 -lvl 8 -x 3250 -y 260 -defaultsOSRD
-preplace port FCLK_CLK1_0 -pg 1 -lvl 8 -x 3250 -y 680 -defaultsOSRD
-preplace port VGA_HS -pg 1 -lvl 8 -x 3250 -y 1100 -defaultsOSRD
-preplace port VGA_VS -pg 1 -lvl 8 -x 3250 -y 1130 -defaultsOSRD
-preplace portBus VGA_R -pg 1 -lvl 8 -x 3250 -y 1010 -defaultsOSRD
-preplace portBus VGA_G -pg 1 -lvl 8 -x 3250 -y 1040 -defaultsOSRD
-preplace portBus VGA_B -pg 1 -lvl 8 -x 3250 -y 1070 -defaultsOSRD
+preplace port SDATA_O_0 -pg 1 -lvl 8 -x 3260 -y 260 -defaultsOSRD
+preplace port FCLK_CLK1_0 -pg 1 -lvl 8 -x 3260 -y 680 -defaultsOSRD
+preplace port VGA_HS -pg 1 -lvl 8 -x 3260 -y 1100 -defaultsOSRD
+preplace port VGA_VS -pg 1 -lvl 8 -x 3260 -y 1130 -defaultsOSRD
+preplace portBus VGA_R -pg 1 -lvl 8 -x 3260 -y 1010 -defaultsOSRD
+preplace portBus VGA_G -pg 1 -lvl 8 -x 3260 -y 1040 -defaultsOSRD
+preplace portBus VGA_B -pg 1 -lvl 8 -x 3260 -y 1070 -defaultsOSRD
 preplace inst processing_system7_0 -pg 1 -lvl 5 -x 2100 -y 600 -defaultsOSRD
-preplace inst ps7_0_axi_periph -pg 1 -lvl 4 -x 1530 -y 230 -defaultsOSRD
+preplace inst ps7_0_axi_periph -pg 1 -lvl 4 -x 1540 -y 230 -defaultsOSRD
 preplace inst rst_ps7_0_100M -pg 1 -lvl 3 -x 1110 -y 580 -defaultsOSRD
 preplace inst axi_gpio_0 -pg 1 -lvl 5 -x 2100 -y 60 -defaultsOSRD
 preplace inst axi_gpio_1 -pg 1 -lvl 5 -x 2100 -y 860 -defaultsOSRD
@@ -31,74 +31,74 @@ preplace inst zed_audio_ctrl_0 -pg 1 -lvl 5 -x 2100 -y 230 -defaultsOSRD
 preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 130 -y 900 -defaultsOSRD
 preplace inst axi_timer_0 -pg 1 -lvl 3 -x 1110 -y 790 -defaultsOSRD
 preplace inst proc_sys_reset_0 -pg 1 -lvl 2 -x 460 -y 850 -defaultsOSRD
-preplace inst xlconcat_0 -pg 1 -lvl 4 -x 1530 -y 870 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 4 -x 1540 -y 870 -defaultsOSRD
 preplace inst rst_ps7_0_125M -pg 1 -lvl 6 -x 2610 -y 420 -defaultsOSRD
 preplace inst axi_gpio_2 -pg 1 -lvl 6 -x 2610 -y 30 -defaultsOSRD
-preplace inst vga_controller_0 -pg 1 -lvl 4 -x 1530 -y 1150 -defaultsOSRD
-preplace inst obstacle_pos_0 -pg 1 -lvl 6 -x 2610 -y 750 -defaultsOSRD
+preplace inst vga_controller_0 -pg 1 -lvl 4 -x 1540 -y 1150 -defaultsOSRD
 preplace inst xlconstant_0 -pg 1 -lvl 6 -x 2610 -y 960 -defaultsOSRD
 preplace inst lfsr_ip_0 -pg 1 -lvl 6 -x 2610 -y 210 -defaultsOSRD
-preplace inst obstacle_render_0 -pg 1 -lvl 7 -x 3030 -y 890 -defaultsOSRD
-preplace inst text_render_wrapper_0 -pg 1 -lvl 6 -x 2610 -y 1430 -defaultsOSRD
-preplace inst util_vector_logic_0 -pg 1 -lvl 4 -x 1530 -y 1400 -defaultsOSRD
+preplace inst util_vector_logic_0 -pg 1 -lvl 4 -x 1540 -y 1400 -defaultsOSRD
 preplace inst axi_gpio_3 -pg 1 -lvl 5 -x 2100 -y 1430 -defaultsOSRD
-preplace netloc processing_system7_0_FCLK_CLK0 1 0 6 -30 540 NJ 540 630J 460 1300 500 1790 -20 2410
-preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 6 -20 830 220 560 640J 480 1290J 490 1760J 410 2400
-preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 3 3 1280 560 1810 140 2440
+preplace inst obstacle_pos_0 -pg 1 -lvl 6 -x 2610 -y 750 -defaultsOSRD
+preplace inst obstacle_render_0 -pg 1 -lvl 7 -x 3040 -y 890 -defaultsOSRD
+preplace inst text_render_wrapper_0 -pg 1 -lvl 6 -x 2610 -y 1430 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 6 -30 540 NJ 540 630J 460 1300 500 1800 -20 2410
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 6 -20 830 220 560 640J 480 1290J 490 1770J 410 2400
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 3 3 1280 560 1820 140 2440
 preplace netloc processing_system7_0_FCLK_CLK1 1 5 3 2360 850 2830 680 N
-preplace netloc SDATA_I_0_1 1 0 5 -30J -60 NJ -60 NJ -60 NJ -60 1700J
+preplace netloc SDATA_I_0_1 1 0 5 -30J -60 NJ -60 NJ -60 NJ -60 1710J
 preplace netloc zed_audio_ctrl_0_SDATA_O 1 5 3 2420J 300 2860 260 N
 preplace netloc zed_audio_ctrl_0_LRCLK 1 5 3 2430J 290 2830 230 N
-preplace netloc zed_audio_ctrl_0_BCLK 1 5 3 2380J 310 N 310 3220
+preplace netloc zed_audio_ctrl_0_BCLK 1 5 3 2380J 310 N 310 3230
 preplace netloc clk_wiz_0_clk_out1 1 1 3 230 680 NJ 680 1290
 preplace netloc proc_sys_reset_0_peripheral_aresetn 1 2 4 650J 900 1310 770 N 770 N
 preplace netloc axi_timer_0_interrupt 1 3 1 1300 820n
-preplace netloc xlconcat_0_dout 1 4 1 1820 650n
-preplace netloc axi_gpio_1_ip2intc_irpt 1 3 3 1370 520 1770J 430 2340
-preplace netloc processing_system7_0_FCLK_CLK2 1 2 4 660 470 1320 540 1830J 420 2420
-preplace netloc rst_ps7_0_125M_peripheral_aresetn 1 3 4 1350 -50 1720J -30 2430J 120 2780
-preplace netloc axi_gpio_2_ip2intc_irpt 1 3 4 1380 550 1710J -60 NJ -60 2780
+preplace netloc xlconcat_0_dout 1 4 1 1830 650n
+preplace netloc axi_gpio_1_ip2intc_irpt 1 3 3 1370 520 1780J 430 2340
+preplace netloc processing_system7_0_FCLK_CLK2 1 2 4 660 470 1320 540 1840J 420 2420
+preplace netloc rst_ps7_0_125M_peripheral_aresetn 1 3 4 1350 -50 1730J -30 2430J 120 2780
+preplace netloc axi_gpio_2_ip2intc_irpt 1 3 4 1380 550 1720J -60 NJ -60 2780
 preplace netloc processing_system7_0_S_AXI_HP0_RCOUNT 1 3 2 1340 570 N
-preplace netloc vga_controller_0_VGA_R 1 4 4 1690J 1080 NJ 1080 N 1080 3210
-preplace netloc vga_controller_0_VGA_G 1 4 4 1820J 1040 NJ 1040 N 1040 N
-preplace netloc vga_controller_0_VGA_B 1 4 4 1840J 1070 NJ 1070 N 1070 N
-preplace netloc vga_controller_0_VGA_HS 1 4 4 NJ 1130 NJ 1130 N 1130 3200
-preplace netloc vga_controller_0_VGA_VS 1 4 4 NJ 1150 NJ 1150 N 1150 3220
+preplace netloc vga_controller_0_VGA_R 1 4 4 1700J 1080 NJ 1080 N 1080 3220
+preplace netloc vga_controller_0_VGA_G 1 4 4 1830J 1040 NJ 1040 N 1040 N
+preplace netloc vga_controller_0_VGA_B 1 4 4 1850J 1070 NJ 1070 N 1070 N
+preplace netloc vga_controller_0_VGA_HS 1 4 4 NJ 1130 NJ 1130 N 1130 3210
+preplace netloc vga_controller_0_VGA_VS 1 4 4 NJ 1150 NJ 1150 N 1150 3230
 preplace netloc vga_controller_0_pix_x 1 4 3 NJ 1170 2430J 890 2860
 preplace netloc vga_controller_0_pix_y 1 4 3 NJ 1190 2440J 900 2810
-preplace netloc vga_controller_0_video_on 1 4 3 1830J 780 2350J 870 2870
+preplace netloc vga_controller_0_video_on 1 4 3 1840J 780 2350J 870 2870
 preplace netloc obstacle_pos_0_obs_x 1 6 1 2840 720n
 preplace netloc obstacle_pos_0_obs_y 1 6 1 2820 740n
 preplace netloc obstacle_pos_0_obs_w 1 6 1 2790 760n
 preplace netloc obstacle_pos_0_obs_h 1 6 1 2780 780n
-preplace netloc obstacle_render_0_obstacle_on 1 3 5 1350 530 1730J -50 NJ -50 NJ -50 3200
-preplace netloc obstacle_render_0_obstacle_rgb 1 3 5 1330 510 1750J 340 2380J 320 NJ 320 3190
+preplace netloc obstacle_render_0_obstacle_on 1 3 5 1350 530 1740J -50 NJ -50 NJ -50 3210
+preplace netloc obstacle_render_0_obstacle_rgb 1 3 5 1330 510 1760J 340 2380J 320 NJ 320 3200
 preplace netloc xlconstant_0_dout 1 6 1 NJ 960
-preplace netloc util_vector_logic_0_Res 1 4 2 1840 1350 2370
+preplace netloc util_vector_logic_0_Res 1 4 2 1850 1350 2370
 preplace netloc axi_gpio_3_gpio_io_o 1 5 1 2390 1440n
-preplace netloc text_render_wrapper_0_text_on 1 3 4 1380 970 1770J 1020 NJ 1020 2850
+preplace netloc text_render_wrapper_0_text_on 1 3 4 1380 970 1780J 1020 NJ 1020 2850
 preplace netloc text_render_wrapper_0_text_rgb 1 3 4 1360 960 NJ 960 2380J 1030 2820
-preplace netloc text_render_wrapper_0_show_obstacles 1 3 4 1370 980 1700J 1050 NJ 1050 2790
+preplace netloc text_render_wrapper_0_show_obstacles 1 3 4 1370 980 1710J 1050 NJ 1050 2790
 preplace netloc proc_sys_reset_0_peripheral_reset 1 2 2 630J 910 1280
-preplace netloc axi_gpio_1_GPIO2 1 5 3 NJ 860 2850 750 3220
-preplace netloc axi_gpio_2_GPIO 1 6 2 NJ 20 3220J
-preplace netloc ps7_0_axi_periph_M02_AXI 1 4 1 1780 200n
-preplace netloc ps7_0_axi_periph_M01_AXI 1 4 1 1690 40n
-preplace netloc ps7_0_axi_periph_M03_AXI 1 2 3 650 -30 NJ -30 1680
-preplace netloc ps7_0_axi_periph_M00_AXI 1 4 1 1830 160n
+preplace netloc ps7_0_axi_periph_M03_AXI 1 2 3 650 -30 NJ -30 1690
 preplace netloc processing_system7_0_DDR 1 5 3 2390J 520 2780 490 N
-preplace netloc ps7_0_axi_periph_M05_AXI 1 4 2 1800J 320 2360
-preplace netloc axi_gpio_1_GPIO 1 5 3 NJ 840 2800 760 3210
-preplace netloc axi_gpio_0_GPIO 1 5 3 2420J 110 2780 80 N
-preplace netloc ps7_0_axi_periph_M04_AXI 1 4 2 1690J 330 2370
-preplace netloc processing_system7_0_FIXED_IO 1 5 3 2370J 530 2860 520 N
-preplace netloc processing_system7_0_IIC_0 1 5 3 2360J 540 N 540 3220
+preplace netloc processing_system7_0_IIC_0 1 5 3 2360J 540 N 540 3230
+preplace netloc ps7_0_axi_periph_M01_AXI 1 4 1 1700 40n
+preplace netloc ps7_0_axi_periph_M07_AXI 1 4 1 1750J 300n
 preplace netloc processing_system7_0_M_AXI_GP0 1 3 3 1380 -40 NJ -40 2350
-preplace netloc ps7_0_axi_periph_M06_AXI 1 4 2 1760J 350 2380
-preplace netloc vga_controller_0_M_AXI 1 4 1 1680 590n
-preplace netloc ps7_0_axi_periph_M07_AXI 1 4 1 1740J 300n
-levelinfo -pg 1 -50 130 460 1110 1530 2100 2610 3030 3250
-pagesize -pg 1 -db -bbox -sgen -180 -70 3400 1900
+preplace netloc ps7_0_axi_periph_M00_AXI 1 4 1 1840 160n
+preplace netloc axi_gpio_1_GPIO2 1 5 3 NJ 860 2850 750 3230
+preplace netloc ps7_0_axi_periph_M02_AXI 1 4 1 1790 200n
+preplace netloc processing_system7_0_FIXED_IO 1 5 3 2370J 530 2860 520 N
+preplace netloc axi_gpio_0_GPIO 1 5 3 2420J 110 2780 80 N
+preplace netloc axi_gpio_2_GPIO 1 6 2 NJ 20 3230J
+preplace netloc axi_gpio_1_GPIO 1 5 3 NJ 840 2800 760 3220
+preplace netloc ps7_0_axi_periph_M06_AXI 1 4 2 1770J 350 2380
+preplace netloc ps7_0_axi_periph_M04_AXI 1 4 2 1700J 330 2370
+preplace netloc vga_controller_0_M_AXI 1 4 1 1690 590n
+preplace netloc ps7_0_axi_periph_M05_AXI 1 4 2 1810J 320 2360
+levelinfo -pg 1 -50 130 460 1110 1540 2100 2610 3040 3260
+pagesize -pg 1 -db -bbox -sgen -180 -70 3410 1900
 "
 }
 {

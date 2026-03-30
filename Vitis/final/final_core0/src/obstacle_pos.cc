@@ -20,12 +20,31 @@ uint32_t hw_lfsr_read(void){
 }
 
 /**
+ * Sets mode bit to pass to obstacle_pos to determine whether obstacle position is from IP or software
+ */
+
+void hw_obstacle_set_mode(uint8_t mode){
+	Xil_Out32(OBST_BASEADDR + OBST_REG_MODE, (uint32_t)(mode & 0x1));
+}
+
+/**
  * Utilizes output value from LFSR hardware block as a "seed" to be sent to the Obstacle Position hardware block
  *
  * uint8_t seed: Random value from LFSR to generate obstacle position details
  */
 void hw_obstacle_set_seed(uint8_t seed){
 	Xil_Out32(OBST_BASEADDR + OBST_REG_SEED, (uint32_t)seed);
+}
+
+/**
+ * Function to update position of the obstacle in between new obstacle spawns
+ */
+void hw_obstacle_set_rect(ObstaclePosition o){
+	uint32_t xy = ((uint32_t)o.y << 16 | (uint32_t)o.x);
+	uint32_t wh = ((uint32_t)o.h << 16 | (uint32_t)o.w);
+
+	Xil_Out32(OBST_BASEADDR + OBST_REG_XY, xy);
+	Xil_Out32(OBST_BASEADDR + OBST_REG_WH, wh);
 }
 
 /**

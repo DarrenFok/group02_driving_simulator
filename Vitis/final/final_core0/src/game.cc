@@ -50,6 +50,7 @@ static bool g_still_dirty_border = true;
 static bool g_still_dirty_game_still = true;
 static bool g_still_dirty_hud = true;
 static bool g_pause_dirty = true;
+static bool g_collision_dirty = true;
 
 //static SteerDir g_last_steer = STEER_STRAIGHT;
 
@@ -71,7 +72,10 @@ static bool g_blink_tracking = false;
 static ObstaclePosition g_ob_hw;
 static bool g_ob_valid = false;
 static int g_forward_step_count = 0;
-static const int OB_FORWARD_SPAWN_RATE = 5; // every 5 forward steps, new obstacle drawn
+static const int OB_FORWARD_SPAWN_RATE = 8; // every 5 forward steps, new obstacle drawn
+
+static uint8_t g_ob_progress = 0; // 0 is far, grows as obstacle gets closer
+static uint8_t g_ob_lane = 0; // right lane = 1 , left  = 0
 
 static XGpio GpioTextCtrl;
 static bool g_text_gpio_ready = false;
@@ -219,7 +223,8 @@ static void text_ctrl_init(){
 static void text_ctrl_write(bool state_main_menu,
                             bool state_pause,
                             uint8_t menu_sel,
-                            bool lane_violation_demo){
+                            bool lane_violation_demo,
+							bool state_collision){
     if(!g_text_gpio_ready) return;
 
     uint32_t v = 0;
@@ -227,6 +232,7 @@ static void text_ctrl_write(bool state_main_menu,
     v |= (state_pause ? 1u : 0u) << 1; // are we paused?
     v |= ((uint32_t)(menu_sel & 0x3)) << 2; // which menu selection is made
     v |= (lane_violation_demo ? 1u : 0u) << 4; // is the lane violation demo signal being emitted
+    v |= (state_collision ? 1u : 0u) << 5;
 
     XGpio_DiscreteWrite(&GpioTextCtrl, TEXT_CTRL_GPIO_CHANNEL, v);
 }
@@ -237,6 +243,7 @@ static void text_ctrl_write(bool state_main_menu,
 static void text_ctrl_sync(){
     bool state_main_menu = (g_state == STATE_MAIN_MENU);
     bool state_pause = (g_state == STATE_PAUSED);
+    bool state_collision = (g_state == STATE_COLLISION);
 
     uint8_t sel = 0;
     if(g_state == STATE_MAIN_MENU){
@@ -248,7 +255,22 @@ static void text_ctrl_sync(){
 
     bool lane_violation_demo = input_lane_violation_demo();
 
-    text_ctrl_write(state_main_menu, state_pause, sel, lane_violation_demo);
+    text_ctrl_write(state_main_menu, state_pause, sel, lane_violation_demo, state_collision);
+}
+
+/**
+ * Resets obstacle state on a hardware level
+ */
+static void reset_obstacle_state(){
+    g_ob_valid = false;
+    g_ob_progress = 0;
+    g_forward_step_count = 0;
+    g_ob_lane = 0;
+    g_ob_hw = {0, 0, 0, 0};
+
+    // force software rectangle mode and clear the stored rectangle
+    hw_obstacle_set_mode(1);
+    hw_obstacle_set_rect(g_ob_hw);
 }
 
 /**
@@ -293,7 +315,7 @@ static void render_main_menu(uint32_t* frame, int sel){
 
 static void render_pause_overlay(uint32_t* frame, int sel){
     if(g_game_to_pause){
-    	// Darken what�s already on screen
+    	// Darken what's already on screen
     	darken_frame(frame);
     }
 
@@ -314,9 +336,9 @@ static void render_pause_overlay(uint32_t* frame, int sel){
     const int by1 = by0 + 200;
 
     // Continue
-    draw_rect(frame, bx, by0, box_w, box_h, RGB(0, 90, 140));
+    draw_rect(frame, bx, by0, box_w, box_h, RGB(0, 120, 0));
     // Quit to Menu
-    draw_rect(frame, bx, by1, box_w, box_h, RGB(160, 80, 0));
+    draw_rect(frame, bx, by1, box_w, box_h, RGB(140, 0, 0));
 
     if(sel == 0){
     	draw_border(frame, bx - 10, by0 - 10, box_w + 20, box_h + 20, 8, RGB(255, 255, 255));
@@ -324,6 +346,139 @@ static void render_pause_overlay(uint32_t* frame, int sel){
     else {
     	draw_border(frame, bx - 10, by1 - 10, box_w + 20, box_h + 20, 8, RGB(255, 255, 255));
     }
+}
+
+/**
+ * Render collision menu
+ */
+static void render_collision_menu(uint32_t* frame){
+	darken_frame(frame);
+
+	const int panel_w = 350;
+	const int panel_h = 320;
+	const int px = (W - panel_w) / 2;
+	const int py = (H - panel_h) / 2;
+
+	// main panel
+	draw_rect(frame, px, py, panel_w, panel_h, RGB(30, 30, 30));
+	draw_border(frame, px, py, panel_w, panel_h, 6, RGB(220, 220, 220));
+
+	// one OK button
+	const int box_w = 220;
+	const int box_h = 100;
+	const int bx = px + (panel_w - box_w) / 2;
+	const int by = py + 180;
+
+	draw_rect(frame, bx, by, box_w, box_h, RGB(140, 0, 0));
+	draw_border(frame, bx - 8, by - 8, box_w + 16, box_h + 16, 6, RGB(255,255,255));
+}
+
+/**
+ * Computes new coordinates/size of obstacle to pass to renderer for a new frame step (when up is pressed)
+ * Based upon Elaine's changes to render_game_still to change perspective
+ */
+static ObstaclePosition compute_obstacle_rect(uint8_t progress, uint8_t lane, int car_x){
+	ObstaclePosition o;
+
+	const int UI_TOP_H = 90;
+	const int UI_BOT_H = 90;
+	const int MARGIN_X = 70;
+
+	const int px0 = MARGIN_X;
+	const int px1 = W - MARGIN_X - 1;
+	const int py0 = UI_TOP_H;
+	const int py1 = H - UI_BOT_H - 1;
+
+	const int play_w = px1 - px0 + 1;
+	const int play_h = py1 - py0 + 1;
+
+	const int sky_h = play_h / 6;
+	const int y_horizon = py0 + sky_h;
+
+	const int midX = (px0 + px1) / 2;
+
+	const int halfW_far  = (int)(play_w * 0.18f);
+	const int halfW_near = (int)(play_w * 0.48f);
+
+	float t = (float)progress / 255.0f;
+
+	if(t < 0.0f) t = 0.0f;
+	if(t > 1.0f) t = 1.0f;
+
+	// obstacle moves downward as it gets closer
+	int y = y_horizon + (int)(t * (py1 - y_horizon));
+
+	// road width at this depth
+	int halfW = (int)(halfW_far * (1.0f - t) + halfW_near * t);
+
+	// same side-to-side perspective style as video.cpp
+	const float steer_min = 0.05f;
+	float steer = steer_min + (1.0f - steer_min) * t;
+	int cx = midX + (int)(car_x * steer);
+
+	// obstacle size grows with depth
+	const int w_far = 16;
+	const int w_near = 80;
+	const int h_far = 16;
+	const int h_near = 80;
+
+	int w = (int)(w_far * (1.0f - t) + w_near * t);
+	int h = (int)(h_far * (1.0f - t) + h_near * t);
+
+	// 2-lane road only
+	int lane_offset = (lane == 0) ? -(halfW / 2) : (halfW / 2);
+
+	int center_x = cx + lane_offset;
+
+	o.x = (uint16_t)(center_x - w / 2);
+	o.y = (uint16_t)y;
+	o.w = (uint16_t)w;
+	o.h = (uint16_t)h;
+
+	return o;
+}
+
+/**
+ * Gets the hit box of the car for collision checking
+ */
+static void get_car_hitbox(int &x0, int &y0, int &x1, int &y1){
+    const int CAR_HITBOX_W = 240;
+    const int CAR_HITBOX_H = 70;
+    const int CAR_HITBOX_CENTER_X = W / 2;
+    const int CAR_HITBOX_CENTER_Y = 900;
+
+    x0 = CAR_HITBOX_CENTER_X - CAR_HITBOX_W / 2;
+    y0 = CAR_HITBOX_CENTER_Y - CAR_HITBOX_H / 2;
+    x1 = x0 + CAR_HITBOX_W - 1;
+    y1 = y0 + CAR_HITBOX_H - 1;
+}
+
+/**
+ * Render car hit box
+ */
+static void render_car_hitbox(uint32_t* frame){
+    int x0, y0, x1, y1;
+    get_car_hitbox(x0, y0, x1, y1);
+
+    draw_border(frame, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 3, RGB(255, 255, 0));
+}
+
+/**
+ * Check whether obstacle collides with car
+ */
+static bool obstacle_hits_car(const ObstaclePosition& o){
+    int car_x0, car_y0, car_x1, car_y1;
+    get_car_hitbox(car_x0, car_y0, car_x1, car_y1);
+
+    int ob_x0 = o.x;
+    int ob_y0 = o.y;
+    int ob_x1 = o.x + o.w - 1;
+    int ob_y1 = o.y + o.h - 1;
+
+    bool overlap_x = !(ob_x1 < car_x0 || ob_x0 > car_x1);
+    bool overlap_y = !(ob_y1 < car_y0 || ob_y0 > car_y1);
+
+    return overlap_x && overlap_y;
 }
 
 /**
@@ -338,6 +493,7 @@ void game_init(){
 	g_pause_menu_sel = 0;
 	g_quit_requested = false;
 	g_menu_dirty = true;
+	g_collision_dirty = true;
 
 	drive_car_x = right_lane_start();  // left lane start
 	drive_forward = 0;
@@ -351,8 +507,7 @@ void game_init(){
 	xil_printf("User starting position = %d\r\n", drive_car_x);
 
 	// obstacles init
-	g_ob_valid = false;
-	g_forward_step_count = 0;
+	reset_obstacle_state();
 
 	// text rendering init
 	text_ctrl_init();
@@ -373,6 +528,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 		g_quit_requested = false;
 		g_menu_dirty = true;
 		g_pause_dirty = true;
+		g_collision_dirty = true;
 		reset_to_right_lane();
 		render_main_menu(frame, g_main_menu_sel);
 		drew = true;
@@ -438,6 +594,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 				// initialize driving position
 				drive_car_x = right_lane_start();
 				drive_forward = 0;
+				reset_obstacle_state();
 
 				g_still_dirty_border = true;
 				g_still_dirty_game_still = true;
@@ -466,24 +623,78 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_forward_step_count++; // increase step count
 			xil_printf("up step=%d\r\n", g_forward_step_count);
 
-			if(g_forward_step_count >= OB_FORWARD_SPAWN_RATE){ // if 5 steps reached
+			if(!g_ob_valid && g_forward_step_count >= OB_FORWARD_SPAWN_RATE){ // if 8 steps reached
 				g_forward_step_count = 0; // reset count
 
 				// get random seed from LFSR
 				uint32_t r = hw_lfsr_read();
 				xil_printf("SPAWN! lfsr=0x%08lx\r\n", (unsigned long)r);
 
-				// feed into obstacle_pos module
-				hw_obstacle_set_seed((uint8_t)(r & 0xFF));
-
-				// read new obstacle from HW
-				g_ob_hw = hw_obstacle_read();
+//				// set spawn mode
+//				hw_obstacle_set_mode(0);
+//
+//				// feed into obstacle_pos module
+//				hw_obstacle_set_seed((uint8_t)(r & 0xFF));
+//
+//				// read new obstacle from HW
+//				g_ob_hw = hw_obstacle_read();
 				g_ob_valid = true;
 
 				xil_printf("OB x=%d y=%d w=%d h=%d\r\n", g_ob_hw.x, g_ob_hw.y, g_ob_hw.w, g_ob_hw.h);
 
+				g_ob_progress = 0;
+				g_ob_lane = (uint8_t)(r & 0x1);
+
+				// immediately hand off to software-controlled rectangle
+				g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
+				hw_obstacle_set_mode(1);
+				hw_obstacle_set_rect(g_ob_hw);
+
 				// re-draw so that it appears
 				g_still_dirty_game_still = true;
+			}
+
+			else if(g_ob_valid){
+				if(g_ob_progress < 240){
+					g_ob_progress += 24; // tune later if needed
+				}
+
+				else{
+				    // compute final near-frame obstacle rectangle
+				    g_ob_hw = compute_obstacle_rect(255, g_ob_lane, drive_car_x);
+
+				    if(obstacle_hits_car(g_ob_hw)){
+				        xil_printf("COLLISION!\r\n");
+
+				        g_state = STATE_COLLISION;
+
+				        // for now, just invalidate obstacle and stop here
+				        // later this will switch to crash menu
+				        g_ob_valid = false;
+				        g_ob_progress = 0;
+
+				        g_collision_dirty = true;
+				        text_ctrl_sync();
+				        return true;
+				    }
+				    else{
+				        g_ob_valid = false;
+				        g_ob_progress = 0;
+				        xil_printf("obstacle expired\r\n");
+				    }
+				}
+
+				if(g_ob_valid){
+					g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
+
+					// set mode to write position with software
+					hw_obstacle_set_mode(1);
+
+					// pass obstacle object with coordinates and details to hardware renderer
+					hw_obstacle_set_rect(g_ob_hw);
+
+					g_still_dirty_game_still = true;
+				}
 			}
 		}
 
@@ -503,6 +714,16 @@ bool game_step(uint32_t* frame, uint32_t events){
 		// clamp so it doesn't go insane
 		if(drive_car_x < -250) drive_car_x = -250;
 		if(drive_car_x >  250) drive_car_x =  250;
+
+		if(g_ob_valid){
+			g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
+
+			// set mode to write position with software
+			hw_obstacle_set_mode(1);
+
+			hw_obstacle_set_rect(g_ob_hw);
+			g_still_dirty_game_still = true;
+		}
 
 		int lane_divider_x = get_lane_divider_x_near_car();
 
@@ -587,6 +808,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 		// re-draw whats needed
 		if(g_still_dirty_game_still){
 			render_game_still(frame);
+			render_car_hitbox(frame);
 			g_still_dirty_game_still = false;
 			drew = true;
 		}
@@ -656,13 +878,36 @@ bool game_step(uint32_t* frame, uint32_t events){
 			}
 		}
 
-	if(changed || g_pause_dirty){
-		render_pause_overlay(frame, g_pause_menu_sel);
-		g_game_to_pause = false;
-		g_pause_dirty = false;
-		drew = true;
-	}
+		if(changed || g_pause_dirty){
+			render_pause_overlay(frame, g_pause_menu_sel);
+			g_game_to_pause = false;
+			g_pause_dirty = false;
+			drew = true;
+		}
 
+	}break;
+
+	case STATE_COLLISION: {
+		if(g_collision_dirty){
+			render_collision_menu(frame);
+			g_collision_dirty = false;
+			drew = true;
+		}
+
+		if(confirm){
+			g_state = STATE_MAIN_MENU;
+			g_main_menu_sel = 0;
+			g_menu_dirty = true;
+			g_collision_dirty = true;
+
+			// reset obstacle state
+			reset_obstacle_state();
+			reset_to_right_lane();
+
+			render_main_menu(frame, g_main_menu_sel);
+			text_ctrl_sync();
+			return true;
+		}
 	}break;
 
 	default: // safety fallback

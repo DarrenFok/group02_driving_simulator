@@ -225,8 +225,8 @@
 	    begin
 	      slv_reg0 <= 0;
 	      slv_reg1 <= 0;
-//	      slv_reg2 <= 0;
-//	      slv_reg3 <= 0;
+	      slv_reg2 <= 0;
+	      slv_reg3 <= 0;
 	    end 
 	  else begin
 	    if (slv_reg_wren)
@@ -246,25 +246,25 @@
 	                // Slave register 1
 	                slv_reg1[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
 	              end  
-	          2'h2: begin // read-only
-//	            for ( byte_index = 0; byte_index <= (C_S_AXI_DATA_WIDTH/8)-1; byte_index = byte_index+1 )
-//	              if ( S_AXI_WSTRB[byte_index] == 1 ) begin
-//	                // Respective byte enables are asserted as per write strobes 
-//	                // Slave register 2
-//	                slv_reg2[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
+	          2'h2: 
+	            for ( byte_index = 0; byte_index <= (C_S_AXI_DATA_WIDTH/8)-1; byte_index = byte_index+1 )
+	              if ( S_AXI_WSTRB[byte_index] == 1 ) begin
+	                // Respective byte enables are asserted as per write strobes 
+	                // Slave register 2
+	                slv_reg2[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
 	              end  
-	          2'h3: begin // read-only
-//	            for ( byte_index = 0; byte_index <= (C_S_AXI_DATA_WIDTH/8)-1; byte_index = byte_index+1 )
-//	              if ( S_AXI_WSTRB[byte_index] == 1 ) begin
-//	                // Respective byte enables are asserted as per write strobes 
-//	                // Slave register 3
-//	                slv_reg3[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
+	          2'h3:
+	            for ( byte_index = 0; byte_index <= (C_S_AXI_DATA_WIDTH/8)-1; byte_index = byte_index+1 )
+	              if ( S_AXI_WSTRB[byte_index] == 1 ) begin
+	                // Respective byte enables are asserted as per write strobes 
+	                // Slave register 3
+	                slv_reg3[(byte_index*8) +: 8] <= S_AXI_WDATA[(byte_index*8) +: 8];
 	              end  
 	          default : begin
 	                      slv_reg0 <= slv_reg0;
 	                      slv_reg1 <= slv_reg1;
-//	                      slv_reg2 <= slv_reg2;
-//	                      slv_reg3 <= slv_reg3;
+	                      slv_reg2 <= slv_reg2;
+	                      slv_reg3 <= slv_reg3;
 	                    end
 	        endcase
 	      end
@@ -404,6 +404,13 @@
     wire[7:0] seed_in = slv_reg1[7:0];
     wire[15:0] x_out, y_out, w_out, h_out;
     
+    wire sw_override = slv_reg0[0];
+
+    wire [15:0] sw_x = slv_reg2[15:0];
+    wire [15:0] sw_y = slv_reg2[31:16];
+    wire [15:0] sw_w = slv_reg3[15:0];
+    wire [15:0] sw_h = slv_reg3[31:16];
+    
     // instantiate combinational core
     obstacle_seed_core #(
         .SCREEN_W(1280),
@@ -417,22 +424,22 @@
         .h(h_out)
     );
     
-    assign obs_x = x_out;
-    assign obs_y = y_out;
-    assign obs_w = w_out;
-    assign obs_h = h_out;
+    assign obs_x = sw_override ? sw_x : x_out;
+    assign obs_y = sw_override ? sw_y : y_out;
+    assign obs_w = sw_override ? sw_w : w_out;
+    assign obs_h = sw_override ? sw_h : h_out;
     
-    // OLD: was used to pass values to software so that software could render, but just keep for debugging
-    always @(posedge S_AXI_ACLK) begin
-        if (S_AXI_ARESETN == 1'b0) begin
-            slv_reg2 <= 32'd0;
-            slv_reg3 <= 32'd0;
-        end
-        else begin 
-            slv_reg2 <= {y_out, x_out}; // [31:16]=Y, [15:0]=X
-            slv_reg3 <= {h_out, w_out}; // [31:16]=H, [15:0]=W
-        end
-    end
+//    // OLD: was used to pass values to software so that software could render, but just keep for debugging
+//    always @(posedge S_AXI_ACLK) begin
+//        if (S_AXI_ARESETN == 1'b0) begin
+//            slv_reg2 <= 32'd0;
+//            slv_reg3 <= 32'd0;
+//        end
+//        else begin 
+//            slv_reg2 <= {y_out, x_out}; // [31:16]=Y, [15:0]=X
+//            slv_reg3 <= {h_out, w_out}; // [31:16]=H, [15:0]=W
+//        end
+//    end
     
 	// User logic ends
 
