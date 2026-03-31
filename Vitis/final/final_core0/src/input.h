@@ -52,8 +52,8 @@ SteerDir input_get_steer_dir(void);
 void input_cancel_left_blinker(void);
 void input_cancel_right_blinker(void);
 
-// for lane violation demo signal
-bool input_lane_violation_demo();
+//// for lane violation demo signal
+//bool input_lane_violation_demo();
 
 bool input_left_hold();
 bool input_right_hold();

@@ -24,8 +24,8 @@ static volatile bool left_cancelled = false;
 static volatile bool right_cancelled = false;
 static volatile uint32_t curr_btn_state = 0;
 
-// lane violation activation signal for demo
-static bool lane_violation_demo = false;
+//// lane violation activation signal for demo
+//static bool lane_violation_demo = false;
 
 // PS state variables
 static XGpioPs PsGpio;
@@ -134,8 +134,8 @@ void input_on_switches(uint32_t sw){
     bool sw_left_on  = (sw & SW_LEFT_MASK) != 0;
     bool sw_right_on = (sw & SW_RIGHT_MASK) != 0;
 
-    // demo lane violation switch
-    lane_violation_demo = (sw & SW_LANE_VIOLATION_DEMO_MASK) != 0;
+//    // demo lane violation switch
+//    lane_violation_demo = (sw & SW_LANE_VIOLATION_DEMO_MASK) != 0;
 
     // if user turns the switch OFF, clear the cancelled latch
     if(!sw_left_on)  left_cancelled  = false;
@@ -193,9 +193,9 @@ void input_cancel_right_blinker(void){
     right_armed = false;
 }
 
-bool input_lane_violation_demo(){
-	return lane_violation_demo;
-}
+//bool input_lane_violation_demo(){
+//	return lane_violation_demo;
+//}
 
 bool input_left_hold(){
 	return (curr_btn_state & BTN_LEFT_MASK) != 0;
