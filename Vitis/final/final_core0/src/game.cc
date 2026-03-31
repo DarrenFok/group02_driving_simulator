@@ -58,9 +58,9 @@ static bool g_collision_dirty = true;
 static int g_steer_pos = 0;
 
 // tune these
-static const int STEER_MAX = 30;          // clamp
-static const int STEER_STEP = 2;          // per tick while held
-static const int STEER_RETURN_STEP = 1;   // per tick toward 0 when straight
+static const int STEER_MAX = 36;          // clamp
+static const int STEER_STEP = 3;          // per tick while held
+static const int STEER_RETURN_STEP = 2;   // per tick toward 0 when straight
 static const int CANCEL_OPPOSITE_THRESH = 18; // how "far" opposite needed
 
 static int g_signal_move_count = 0;
@@ -132,8 +132,9 @@ static int right_lane_start() {
 
 // when we reset the game, go back to the starting position
 static void reset_to_right_lane() {
-    drive_car_x = -right_lane_start(); // start in right lane
+    drive_car_x = right_lane_start(); // start in right lane
     drive_forward = 0;
+    g_steer_pos = 0;
 }
 
 static void blinker_apply_leds(){
@@ -497,6 +498,7 @@ void game_init(){
 
 	drive_car_x = right_lane_start();  // left lane start
 	drive_forward = 0;
+	g_steer_pos = 0;
 
 	g_blinker_state = BLINKER_OFF;
 	g_blink_visible = false;
@@ -546,6 +548,12 @@ bool game_step(uint32_t* frame, uint32_t events){
 	const bool down = (events & EV_DOWN) != 0;
 	const bool left = (events & EV_LEFT) != 0;
 	const bool right = (events & EV_RIGHT) != 0;
+
+	const bool up_hold = input_up_hold();
+	const bool down_hold = input_down_hold();
+//	const bool left_hold = input_left_hold();
+//	const bool right_hold = input_right_hold();
+
 	const bool confirm = (events & EV_CONFIRM) != 0;
 	const bool pause = (events & EV_PAUSE) != 0;
 
@@ -619,7 +627,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 	}break;
 
 	case STATE_GAME_STILL: {
-		if(up){
+		if(up_hold){
 			g_forward_step_count++; // increase step count
 			xil_printf("up step=%d\r\n", g_forward_step_count);
 
@@ -701,13 +709,18 @@ bool game_step(uint32_t* frame, uint32_t events){
 		// ***** This part is elaine's milestone 3 + 4
 		// *****
 
-		if(right){ // steer right
-			drive_car_x -= 40;
-			g_still_dirty_game_still = true;
+//		if(right_hold && !left_hold){ // steer right
+//			drive_car_x -= 8;
+//			g_still_dirty_game_still = true;
+//
+//		}
+//		if(left_hold && !right_hold){ // steer left
+//			drive_car_x += 8;
+//			g_still_dirty_game_still = true;
+//		}
 
-		}
-		if(left){ // steer left
-			drive_car_x += 40;
+		if(g_steer_pos != 0){
+			drive_car_x -= g_steer_pos / 3;
 			g_still_dirty_game_still = true;
 		}
 
@@ -755,35 +768,31 @@ bool game_step(uint32_t* frame, uint32_t events){
 		    }
 		}
 
-		if(up)
-//			drive_forward += 40;
-		{
-			drive_gas_on = up;
-			drive_brake_on = down;
+		drive_gas_on = up_hold;
+		drive_brake_on = down_hold;
 
-			// vehicle physics
-			if (drive_gas_on && !drive_brake_on) {
-			    drive_speed += 2;
-			}
-			else if (drive_brake_on && !drive_gas_on) {
-			    drive_speed -= 4;
-			}
-			else {
-			    drive_speed -= 1; // slowdown
-			}
-
-			// clamp speed
-			if (drive_speed < 0) drive_speed = 0;
-			if (drive_speed > 180) drive_speed = 180;
-
-			// accumulate motion / odometer
-			drive_forward += drive_speed;
-			drive_odometer += drive_speed;
-
-			// if any of these changed, redraw HUD + road
-			g_still_dirty_game_still = true;
-			g_still_dirty_hud = true;
+		// vehicle physics
+		if (drive_gas_on && !drive_brake_on) {
+			drive_speed += 2;
 		}
+		else if (drive_brake_on && !drive_gas_on) {
+			drive_speed -= 4;
+		}
+		else {
+			drive_speed -= 1; // slowdown
+		}
+
+		// clamp speed
+		if (drive_speed < 0) drive_speed = 0;
+		if (drive_speed > 180) drive_speed = 180;
+
+		// accumulate motion / odometer
+		drive_forward += drive_speed;
+		drive_odometer += drive_speed;
+
+		// if any of these changed, redraw HUD + road
+		g_still_dirty_game_still = true;
+		g_still_dirty_hud = true;
 
 		// *****
 		// 		end of elaine's milestone 3 + 4
