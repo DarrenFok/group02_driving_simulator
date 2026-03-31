@@ -71,6 +71,12 @@ static int g_blink_start_x = 0;
 static bool g_blink_tracking = false;
 static int g_blink_start_side = 0; // -1: divider left of car, +1 right of car, 0 overlapping with car
 
+// lane violation warning state
+static bool g_lane_violation_active = false;
+static bool g_lane_crossing = false;
+static int g_lane_cross_start_side = 0; // side before crossing starts
+static int g_prev_lane_side = 0;        // previous divider_side_of_car() result
+
 // obstacle spawning
 static ObstaclePosition g_ob_hw;
 static bool g_ob_valid = false;
@@ -140,10 +146,13 @@ static void reset_to_right_lane() {
     g_steer_pos = 0;
 }
 
+/**
+ * Determines which side of the car the divider is on
+ */
 static int divider_side_of_car(int lane_divider_x){
     const int car_screen_x = W / 2;
     const int CAR_HALF_W = 30;
-    const int CLEAR_MARGIN = 6;
+    const int CLEAR_MARGIN = 80; // determines threshold for when car is still crossing or not
 
     if(lane_divider_x < (car_screen_x - CAR_HALF_W - CLEAR_MARGIN)){
         return -1; // divider fully left of the car
@@ -154,6 +163,53 @@ static int divider_side_of_car(int lane_divider_x){
     return 0; // divider overlaps the car region
 }
 
+/**
+ * Update whether lane violation is currently occurring
+ */
+static void update_lane_violation_state(){
+    int lane_divider_x = get_lane_divider_x_near_car();
+    int current_side = divider_side_of_car(lane_divider_x);
+
+    // crossing start = was in a lane, now overlapping divider
+    if(!g_lane_crossing && g_prev_lane_side != 0 && current_side == 0){
+        g_lane_crossing = true;
+        g_lane_cross_start_side = g_prev_lane_side;
+
+        bool legal = false;
+
+        // started in right lane, moving left, needs left blinker
+        if(g_lane_cross_start_side == -1){
+            legal = input_left_blinker_armed();
+        }
+        // started in left lane, moving right, needs right blinker
+        else if(g_lane_cross_start_side == +1){
+            legal = input_right_blinker_armed();
+        }
+
+        g_lane_violation_active = !legal;
+        g_still_dirty_hud = true;
+    }
+    // if car fully enters other lane, then crossing is complete, disarm
+    else if(g_lane_crossing && current_side != 0 && current_side != g_lane_cross_start_side){
+        g_lane_crossing = false;
+        g_lane_cross_start_side = 0;
+        g_lane_violation_active = false;
+        g_still_dirty_hud = true;
+    }
+    // if returned back to original lane, then crossing cancelled, disarm
+    else if(g_lane_crossing && current_side == g_lane_cross_start_side){
+        g_lane_crossing = false;
+        g_lane_cross_start_side = 0;
+        g_lane_violation_active = false;
+        g_still_dirty_hud = true;
+    }
+
+    g_prev_lane_side = current_side;
+}
+
+/**
+ * Turn on blinker LEDs depending on blinker state
+ */
 static void blinker_apply_leds(){
 	uint32_t led = 0;
 
@@ -184,17 +240,22 @@ static bool blinker_tick(){
 		desired = BLINKER_RIGHT;
 	}
 
+	// if user changes blinker state
 	if(desired != g_blinker_state){
+		// reset blinking variables
 		g_blinker_state = desired;
 		g_blink_counter = 0;
-		g_blink_visible = (desired != BLINKER_OFF);
+		g_blink_visible = (desired != BLINKER_OFF); // initial visibility
+		// if blinker is on
 		if(desired != BLINKER_OFF){
-			g_blink_start_x = drive_car_x;   // remember where lane change started
-			g_blink_tracking = true;
+			g_blink_start_x = drive_car_x; // remember where lane change started
+			g_blink_tracking = true; // track lane change
 
+			// record which side of lane divider user is on
 			int lane_divider_x = get_lane_divider_x_near_car();
 			g_blink_start_side = divider_side_of_car(lane_divider_x);
 		}
+		// if blinker is off
 		else{
 			g_blink_tracking = false;
 			g_blink_start_side = 0;
@@ -245,7 +306,7 @@ static void text_ctrl_init(){
 static void text_ctrl_write(bool state_main_menu,
                             bool state_pause,
                             uint8_t menu_sel,
-                            bool lane_violation_demo,
+                            bool lane_violation_active,
 							bool state_collision){
     if(!g_text_gpio_ready) return;
 
@@ -253,7 +314,7 @@ static void text_ctrl_write(bool state_main_menu,
     v |= (state_main_menu ? 1u : 0u) << 0; // are we in main menu?
     v |= (state_pause ? 1u : 0u) << 1; // are we paused?
     v |= ((uint32_t)(menu_sel & 0x3)) << 2; // which menu selection is made
-    v |= (lane_violation_demo ? 1u : 0u) << 4; // is the lane violation demo signal being emitted
+    v |= (lane_violation_active ? 1u : 0u) << 4; // is the lane violation demo signal being emitted
     v |= (state_collision ? 1u : 0u) << 5;
 
     XGpio_DiscreteWrite(&GpioTextCtrl, TEXT_CTRL_GPIO_CHANNEL, v);
@@ -275,9 +336,9 @@ static void text_ctrl_sync(){
         sel = (uint8_t)g_pause_menu_sel;
     }
 
-    bool lane_violation_demo = input_lane_violation_demo();
+//    bool lane_violation_demo = input_lane_violation_demo();
 
-    text_ctrl_write(state_main_menu, state_pause, sel, lane_violation_demo, state_collision);
+    text_ctrl_write(state_main_menu, state_pause, sel, g_lane_violation_active, state_collision);
 }
 
 /**
@@ -528,6 +589,12 @@ void game_init(){
 	g_blink_tracking = false;
 	g_blink_start_side = 0;
 
+	// lane violation variables
+	g_lane_violation_active = false;
+	g_lane_crossing = false;
+	g_lane_cross_start_side = 0;
+	g_prev_lane_side = divider_side_of_car(get_lane_divider_x_near_car());
+
 	xil_printf("User starting position = %d\r\n", drive_car_x);
 
 	// obstacles init
@@ -560,6 +627,12 @@ bool game_step(uint32_t* frame, uint32_t events){
 		g_blink_tracking = false;
 		g_blink_start_side = 0;
 		blinker_apply_leds();
+
+		// lane violation variables
+		g_lane_violation_active = false;
+		g_lane_crossing = false;
+		g_lane_cross_start_side = 0;
+		g_prev_lane_side = divider_side_of_car(get_lane_divider_x_near_car());
 
 		reset_to_right_lane();
 		render_main_menu(frame, g_main_menu_sel);
@@ -634,11 +707,18 @@ bool game_step(uint32_t* frame, uint32_t events){
 			if(g_main_menu_sel == 0){
 				g_state = STATE_GAME_STILL;
 
+				// reset variables to reset game to default state
 				reset_to_right_lane();
 				// initialize driving position
 				drive_car_x = right_lane_start();
 				drive_forward = 0;
 				reset_obstacle_state();
+
+				// reset lane violation variables
+				g_lane_violation_active = false;
+				g_lane_crossing = false;
+				g_lane_cross_start_side = 0;
+				g_prev_lane_side = divider_side_of_car(get_lane_divider_x_near_car());
 
 				g_still_dirty_border = true;
 				g_still_dirty_game_still = true;
@@ -763,6 +843,8 @@ bool game_step(uint32_t* frame, uint32_t events){
 		// clamp so it doesn't go insane
 		if(drive_car_x < -250) drive_car_x = -250;
 		if(drive_car_x >  250) drive_car_x =  250;
+
+		update_lane_violation_state();
 
 		if(g_ob_valid){
 			g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
@@ -936,6 +1018,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 		}
 
 		if(confirm){
+			// reset game state once user 'quits' after collision
 			g_state = STATE_MAIN_MENU;
 			g_main_menu_sel = 0;
 			g_menu_dirty = true;
@@ -944,6 +1027,11 @@ bool game_step(uint32_t* frame, uint32_t events){
 			// reset obstacle state
 			reset_obstacle_state();
 			reset_to_right_lane();
+
+		    g_lane_violation_active = false;
+		    g_lane_crossing = false;
+		    g_lane_cross_start_side = 0;
+		    g_prev_lane_side = divider_side_of_car(get_lane_divider_x_near_car());
 
 			render_main_menu(frame, g_main_menu_sel);
 			text_ctrl_sync();
