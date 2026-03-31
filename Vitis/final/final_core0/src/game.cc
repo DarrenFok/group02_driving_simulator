@@ -12,6 +12,8 @@
 #include "xgpio.h"
 #include "xil_printf.h"
 
+#define COMM_VAL (*(volatile unsigned long *)(0xFFFF0000))
+
 // Driving states
 int drive_car_x = 0;    // left/right position of pixels
 int drive_forward = 0;  // drive car forward

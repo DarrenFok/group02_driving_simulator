@@ -1,3 +1,4 @@
+
 /**
  * game.h: Game state machine (menu, still gameplay, pause)
  * Written by Darren Fok

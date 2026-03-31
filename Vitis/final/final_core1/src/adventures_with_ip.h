@@ -32,11 +32,7 @@
 /* ---------------------------------------------------------------------------- *
  * 							Prototype Functions									*
  * ---------------------------------------------------------------------------- */
-void menu();
-void audio_record();
-void audio_playback();
-void audio_stream();
-void audio_loop();
+void audio_poll();
 unsigned char gpio_init();
 
 /* ---------------------------------------------------------------------------- *
@@ -75,8 +71,6 @@ extern XGpio Gpio; // Gpio instance for buttons and switches
 //XNco Nco;
 
 // extern volatile is_recording;
-extern int is_recording;
 extern int is_playback;
-extern int recorded_samples;
 
 #endif /* ADVENTURES_WITH_IP_H_ */
