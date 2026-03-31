@@ -22,6 +22,7 @@ static volatile bool steer_left_down = false;
 static volatile bool steer_right_down = false;
 static volatile bool left_cancelled = false;
 static volatile bool right_cancelled = false;
+static volatile uint32_t curr_btn_state = 0;
 
 // lane violation activation signal for demo
 static bool lane_violation_demo = false;
@@ -69,6 +70,7 @@ void input_init(){
 	steer_right_down = false;
 	left_cancelled = false;
 	right_cancelled = false;
+	curr_btn_state = 0;
 }
 
 void input_tick(){
@@ -87,6 +89,8 @@ uint32_t input_consume_events(){
 }
 
 void input_on_buttons(uint32_t buttons){
+	curr_btn_state = buttons;
+
 	steer_left_down = (buttons & BTN_LEFT_MASK) != 0;
 	steer_right_down = (buttons & BTN_RIGHT_MASK) != 0;
 
@@ -191,4 +195,20 @@ void input_cancel_right_blinker(void){
 
 bool input_lane_violation_demo(){
 	return lane_violation_demo;
+}
+
+bool input_left_hold(){
+	return (curr_btn_state & BTN_LEFT_MASK) != 0;
+}
+
+bool input_right_hold(){
+	return (curr_btn_state & BTN_RIGHT_MASK) != 0;
+}
+
+bool input_up_hold(){
+	return (curr_btn_state & BTN_UP_MASK) != 0;
+}
+
+bool input_down_hold(){
+	return (curr_btn_state & BTN_DOWN_MASK) != 0;
 }

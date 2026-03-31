@@ -55,4 +55,9 @@ void input_cancel_right_blinker(void);
 // for lane violation demo signal
 bool input_lane_violation_demo();
 
+bool input_left_hold();
+bool input_right_hold();
+bool input_up_hold();
+bool input_down_hold();
+
 #endif
