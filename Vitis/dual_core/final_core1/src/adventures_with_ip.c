@@ -4,6 +4,8 @@
  * Main source file. Contains main() and menu() functions.
  */
 #include "adventures_with_ip.h"
+#include "collision_audio_samples.h"
+#include "warning_audio_samples.h"
 #include "xtime_l.h"
 #include "xil_mmu.h"
 #include <math.h>
@@ -18,20 +20,45 @@
 
 // sharing commands between core0 and core1
 #define AUDIO_IDLE 0
-#define AUDIO_PLAY 1
-#define AUDIO_ACK 2
-#define AUDIO_READY 3
-
-#define BTNS_DEVICE_ID		XPAR_AXI_GPIO_1_DEVICE_ID
+#define AUDIO_COLLISION 1
+#define AUDIO_WARNING 2
+#define AUDIO_ACK 3
+#define AUDIO_READY 4
 
 XIicPs Iic;
-XGpio Gpio;
-
 int is_playback = 0;
-extern const int16_t audio_stored[];
-extern const uint32_t audio_stored_len;
 
-// just play stored audio
+// plays collision audio
+void play_collision_audio(void){
+    for (uint32_t i = 0; i < stored_collision_samples_len; i++) {
+        int16_t s = stored_collision_samples[i];
+
+        Xil_Out32(I2S_DATA_TX_L_REG, (u32)s);
+        Xil_Out32(I2S_DATA_TX_R_REG, (u32)s);
+
+        usleep(21);   // rough 48 kHz pacing for testing
+    }
+}
+
+// plays warning audio
+void play_warning_audio(void){
+	while(COMM_VAL == AUDIO_WARNING) {
+		for (uint32_t i = 0; i < stored_warning_samples_len; i++) {
+
+			if (COMM_VAL != AUDIO_WARNING)
+				return;
+
+			int16_t s = stored_warning_samples[i];
+
+			Xil_Out32(I2S_DATA_TX_L_REG, (u32)s);
+			Xil_Out32(I2S_DATA_TX_R_REG, (u32)s);
+
+			usleep(21);   // rough 48 kHz pacing for testing
+		}
+	}
+}
+
+// just play a tone
 void audio_poll(void){
 	float phase = 0.0f;
 	float phase_inc = 2.0f * 3.14159265f * TONE_FREQ / SAMPLE_RATE;
@@ -54,9 +81,14 @@ void audio_poll(void){
 
 void menu(){
 	while(1){
-		if (COMM_VAL == 1){
-			audio_poll();
-			COMM_VAL = 0;
+		if (COMM_VAL == AUDIO_COLLISION){
+			play_collision_audio();
+			COMM_VAL = AUDIO_IDLE;
+		} else if (COMM_VAL == AUDIO_WARNING){
+			play_warning_audio();
+			COMM_VAL = AUDIO_IDLE;
+		} else {
+			COMM_VAL = AUDIO_IDLE;
 		}
 	}
 }
