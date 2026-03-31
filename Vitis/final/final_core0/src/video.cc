@@ -405,21 +405,32 @@ static void draw_number_7seg(uint32_t* frame, int x, int y, int scale,
  */
 
 void render_game_hud(uint32_t* frame){
+
     // clear HUD strips
     draw_rect(frame, 0, 0, W, UI_TOP_H, COL_BLACK);
     draw_rect(frame, 0, H - UI_BOT_H, W, UI_BOT_H, COL_BLACK);
 
-    uint32_t on_col  = RGB(255, 0, 0);
-    uint32_t off_col = RGB(60, 20, 20);
+    // highlighting 7 seg
+    uint32_t show_speed = RGB(255, 0, 0);
+    uint32_t hide_speed = RGB(60, 20, 20);
+
+    uint32_t show_odo = RGB(0, 255, 180);
+	uint32_t hide_odo = RGB(20, 60, 50);
+
+	int hud_y = H - UI_BOT_H + 20;
 
     // speed: 3 digits
     int speed_val = drive_speed;
-    if (speed_val > 999) speed_val = 999;
-    draw_number_7seg(frame, W/2 - 40, 20, 1, speed_val, 3, on_col, off_col);
+    if (speed_val > 999){
+    	speed_val = 999;
+    }
+    int speed_x = W/2 - 140;
+    draw_number_7seg(frame, speed_x, hud_y, 1, speed_val, 3, show_speed, hide_speed);
 
     // odometer: 6 digits
-    int odo_val = drive_odometer % 1000000;
-    draw_number_7seg(frame, W/2 - 80, H - UI_BOT_H + 20, 1, odo_val, 6, RGB(0,255,180), RGB(20,60,50));
+	int odo_val = drive_odometer % 1000000;
+	int odo_x = speed_x + 170;
+	draw_number_7seg(frame, odo_x, hud_y, 1, odo_val, 6, show_odo, hide_odo);
 }
 
 void render_game_border(uint32_t* frame){
