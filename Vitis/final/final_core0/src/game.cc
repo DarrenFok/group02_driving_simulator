@@ -67,6 +67,7 @@ static int g_signal_move_count = 0;
 static const int SIGNAL_CANCEL_PRESSES = 3;
 static int g_blink_start_x = 0;
 static bool g_blink_tracking = false;
+static int g_blink_start_side = 0; // -1: divider left of car, +1 right of car, 0 overlapping with car
 
 // obstacle spawning
 static ObstaclePosition g_ob_hw;
@@ -137,6 +138,20 @@ static void reset_to_right_lane() {
     g_steer_pos = 0;
 }
 
+static int divider_side_of_car(int lane_divider_x){
+    const int car_screen_x = W / 2;
+    const int CAR_HALF_W = 30;
+    const int CLEAR_MARGIN = 6;
+
+    if(lane_divider_x < (car_screen_x - CAR_HALF_W - CLEAR_MARGIN)){
+        return -1; // divider fully left of the car
+    }
+    if(lane_divider_x > (car_screen_x + CAR_HALF_W + CLEAR_MARGIN)){
+        return +1; // divider fully right of the car
+    }
+    return 0; // divider overlaps the car region
+}
+
 static void blinker_apply_leds(){
 	uint32_t led = 0;
 
@@ -174,9 +189,13 @@ static bool blinker_tick(){
 		if(desired != BLINKER_OFF){
 			g_blink_start_x = drive_car_x;   // remember where lane change started
 			g_blink_tracking = true;
+
+			int lane_divider_x = get_lane_divider_x_near_car();
+			g_blink_start_side = divider_side_of_car(lane_divider_x);
 		}
 		else{
 			g_blink_tracking = false;
+			g_blink_start_side = 0;
 		}
 		changed = true;
 	}
@@ -505,6 +524,7 @@ void game_init(){
 	g_blink_counter = 0;
 	g_blink_start_x = 0;
 	g_blink_tracking = false;
+	g_blink_start_side = 0;
 
 	xil_printf("User starting position = %d\r\n", drive_car_x);
 
@@ -531,6 +551,14 @@ bool game_step(uint32_t* frame, uint32_t events){
 		g_menu_dirty = true;
 		g_pause_dirty = true;
 		g_collision_dirty = true;
+
+		g_blinker_state = BLINKER_OFF;
+		g_blink_visible = false;
+		g_blink_counter = 0;
+		g_blink_tracking = false;
+		g_blink_start_side = 0;
+		blinker_apply_leds();
+
 		reset_to_right_lane();
 		render_main_menu(frame, g_main_menu_sel);
 		drew = true;
@@ -577,12 +605,18 @@ bool game_step(uint32_t* frame, uint32_t events){
 		if(g_steer_pos > STEER_MAX) g_steer_pos = STEER_MAX;
 		if(g_steer_pos < -STEER_MAX) g_steer_pos = -STEER_MAX;
 
-//		if(input_left_blinker_armed() && g_steer_pos >= CANCEL_OPPOSITE_THRESH){
-//			input_cancel_left_blinker();   // latch cancels until switch off then on
-//		}
-//		if(input_right_blinker_armed() && g_steer_pos <= -CANCEL_OPPOSITE_THRESH){
-//			input_cancel_right_blinker();
-//		}
+		if(input_left_blinker_armed() && g_steer_pos >= CANCEL_OPPOSITE_THRESH){
+			input_cancel_left_blinker();   // latch cancels until switch off then on
+			g_blink_tracking = false;
+			g_blink_start_side = 0;
+			g_still_dirty_hud = true;
+		}
+		if(input_right_blinker_armed() && g_steer_pos <= -CANCEL_OPPOSITE_THRESH){
+			input_cancel_right_blinker();
+			g_blink_tracking = false;
+			g_blink_start_side = 0;
+			g_still_dirty_hud = true;
+		}
 	}
 
 	switch(g_state){
@@ -740,33 +774,29 @@ bool game_step(uint32_t* frame, uint32_t events){
 
 		int lane_divider_x = get_lane_divider_x_near_car();
 
-		// cancel blinker once car has crossed the lane divider
-		if(g_blink_tracking){
-		    const int car_screen_x = W / 2;
-
-		    // this value will change depending on our sprite
-		    const int CAR_HALF_W = 30;
-
-		    // extra safety margin so it turns off a little later
-		    const int CLEAR_MARGIN = 6;
-
-		    if(g_blinker_state == BLINKER_LEFT){
-		        // divider must pass the car's RIGHT edge
-		        if(lane_divider_x > (car_screen_x + CAR_HALF_W + CLEAR_MARGIN)){
-		            input_cancel_left_blinker();
-		            g_blink_tracking = false;
-		            g_still_dirty_hud = true;
-		        }
-		    }
-		    else if(g_blinker_state == BLINKER_RIGHT){
-		        // divider must pass the car's LEFT edge
-		        if(lane_divider_x < (car_screen_x - CAR_HALF_W - CLEAR_MARGIN)){
-		            input_cancel_right_blinker();
-		            g_blink_tracking = false;
-		            g_still_dirty_hud = true;
-		        }
-		    }
-		}
+//		// cancel blinker once car has crossed the lane divider
+//		if(g_blink_tracking){
+//		    int current_side = divider_side_of_car(lane_divider_x);
+//
+//		    if(g_blinker_state == BLINKER_LEFT){
+//		        // divider must pass the car's RIGHT edge
+//		        if(g_blink_start_side <= 0 && current_side == +1){
+//		            input_cancel_left_blinker();
+//		            g_blink_tracking = false;
+//		            g_blink_start_side = 0;
+//		            g_still_dirty_hud = true;
+//		        }
+//		    }
+//		    else if(g_blinker_state == BLINKER_RIGHT){
+//		        // divider must pass the car's LEFT edge
+//		        if(g_blink_start_side >= 0 && current_side == -1){
+//		            input_cancel_right_blinker();
+//		            g_blink_tracking = false;
+//		            g_blink_start_side = 0;
+//		            g_still_dirty_hud = true;
+//		        }
+//		    }
+//		}
 
 		drive_gas_on = up_hold;
 		drive_brake_on = down_hold;
