@@ -9,6 +9,7 @@
 #include <algorithm>    // std::min/std::max
 #include "config.h"     // W, H, NUM_BARS
 #include "game.h"
+#include "assets/sprite_car.h"
 
 #include <xil_printf.h>
 
@@ -403,6 +404,43 @@ static void draw_number_7seg(uint32_t* frame, int x, int y, int scale,
 /**
  * End of 7-segment display
  */
+
+// drawing sprites
+void draw_sprite(uint32_t* frame, int x, int y, const uint32_t* sprite, int w, int h, int scale)
+{
+	// if not scale just make scale=1
+	if (scale <= 1 ){
+		scale = 1;
+	}
+
+    for(int j = 0; j < h; j++){
+        for(int i = 0; i < w; i++){
+            uint32_t color = sprite[j * w + i];
+
+            if(color == SPRITE_TRANSPARENT) continue;
+
+            int base_x = x + i * scale;
+            int base_y = y + j * scale;
+
+            if (scale == 1) {
+            	if (base_x >= 0 && base_x < W && base_y >=0 && base_y < H){
+            		frame[base_y * W + base_x] = color;
+            	}
+            } else {
+				for(int scale_y = 0; scale_y < scale; scale_y++){
+					for(int scale_x = 0; scale_x < scale; scale_x++){
+						int px = base_x + scale_x;
+						int py = base_y + scale_y;
+
+						if(px >= 0 && px < W && py >= 0 && py < H){
+							frame[py * W + px] = color;
+						}
+					}
+				}
+            }
+        }
+    }
+}
 
 void render_game_hud(uint32_t* frame){
 

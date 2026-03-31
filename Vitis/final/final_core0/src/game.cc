@@ -11,6 +11,7 @@
 #include "video.h"
 #include "xgpio.h"
 #include "xil_printf.h"
+#include "assets/sprite_car.h"
 
 #define COMM_VAL (*(volatile unsigned long *)(0xFFFF0000))
 
@@ -480,7 +481,28 @@ static void get_car_hitbox(int &x0, int &y0, int &x1, int &y1){
  */
 static void render_car_hitbox(uint32_t* frame){
     int x0, y0, x1, y1;
+    const int scale = 10;
     get_car_hitbox(x0, y0, x1, y1);
+
+    // draw test sprite here (testing)
+    // center the sprite inside the hitbox
+    int spr_w = CAR_SPR_W * scale;
+	int spr_h = CAR_SPR_H * scale;
+
+	int spr_x = x0 + ((x1 - x0 + 1) - spr_w) / 2;
+
+	// base position: slightly above bottom of hitbox
+	int base_y = y1 - spr_h - 20;
+
+	// small bounce on car tied to motion
+	int bounce = 0;
+	if(drive_speed > 0){
+		bounce = (drive_forward / 10) % 3;   // 0,1,2 repeating
+	}
+
+	int spr_y = base_y + bounce;
+
+	draw_sprite_scaled(frame, spr_x, spr_y, car_sprite, CAR_SPR_W, CAR_SPR_H, scale);
 
     draw_border(frame, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 3, RGB(255, 255, 0));
 }
@@ -697,50 +719,57 @@ bool game_step(uint32_t* frame, uint32_t events){
 				// re-draw so that it appears
 				g_still_dirty_game_still = true;
 			}
+		}
 
-			else if(g_ob_valid){
-				if(g_ob_progress < 240){
-					g_ob_progress += 24; // tune later if needed
+		// put this logic outside up_hold so that obstacles accelerate/decelerate with speed
+		if(g_ob_valid && drive_speed > 0){
+
+			int ob_step = 2 + drive_speed / 8;
+			if (ob_step > 30) ob_step = 30;
+
+			if(g_ob_progress < 240){
+				g_ob_progress += ob_step; // tune later if needed
+				if(g_ob_progress > 255) g_ob_progress = 255;
+			}
+
+			else{
+				// compute final near-frame obstacle rectangle
+				g_ob_hw = compute_obstacle_rect(255, g_ob_lane, drive_car_x);
+
+				if(obstacle_hits_car(g_ob_hw)){
+					xil_printf("COLLISION!\r\n");
+
+					g_state = STATE_COLLISION;
+
+					// for now, just invalidate obstacle and stop here
+					// later this will switch to crash menu
+					g_ob_valid = false;
+					g_ob_progress = 0;
+
+					g_collision_dirty = true;
+					text_ctrl_sync();
+					return true;
 				}
-
 				else{
-				    // compute final near-frame obstacle rectangle
-				    g_ob_hw = compute_obstacle_rect(255, g_ob_lane, drive_car_x);
-
-				    if(obstacle_hits_car(g_ob_hw)){
-				        xil_printf("COLLISION!\r\n");
-
-				        g_state = STATE_COLLISION;
-
-				        // for now, just invalidate obstacle and stop here
-				        // later this will switch to crash menu
-				        g_ob_valid = false;
-				        g_ob_progress = 0;
-
-				        g_collision_dirty = true;
-				        text_ctrl_sync();
-				        return true;
-				    }
-				    else{
-				        g_ob_valid = false;
-				        g_ob_progress = 0;
-				        xil_printf("obstacle expired\r\n");
-				    }
-				}
-
-				if(g_ob_valid){
-					g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
-
-					// set mode to write position with software
-					hw_obstacle_set_mode(1);
-
-					// pass obstacle object with coordinates and details to hardware renderer
-					hw_obstacle_set_rect(g_ob_hw);
-
-					g_still_dirty_game_still = true;
+					g_ob_valid = false;
+					g_ob_progress = 0;
+					xil_printf("obstacle expired\r\n");
 				}
 			}
+
+			if(g_ob_valid){
+				g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
+
+				// set mode to write position with software
+				hw_obstacle_set_mode(1);
+
+				// pass obstacle object with coordinates and details to hardware renderer
+				hw_obstacle_set_rect(g_ob_hw);
+
+				g_still_dirty_game_still = true;
+			}
 		}
+
 
 		// ***** This part is elaine's milestone 3 + 4
 		// *****
