@@ -12,6 +12,8 @@
 #include "xgpio.h"
 #include "xil_printf.h"
 
+#define COMM_VAL (*(volatile unsigned long *)(0xFFFF0000))
+
 // Driving states
 int drive_car_x = 0;    // left/right position of pixels
 int drive_forward = 0;  // drive car forward
@@ -772,6 +774,15 @@ bool game_step(uint32_t* frame, uint32_t events){
 		drive_brake_on = down_hold;
 
 		// vehicle physics
+		// testing purposes
+		if (drive_gas_on && !drive_brake_on) {
+			COMM_VAL = 2;
+		}
+		else {
+			COMM_VAL = 0;
+		}
+		// end of testing purposes
+
 		if (drive_gas_on && !drive_brake_on) {
 			drive_speed += 2;
 		}
