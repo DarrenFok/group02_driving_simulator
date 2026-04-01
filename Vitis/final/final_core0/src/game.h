@@ -32,6 +32,14 @@ enum BlinkerState : uint8_t {
 
 static BlinkerState g_blinker = BLINKER_OFF;
 
+enum ObstacleSprite{
+    OBS_CAR = 0,
+	OBS_CONE,
+    OBS_SIGN,
+    OBS_TIRE,
+	OB_SPRITE_MAX
+};
+
 // Call once at startup
 void game_init();
 
@@ -43,5 +51,17 @@ GameState game_get_state();
 BlinkerState game_get_blinker_state();
 int game_is_left_blink_visible();
 int game_is_right_blink_visible();
+
+// ****************** getters for obstacles ******************
+
+// Checks if obstacle exists
+// returns true if there is an obstacle and false if no obstacle
+bool is_obstacle_valid();
+
+// getter for obstacle position/size. returns obstacle position (x, y) or size (w, h)
+ObstaclePosition get_obstacle_rect();
+
+// getter for obstacle sprite type
+ObstacleSprite get_obstacle_type();
 
 #endif
