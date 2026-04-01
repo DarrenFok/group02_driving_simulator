@@ -64,4 +64,7 @@ ObstaclePosition get_obstacle_rect();
 // getter for obstacle sprite type
 ObstacleSprite get_obstacle_type();
 
+void play_warning();
+void stop_audio();
+
 #endif

@@ -13,6 +13,7 @@
 #include "xgpio.h"
 #include "xil_printf.h"
 
+#define sev() __asm__("sev")
 #define COMM_VAL (*(volatile unsigned long *)(0xFFFF0000))
 
 // Driving states
@@ -189,13 +190,17 @@ static void update_lane_violation_state(){
         }
 
         g_lane_violation_active = !legal;
-        g_still_dirty_hud = true;
+        if (g_lane_violation_active) {
+			play_warning();
+		}
+		g_still_dirty_hud = true;
     }
     // if car fully enters other lane, then crossing is complete, disarm
     else if(g_lane_crossing && current_side != 0 && current_side != g_lane_cross_start_side){
         g_lane_crossing = false;
         g_lane_cross_start_side = 0;
         g_lane_violation_active = false;
+        stop_audio();
         g_still_dirty_hud = true;
     }
     // if returned back to original lane, then crossing cancelled, disarm
@@ -203,6 +208,7 @@ static void update_lane_violation_state(){
         g_lane_crossing = false;
         g_lane_cross_start_side = 0;
         g_lane_violation_active = false;
+        stop_audio();
         g_still_dirty_hud = true;
     }
 
@@ -585,6 +591,14 @@ static bool obstacle_hits_car(const ObstaclePosition& o){
     bool overlap_y = !(ob_y1 < car_y0 || ob_y0 > car_y1);
 
     return overlap_x && overlap_y;
+}
+
+void play_warning(){
+	COMM_VAL = 2;
+}
+
+void stop_audio(){
+	COMM_VAL = 0;
 }
 
 /**
