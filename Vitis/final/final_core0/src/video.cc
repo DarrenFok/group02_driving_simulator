@@ -671,3 +671,58 @@ void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis)
             COL_ARROW);
     }
 }
+
+/**
+ * Gets the hit box of the car for collision checking
+ */
+void get_car_hitbox(int &x0, int &y0, int &x1, int &y1){
+    const int scale = 10;
+
+    // sprite size after scaling
+    int spr_w = CAR_W * scale;
+    int spr_h = CAR_H * scale;
+
+    // keep the old reference box only to position the sprite
+    const int REF_W = 240;
+    const int REF_H = 70;
+    const int REF_CENTER_X = W / 2;
+    const int REF_CENTER_Y = 900;
+
+    int ref_x0 = REF_CENTER_X - REF_W / 2;
+    int ref_y0 = REF_CENTER_Y - REF_H / 2;
+    int ref_x1 = ref_x0 + REF_W - 1;
+    int ref_y1 = ref_y0 + REF_H - 1;
+
+    // same horizontal centering logic as before
+    int spr_x = ref_x0 + ((ref_x1 - ref_x0 + 1) - spr_w) / 2;
+
+    // same vertical placement logic as before
+    int base_y = ref_y1 - spr_h - 20;
+
+    // same bounce logic as rendering
+    int bounce = 0;
+    if(drive_speed > 0){
+        bounce = (drive_forward / 10) % 3;
+    }
+
+    int spr_y = base_y + bounce;
+
+    // physical hitbox now matches rendered sprite box
+    x0 = spr_x;
+    y0 = spr_y;
+    x1 = spr_x + spr_w - 1;
+    y1 = spr_y + spr_h - 1;
+}
+
+/**
+ * Render car hit box
+ */
+void render_car_hitbox(uint32_t* frame){
+    int x0, y0, x1, y1;
+    const int scale = 10;
+
+    get_car_hitbox(x0, y0, x1, y1);
+
+    draw_sprite(frame, x0, y0, car_sprite, CAR_W, CAR_H, scale);
+    draw_border(frame, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 3, RGB(255, 255, 0));
+}

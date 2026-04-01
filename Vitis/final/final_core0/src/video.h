@@ -46,6 +46,8 @@ void render_game_border(uint32_t* frame);
 void render_game_still(uint32_t* frame);
 //		, int speed, int odometer, int gas_on, int brake_on);
 void render_game_blinker_arrows(uint32_t* frame, bool left_vis, bool right_vis);
+void render_car_hitbox(uint32_t* frame);
+void get_car_hitbox(int &x0, int &y0, int &x1, int &y1);
 
 // draw obstacle
 void draw_obstacle(uint32_t* frame, const ObstaclePosition* o, uint32_t color);
