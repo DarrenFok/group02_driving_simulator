@@ -10,6 +10,9 @@
 #include "config.h"     // W, H, NUM_BARS
 #include "game.h"
 #include "assets/sprite_car.h"
+#include "assets/sprite_cone.h"
+#include "assets/sprite_sign.h"
+#include "assets/sprite_tire.h"
 
 #include <xil_printf.h>
 
@@ -602,6 +605,34 @@ void render_game_still(uint32_t* frame){
 		int rect_x = cx - rect_w / 2;
 		draw_rect(frame, rect_x, rect_y, rect_w, rect_h, COL_WHITE);
 
+	}
+
+	// obstacles
+	if (is_obstacle_valid()) {
+		ObstaclePosition ob = get_obstacle_rect();
+		ObstacleSprite type = get_obstacle_type();
+
+		if (type == OBS_CONE) {
+			int scale = ob.w / CONE_W;
+			if (scale < 1) scale = 1;
+
+			draw_sprite(frame, ob.x, ob.y,
+						cone_sprite, CONE_W, CONE_H, scale);
+		}
+		else if (type == OBS_SIGN) {
+			int scale = ob.w / SIGN_W;
+			if (scale < 1) scale = 1;
+
+			draw_sprite(frame, ob.x, ob.y,
+						sign_sprite, SIGN_W, SIGN_H, scale);
+		}
+		else if (type == OBS_TIRE) {
+					int scale = ob.w / TIRE_W;
+					if (scale < 1) scale = 1;
+
+					draw_sprite(frame, ob.x, ob.y,
+								tire_sprite, TIRE_W, TIRE_H, scale);
+				}
 	}
 
 }

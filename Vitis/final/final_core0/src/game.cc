@@ -4,6 +4,7 @@
  * Feb 2026
  */
 
+#include <assets/sprite_car.h>
 #include "game.h"
 
 #include "config.h"
@@ -11,7 +12,6 @@
 #include "video.h"
 #include "xgpio.h"
 #include "xil_printf.h"
-#include "assets/sprite_car.h"
 
 #define COMM_VAL (*(volatile unsigned long *)(0xFFFF0000))
 
@@ -80,6 +80,7 @@ static const int OB_FORWARD_SPAWN_RATE = 8; // every 5 forward steps, new obstac
 
 static uint8_t g_ob_progress = 0; // 0 is far, grows as obstacle gets closer
 static uint8_t g_ob_lane = 0; // right lane = 1 , left  = 0
+static ObstacleSprite g_ob_type = OBS_CAR;
 
 static XGpio GpioTextCtrl;
 static bool g_text_gpio_ready = false;
@@ -486,8 +487,8 @@ static void render_car_hitbox(uint32_t* frame){
 
     // draw test sprite here (testing)
     // center the sprite inside the hitbox
-    int spr_w = CAR_SPR_W * scale;
-	int spr_h = CAR_SPR_H * scale;
+    int spr_w = CAR_W * scale;
+	int spr_h = CAR_H * scale;
 
 	int spr_x = x0 + ((x1 - x0 + 1) - spr_w) / 2;
 
@@ -502,7 +503,7 @@ static void render_car_hitbox(uint32_t* frame){
 
 	int spr_y = base_y + bounce;
 
-	draw_sprite_scaled(frame, spr_x, spr_y, car_sprite, CAR_SPR_W, CAR_SPR_H, scale);
+	draw_sprite(frame, spr_x, spr_y, car_sprite, CAR_W, CAR_H, scale);
 
     draw_border(frame, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 3, RGB(255, 255, 0));
 }
@@ -560,8 +561,22 @@ void game_init(){
 	text_ctrl_sync();
 }
 
+// getters
 GameState get_game_state(){
 	return g_state;
+}
+
+// getters for obstacles
+bool is_obstacle_valid() {
+    return g_ob_valid;
+}
+
+ObstaclePosition get_obstacle_rect() {
+    return g_ob_hw;
+}
+
+ObstacleSprite get_obstacle_type() {
+    return g_ob_type;
 }
 
 bool game_step(uint32_t* frame, uint32_t events){
@@ -710,6 +725,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 
 				g_ob_progress = 0;
 				g_ob_lane = (uint8_t)(r & 0x1);
+				g_ob_type = (ObstacleSprite)((r >> 1) % OB_SPRITE_MAX); //spawn sprite
 
 				// immediately hand off to software-controlled rectangle
 				g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
