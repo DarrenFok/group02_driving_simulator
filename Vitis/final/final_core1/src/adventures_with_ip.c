@@ -87,8 +87,6 @@ void menu(){
 		} else if (COMM_VAL == AUDIO_WARNING){
 			play_warning_audio();
 			COMM_VAL = AUDIO_IDLE;
-		} else {
-			COMM_VAL = AUDIO_IDLE;
 		}
 	}
 }

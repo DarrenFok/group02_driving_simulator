@@ -593,6 +593,10 @@ static bool obstacle_hits_car(const ObstaclePosition& o){
     return overlap_x && overlap_y;
 }
 
+void play_collision(){
+	COMM_VAL = 1;
+}
+
 void play_warning(){
 	COMM_VAL = 2;
 }
@@ -849,6 +853,9 @@ bool game_step(uint32_t* frame, uint32_t events){
 				if(obstacle_hits_car(g_ob_hw)){
 					xil_printf("COLLISION!\r\n");
 
+					// trigger collision audio
+					play_collision();
+
 					g_state = STATE_COLLISION;
 
 					// for now, just invalidate obstacle and stop here
@@ -857,6 +864,7 @@ bool game_step(uint32_t* frame, uint32_t events){
 					g_ob_progress = 0;
 
 					g_collision_dirty = true;
+
 					text_ctrl_sync();
 					return true;
 				}
