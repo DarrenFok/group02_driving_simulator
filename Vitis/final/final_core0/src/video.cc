@@ -711,7 +711,7 @@ void get_car_hitbox(int &x0, int &y0, int &x1, int &y1){
     x0 = spr_x;
     y0 = spr_y;
     x1 = spr_x + spr_w - 1;
-    y1 = ref_y1;
+    y1 = spr_y + spr_h - 1;
 }
 
 /**

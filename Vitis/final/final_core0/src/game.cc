@@ -801,8 +801,13 @@ bool game_step(uint32_t* frame, uint32_t events){
 			}
 
 			else{
-				// compute final near-frame obstacle rectangle
-				g_ob_hw = compute_obstacle_rect(255, g_ob_lane, drive_car_x);
+				g_ob_valid = false;
+				g_ob_progress = 0;
+				xil_printf("obstacle expired\r\n");
+			}
+
+			if(g_ob_valid){
+				g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
 
 				if(obstacle_hits_car(g_ob_hw)){
 					xil_printf("COLLISION!\r\n");
@@ -817,20 +822,11 @@ bool game_step(uint32_t* frame, uint32_t events){
 					g_ob_valid = false;
 					g_ob_progress = 0;
 
-					g_collision_dirty = true;
+					g_collision_dirty = true; // trigger collision menu render
 
 					text_ctrl_sync();
 					return true;
 				}
-				else{
-					g_ob_valid = false;
-					g_ob_progress = 0;
-					xil_printf("obstacle expired\r\n");
-				}
-			}
-
-			if(g_ob_valid){
-				g_ob_hw = compute_obstacle_rect(g_ob_progress, g_ob_lane, drive_car_x);
 
 				// set mode to write position with software
 				hw_obstacle_set_mode(1);
