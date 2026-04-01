@@ -3,10 +3,10 @@
 
 #include <stdint.h>
 
-#define CAR_SPR_W 8
-#define CAR_SPR_H 8
-#define SPRITE_TRANSPARENT 0x00FF00FF
+#define CAR_W 8
+#define CAR_H 8
+#define SPRITE_TRANSPARENT 0x00FF00FF  // transparency
 
-extern const uint32_t car_sprite[CAR_SPR_H * CAR_SPR_W];
+extern const uint32_t car_sprite[CAR_H * CAR_W];
 
 #endif
