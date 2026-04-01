@@ -524,52 +524,6 @@ static ObstaclePosition compute_obstacle_rect(uint8_t progress, uint8_t lane, in
 }
 
 /**
- * Gets the hit box of the car for collision checking
- */
-static void get_car_hitbox(int &x0, int &y0, int &x1, int &y1){
-    const int CAR_HITBOX_W = 240;
-    const int CAR_HITBOX_H = 70;
-    const int CAR_HITBOX_CENTER_X = W / 2;
-    const int CAR_HITBOX_CENTER_Y = 900;
-
-    x0 = CAR_HITBOX_CENTER_X - CAR_HITBOX_W / 2;
-    y0 = CAR_HITBOX_CENTER_Y - CAR_HITBOX_H / 2;
-    x1 = x0 + CAR_HITBOX_W - 1;
-    y1 = y0 + CAR_HITBOX_H - 1;
-}
-
-/**
- * Render car hit box
- */
-static void render_car_hitbox(uint32_t* frame){
-    int x0, y0, x1, y1;
-    const int scale = 10;
-    get_car_hitbox(x0, y0, x1, y1);
-
-    // draw test sprite here (testing)
-    // center the sprite inside the hitbox
-    int spr_w = CAR_W * scale;
-	int spr_h = CAR_H * scale;
-
-	int spr_x = x0 + ((x1 - x0 + 1) - spr_w) / 2;
-
-	// base position: slightly above bottom of hitbox
-	int base_y = y1 - spr_h - 20;
-
-	// small bounce on car tied to motion
-	int bounce = 0;
-	if(drive_speed > 0){
-		bounce = (drive_forward / 10) % 3;   // 0,1,2 repeating
-	}
-
-	int spr_y = base_y + bounce;
-
-	draw_sprite(frame, spr_x, spr_y, car_sprite, CAR_W, CAR_H, scale);
-
-    draw_border(frame, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 3, RGB(255, 255, 0));
-}
-
-/**
  * Check whether obstacle collides with car
  */
 static bool obstacle_hits_car(const ObstaclePosition& o){
