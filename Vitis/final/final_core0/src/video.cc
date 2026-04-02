@@ -76,7 +76,6 @@ int get_lane_divider_x_near_car(){
     return cx;
 }
 
-// arrow geometry (same as your render_game_still)
 static const int ARROW_Y  = UI_TOP_H / 2;
 static const int ARROW_H  = 40;
 static const int ARROW_W  = 70;
@@ -370,19 +369,19 @@ static void draw_digit_7seg(uint32_t* frame, int x, int y, int scale, int digit,
     uint32_t cg = g ? on_col : off_col;
 
     // a
-    draw_segment_h(frame, x + t,         y,             w, t, ca);
+    draw_segment_h(frame, x + t, y, w, t, ca);
     // b
-    draw_segment_v(frame, x + t + w,     y + t,         t, h, cb);
+    draw_segment_v(frame, x + t + w, y + t, t, h, cb);
     // c
-    draw_segment_v(frame, x + t + w,     y + 2*t + h,   t, h, cc);
+    draw_segment_v(frame, x + t + w, y + 2*t + h, t, h, cc);
     // d
-    draw_segment_h(frame, x + t,         y + 2*t + 2*h, w, t, cd);
+    draw_segment_h(frame, x + t, y + 2*t + 2*h, w, t, cd);
     // e
-    draw_segment_v(frame, x,             y + 2*t + h,   t, h, ce);
+    draw_segment_v(frame, x, y + 2*t + h, t, h, ce);
     // f
-    draw_segment_v(frame, x,             y + t,         t, h, cf);
+    draw_segment_v(frame, x, y + t, t, h, cf);
     // g
-    draw_segment_h(frame, x + t,         y + t + h,     w, t, cg);
+    draw_segment_h(frame, x + t, y + t + h, w, t, cg);
 }
 
 static void draw_number_7seg(uint32_t* frame, int x, int y, int scale,

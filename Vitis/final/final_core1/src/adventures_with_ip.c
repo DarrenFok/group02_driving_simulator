@@ -13,11 +13,6 @@
 #define sev() __asm__("sev")
 #define COMM_VAL (*(volatile unsigned long *)(0xFFFF0000))
 
-// generating a tone for now
-#define SAMPLE_RATE 48000
-#define TONE_FREQ   440.0   // A note
-#define AMPLITUDE   20000
-
 // sharing commands between core0 and core1
 #define AUDIO_IDLE 0
 #define AUDIO_COLLISION 1
@@ -54,27 +49,6 @@ void play_warning_audio(void){
 			Xil_Out32(I2S_DATA_TX_R_REG, (u32)s);
 
 			usleep(21);   // rough 48 kHz pacing for testing
-		}
-	}
-}
-
-// just play a tone
-void audio_poll(void){
-	float phase = 0.0f;
-	float phase_inc = 2.0f * 3.14159265f * TONE_FREQ / SAMPLE_RATE;
-
-	while(1){
-//		usleep(21); // ~48kHz
-
-		if (COMM_VAL == 1){
-			int16_t s = (int16_t)(AMPLITUDE * sinf(phase));
-
-			Xil_Out32(I2S_DATA_TX_L_REG, (u32)s);
-			Xil_Out32(I2S_DATA_TX_R_REG, (u32)s);
-
-			phase += phase_inc;
-			if (phase > 2.0f * 3.14159265f)
-				phase -= 2.0f * 3.14159265f;
 		}
 	}
 }

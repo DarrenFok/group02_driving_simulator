@@ -56,8 +56,6 @@ static bool g_still_dirty_hud = true;
 static bool g_pause_dirty = true;
 static bool g_collision_dirty = true;
 
-//static SteerDir g_last_steer = STEER_STRAIGHT;
-
 // steering position: negative = left, positive = right
 static int g_steer_pos = 0;
 
@@ -98,23 +96,6 @@ static bool g_text_gpio_ready = false;
  * ===============
  */
 
-//static void blinker_set(BlinkerState s){
-//	if(g_blinker_state == s) return;
-//
-//	g_blinker_state = s;
-//
-//	// reset blinking phase when changing states
-//	g_blink_counter = 0;
-//	g_blink_visible = (s != BLINKER_OFF);
-//
-////	// debug print (to remove later)
-////	switch(s){
-////	case BLINKER_OFF: xil_printf("blinker OFF\r\n"); break;
-////	case BLINKER_LEFT: xil_printf("blinker left ARMED \r\n"); break;
-////	case BLINKER_RIGHT: xil_printf("blinker right ARMED \r\n"); break;
-////
-////	}
-//}
 
 /**
  * ==========
@@ -663,8 +644,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 
 	const bool up_hold = input_up_hold();
 	const bool down_hold = input_down_hold();
-//	const bool left_hold = input_left_hold();
-//	const bool right_hold = input_right_hold();
 
 	const bool confirm = (events & EV_CONFIRM) != 0;
 	const bool pause = (events & EV_PAUSE) != 0;
@@ -875,30 +854,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 
 		int lane_divider_x = get_lane_divider_x_near_car();
 
-//		// cancel blinker once car has crossed the lane divider
-//		if(g_blink_tracking){
-//		    int current_side = divider_side_of_car(lane_divider_x);
-//
-//		    if(g_blinker_state == BLINKER_LEFT){
-//		        // divider must pass the car's RIGHT edge
-//		        if(g_blink_start_side <= 0 && current_side == +1){
-//		            input_cancel_left_blinker();
-//		            g_blink_tracking = false;
-//		            g_blink_start_side = 0;
-//		            g_still_dirty_hud = true;
-//		        }
-//		    }
-//		    else if(g_blinker_state == BLINKER_RIGHT){
-//		        // divider must pass the car's LEFT edge
-//		        if(g_blink_start_side >= 0 && current_side == -1){
-//		            input_cancel_right_blinker();
-//		            g_blink_tracking = false;
-//		            g_blink_start_side = 0;
-//		            g_still_dirty_hud = true;
-//		        }
-//		    }
-//		}
-
 		drive_gas_on = up_hold;
 		drive_brake_on = down_hold;
 
@@ -967,9 +922,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 			g_state = STATE_PAUSED;
 			g_pause_menu_sel = 0;
 			g_game_to_pause = true;
-//			render_pause_overlay(frame, g_pause_menu_sel);
-//			g_game_to_pause = false;
-//			drew = true;
 			g_pause_dirty = true;
 			text_ctrl_sync();
 			return false;
@@ -978,10 +930,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 
 	case STATE_PAUSED: {
 		bool changed = false;
-
-//		if(g_game_to_pause){ // only re-render game still if going from game still to pause
-//			render_game_still(frame);
-//		}
 
 		if(up || down){
 			g_pause_menu_sel = 1 - g_pause_menu_sel;
