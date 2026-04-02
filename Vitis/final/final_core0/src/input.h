@@ -31,30 +31,30 @@ typedef enum{
 	STEER_RIGHT
 } SteerDir;
 
+// checks whether blinkers are armed
 bool input_left_blinker_armed();
 bool input_right_blinker_armed();
 
-void input_init();
+void input_init(); // Initializes input state, debounce counters, and internal flags
 
-void input_tick();
+void input_tick(); // Updates debounce timers each tick
 
 void input_poll_ps_buttons(); // Poll PB1/PB2 buttons once per tick
 
 uint32_t input_consume_events(); // main loop will read event and clear
 
 // called by GPIO ISR
-void input_on_buttons(uint32_t buttons);
+void input_on_buttons(uint32_t buttons); // Processes button input, detects rising edges, and generates corresponding events with debounce
 
-void input_on_switches(uint32_t sw);
+void input_on_switches(uint32_t sw); // Processes switch input to arm/disarm blinkers and manage cancellation state
 
-SteerDir input_get_steer_dir(void);
+SteerDir input_get_steer_dir(void); // Returns current steering direction based on held left/right inputs
 
+// cancels blinkers until switch until it is toggled on/off again
 void input_cancel_left_blinker(void);
 void input_cancel_right_blinker(void);
 
-//// for lane violation demo signal
-//bool input_lane_violation_demo();
-
+// returns whether buttons are held down
 bool input_left_hold();
 bool input_right_hold();
 bool input_up_hold();

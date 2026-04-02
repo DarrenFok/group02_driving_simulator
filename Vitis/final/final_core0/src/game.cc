@@ -20,7 +20,6 @@
 int drive_car_x = 0;    // left/right position of pixels
 int drive_forward = 0;  // drive car forward
 
-// milestone 4
 int drive_speed = 0;         // current speed
 int drive_odometer = 0;      // accumulated distance
 bool drive_gas_on = false;
@@ -33,22 +32,16 @@ static int g_blink_counter = 0;
 
 static const int BLINK_HALF_PERIOD_TICKS = 3;
 
+
+// overall game state
 static GameState g_state = STATE_MAIN_MENU;
+// menu states
+static int g_main_menu_sel = 0; // menu selection: 0 = start, 1 = quit
+static int g_pause_menu_sel = 0; // pause menu: 0 = continue, 1 = quit to main menu
+static bool g_quit_requested = false; // if user quits at menu, show black screen and halt program
+static bool g_game_to_pause = false; // if going from game still to pause, to avoid re-rendering game still, then pause
 
-// menu selection: 0 = start, 1 = quit
-static int g_main_menu_sel = 0;
-
-// pause menu: 0 = continue, 1 = quit to main menu
-static int g_pause_menu_sel = 0;
-
-// if user quits at menu, show black screen and halt program
-static bool g_quit_requested = false;
-
-// if going from game still to pause, to avoid re-rendering game still, then pause
-static bool g_game_to_pause = false;
-
-extern XGpio Gpio_1;
-
+// dirty flags, if true, then respective areas need a re-draw
 static bool g_menu_dirty = true;
 static bool g_still_dirty_border = true;
 static bool g_still_dirty_game_still = true;
@@ -56,16 +49,15 @@ static bool g_still_dirty_hud = true;
 static bool g_pause_dirty = true;
 static bool g_collision_dirty = true;
 
-// steering position: negative = left, positive = right
-static int g_steer_pos = 0;
-
-// tune these
-static const int STEER_MAX = 36;          // clamp
-static const int STEER_STEP = 3;          // per tick while held
-static const int STEER_RETURN_STEP = 2;   // per tick toward 0 when straight
+// steering states
+static int g_steer_pos = 0; // steering position: negative = left, positive = right
+// tunable steering constants
+static const int STEER_MAX = 36; // clamp
+static const int STEER_STEP = 3; // per tick while held
+static const int STEER_RETURN_STEP = 2; // per tick toward 0 when straight
 static const int CANCEL_OPPOSITE_THRESH = 18; // how "far" opposite needed
 
-static int g_signal_move_count = 0;
+// blinker lane-change tracking variables
 static const int SIGNAL_CANCEL_PRESSES = 3;
 static int g_blink_start_x = 0;
 static bool g_blink_tracking = false;
@@ -77,7 +69,7 @@ static bool g_lane_crossing = false;
 static int g_lane_cross_start_side = 0; // side before crossing starts
 static int g_prev_lane_side = 0;        // previous divider_side_of_car() result
 
-// obstacle spawning
+// obstacle state
 static ObstaclePosition g_ob_hw;
 static bool g_ob_valid = false;
 static int g_forward_step_count = 0;
@@ -87,15 +79,10 @@ static uint8_t g_ob_progress = 0; // 0 is far, grows as obstacle gets closer
 static uint8_t g_ob_lane = 0; // right lane = 1 , left  = 0
 static ObstacleSprite g_ob_type = OBS_CAR;
 
-static XGpio GpioTextCtrl;
-static bool g_text_gpio_ready = false;
-
-/**
- * ===============
- * Blinker Helpers
- * ===============
- */
-
+// hardware interface state variables
+extern XGpio Gpio_1; // hardware interface state for LED blinkers
+static XGpio GpioTextCtrl; // gpio interface for text render hardware control
+static bool g_text_gpio_ready = false; // whether text controller is initialized properly
 
 /**
  * ==========
@@ -106,8 +93,6 @@ static bool g_text_gpio_ready = false;
 // computes the middle of the right lane, we want the user to start here
 static int right_lane_start() {
 
-	const int UI_TOP_H = 90;
-    const int UI_BOT_H = 90;
     const int MARGIN_X = 70;
 
     const int px0 = MARGIN_X;
@@ -197,6 +182,12 @@ static void update_lane_violation_state(){
 }
 
 /**
+ * ================
+ * Blinker helpers
+ * ================
+ */
+
+/**
  * Turn on blinker LEDs depending on blinker state
  */
 static void blinker_apply_leds(){
@@ -213,6 +204,9 @@ static void blinker_apply_leds(){
 	XGpio_DiscreteWrite(&Gpio_1, GPIO_1_LED_CH, led);
 }
 
+/**
+ * Updates blinker state, handles activation/deactivation, tracks lane-change start, and toggles blink visibility over time
+ */
 static bool blinker_tick(){
 	bool changed = false;
 
@@ -273,7 +267,9 @@ static bool blinker_tick(){
 	return changed;
 }
 
-// Text render helpers
+/**
+ * Text render helpers
+ */
 
 /**
  * Initialize the AXI GPIO peripheral used to send control bits to the text rendering hardware
@@ -331,23 +327,8 @@ static void text_ctrl_sync(){
 }
 
 /**
- * Resets obstacle state on a hardware level
- */
-static void reset_obstacle_state(){
-    g_ob_valid = false;
-    g_ob_progress = 0;
-    g_forward_step_count = 0;
-    g_ob_lane = 0;
-    g_ob_hw = {0, 0, 0, 0};
-
-    // force software rectangle mode and clear the stored rectangle
-    hw_obstacle_set_mode(1);
-    hw_obstacle_set_rect(g_ob_hw);
-}
-
-/**
  * ========================
- * Private Render functions
+ * Render helper functions
  * ========================
  */
 
@@ -443,6 +424,27 @@ static void render_collision_menu(uint32_t* frame){
 
 	draw_rect(frame, bx, by, box_w, box_h, RGB(140, 0, 0));
 	draw_border(frame, bx - 8, by - 8, box_w + 16, box_h + 16, 6, RGB(255,255,255));
+}
+
+/**
+ * =========================
+ * Obstacle helper functions
+ * =========================
+ */
+
+/**
+ * Resets obstacle state on a hardware level
+ */
+static void reset_obstacle_state(){
+    g_ob_valid = false;
+    g_ob_progress = 0;
+    g_forward_step_count = 0;
+    g_ob_lane = 0;
+    g_ob_hw = {0, 0, 0, 0};
+
+    // force software rectangle mode and clear the stored rectangle
+    hw_obstacle_set_mode(1);
+    hw_obstacle_set_rect(g_ob_hw);
 }
 
 /**
@@ -586,19 +588,9 @@ GameState get_game_state(){
 	return g_state;
 }
 
-// getters for obstacles
-bool is_obstacle_valid() {
-    return g_ob_valid;
-}
-
-ObstaclePosition get_obstacle_rect() {
-    return g_ob_hw;
-}
-
-ObstacleSprite get_obstacle_type() {
-    return g_ob_type;
-}
-
+/**
+ * Main per-frame update function, updating game state machine, gameplay logic, redraws any changes
+ */
 bool game_step(uint32_t* frame, uint32_t events){
 	bool drew = false;
 	// if PB1 (reset button) is pushed, then go to main menu
@@ -639,8 +631,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 
 	const bool up = (events & EV_UP) != 0;
 	const bool down = (events & EV_DOWN) != 0;
-	const bool left = (events & EV_LEFT) != 0;
-	const bool right = (events & EV_RIGHT) != 0;
 
 	const bool up_hold = input_up_hold();
 	const bool down_hold = input_down_hold();
@@ -742,14 +732,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 				uint32_t r = hw_lfsr_read();
 				xil_printf("SPAWN! lfsr=0x%08lx\r\n", (unsigned long)r);
 
-//				// set spawn mode
-//				hw_obstacle_set_mode(0);
-//
-//				// feed into obstacle_pos module
-//				hw_obstacle_set_seed((uint8_t)(r & 0xFF));
-//
-//				// read new obstacle from HW
-//				g_ob_hw = hw_obstacle_read();
 				g_ob_valid = true;
 
 				xil_printf("OB x=%d y=%d w=%d h=%d\r\n", g_ob_hw.x, g_ob_hw.y, g_ob_hw.w, g_ob_hw.h);
@@ -821,16 +803,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 		// ***** This part is elaine's milestone 3 + 4
 		// *****
 
-//		if(right_hold && !left_hold){ // steer right
-//			drive_car_x -= 8;
-//			g_still_dirty_game_still = true;
-//
-//		}
-//		if(left_hold && !right_hold){ // steer left
-//			drive_car_x += 8;
-//			g_still_dirty_game_still = true;
-//		}
-
 		if(g_steer_pos != 0){
 			drive_car_x -= g_steer_pos / 3;
 			g_still_dirty_game_still = true;
@@ -851,8 +823,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 			hw_obstacle_set_rect(g_ob_hw);
 			g_still_dirty_game_still = true;
 		}
-
-		int lane_divider_x = get_lane_divider_x_near_car();
 
 		drive_gas_on = up_hold;
 		drive_brake_on = down_hold;
@@ -960,6 +930,8 @@ bool game_step(uint32_t* frame, uint32_t events){
 				g_state = STATE_MAIN_MENU;
 				g_main_menu_sel = 0;
 				g_menu_dirty = true;
+				drive_speed = 0;
+				drive_odometer = 0;
 				render_main_menu(frame, g_main_menu_sel);
 				text_ctrl_sync();
 				return true;

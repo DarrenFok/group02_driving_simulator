@@ -24,14 +24,12 @@ static volatile bool left_cancelled = false;
 static volatile bool right_cancelled = false;
 static volatile uint32_t curr_btn_state = 0;
 
-//// lane violation activation signal for demo
-//static bool lane_violation_demo = false;
-
 // PS state variables
 static XGpioPs PsGpio;
 static int ps_ok = 0;
 static uint32_t prev_pb_state = 0;
 
+// Initializes PS GPIO once for reading push buttons (reset/pause)
 static void ps_gpio_init_once(){
 	if(ps_ok) return; // if already done, return
 
@@ -55,9 +53,11 @@ static void ps_gpio_init_once(){
 	ps_ok = 1; // lets us know ps init was done
 }
 
+// Returns whether the blinkers are currently armed
 bool input_left_blinker_armed(){ return left_armed; }
 bool input_right_blinker_armed(){ return right_armed;}
 
+// Initializes input state, debounce counters, and internal flags
 void input_init(){
 	events = 0;
 	prev_button_state = 0;
@@ -73,6 +73,7 @@ void input_init(){
 	curr_btn_state = 0;
 }
 
+// Updates debounce timers each tick
 void input_tick(){
 	if(btn_debounce_ticks > 0){
 		btn_debounce_ticks--;
@@ -82,12 +83,14 @@ void input_tick(){
 	}
 }
 
+// Returns and clears accumulated input events for this frame
 uint32_t input_consume_events(){
 	uint32_t e = events;
 	events = 0; // clear event for next store
 	return e;
 }
 
+// Processes button input, detects rising edges, and generates corresponding events with debounce
 void input_on_buttons(uint32_t buttons){
 	curr_btn_state = buttons;
 
@@ -130,12 +133,10 @@ void input_on_buttons(uint32_t buttons){
 
 }
 
+// Processes switch input to arm/disarm blinkers and manage cancellation state
 void input_on_switches(uint32_t sw){
     bool sw_left_on  = (sw & SW_LEFT_MASK) != 0;
     bool sw_right_on = (sw & SW_RIGHT_MASK) != 0;
-
-//    // demo lane violation switch
-//    lane_violation_demo = (sw & SW_LANE_VIOLATION_DEMO_MASK) != 0;
 
     // if user turns the switch OFF, clear the cancelled latch
     if(!sw_left_on)  left_cancelled  = false;
@@ -148,6 +149,7 @@ void input_on_switches(uint32_t sw){
     prev_sw_state = sw;
 }
 
+// Polls PS push buttons (reset/pause) and generates events on rising edges
 void input_poll_ps_buttons(){
 	ps_gpio_init_once(); // in case it doesnt before
 	if(!ps_ok) return;
@@ -177,12 +179,14 @@ void input_poll_ps_buttons(){
 	prev_pb_state = now;
 }
 
+// Returns current steering direction based on held left/right inputs
 SteerDir input_get_steer_dir(void){
 	if(steer_left_down && !steer_right_down) return STEER_LEFT;
 	if(steer_right_down && !steer_left_down) return STEER_RIGHT;
 	return STEER_STRAIGHT;
 }
 
+// Cancels blinkers until switch is toggled off and on again
 void input_cancel_left_blinker(void){
     left_cancelled = true;
     left_armed = false;
@@ -193,10 +197,7 @@ void input_cancel_right_blinker(void){
     right_armed = false;
 }
 
-//bool input_lane_violation_demo(){
-//	return lane_violation_demo;
-//}
-
+// Returns whether buttons are currently held down
 bool input_left_hold(){
 	return (curr_btn_state & BTN_LEFT_MASK) != 0;
 }

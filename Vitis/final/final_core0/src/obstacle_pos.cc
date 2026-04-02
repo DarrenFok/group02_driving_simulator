@@ -48,7 +48,7 @@ void hw_obstacle_set_rect(ObstaclePosition o){
 }
 
 /**
- *
+ * Reads the current obstacle position and size from hardware registers and unpacks them into an ObstaclePosition struct
  */
 ObstaclePosition hw_obstacle_read(void){
 	ObstaclePosition o;

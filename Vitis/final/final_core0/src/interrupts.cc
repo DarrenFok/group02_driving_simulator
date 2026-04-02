@@ -1,5 +1,6 @@
 /**
  * interupts.cc: Implementations for functions containing timer and GPIO interrupt logic
+ * Functions taken from VGA controller tutorial, modified for our usage
  * Written by Darren Fok
  * Feburary 8th, 2026
  */
@@ -18,6 +19,7 @@ volatile bool TIMER_INTR_FLG = false;
 static XScuGic InterruptController;
 static XScuGic_Config *GicConfig;
 
+// Handles timer interrupts by resetting the timer, updating debounce timing, and setting the frame tick flag
 static void Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber){
 	XTmrCtr_Stop(data,TmrCtrNumber);
 	XTmrCtr_Reset(data,TmrCtrNumber);
@@ -29,6 +31,7 @@ static void Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber){
 	TIMER_INTR_FLG = true;
 }
 
+// Handles GPIO interrupts by reading button and switch inputs, forwarding them to the input module, and clearing the interrupt
 void GPIO_Button_InterruptHandler(void *CallbackRef){
 	XGpio *GpioPtr = (XGpio*)CallbackRef;
 
@@ -51,6 +54,7 @@ void GPIO_Button_InterruptHandler(void *CallbackRef){
 	XGpio_InterruptClear(GpioPtr, status); // clear interrupt to prep for next interrupt fire
 }
 
+// Initializes the exception system and registers the interrupt controller with the CPU exception handler
 int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
 
     Xil_ExceptionInit();  // <-- add this
@@ -62,6 +66,7 @@ int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
 	return XST_SUCCESS;
 }
 
+// Initializes and connects timer and GPIO interrupts, configures priorities, and enables interrupt sources
 int Interrupt_Init(
 		u16 ScuGicDeviceId,
 		XTmrCtr *TimerInstancePtr,
