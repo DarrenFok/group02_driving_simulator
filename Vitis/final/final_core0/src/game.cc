@@ -321,8 +321,6 @@ static void text_ctrl_sync(){
         sel = (uint8_t)g_pause_menu_sel;
     }
 
-//    bool lane_violation_demo = input_lane_violation_demo();
-
     text_ctrl_write(state_main_menu, state_pause, sel, g_lane_violation_active, state_collision);
 }
 
@@ -701,7 +699,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 				g_still_dirty_border = true;
 				g_still_dirty_game_still = true;
 				g_still_dirty_hud = true;
-//				render_game_still(frame);
 				text_ctrl_sync();
 				return false;
 			}
@@ -750,7 +747,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 			}
 		}
 
-		// put this logic outside up_hold so that obstacles accelerate/decelerate with speed
 		if(g_ob_valid && drive_speed > 0){
 
 			int ob_step = 2 + drive_speed / 8;
@@ -778,8 +774,6 @@ bool game_step(uint32_t* frame, uint32_t events){
 
 					g_state = STATE_COLLISION;
 
-					// for now, just invalidate obstacle and stop here
-					// later this will switch to crash menu
 					g_ob_valid = false;
 					g_ob_progress = 0;
 

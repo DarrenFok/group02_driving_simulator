@@ -26,8 +26,6 @@ static void Timer_InterruptHandler(XTmrCtr *data, u8 TmrCtrNumber){
 
 	// insert input_tick() function
 	input_tick();
-
-	//Update Stuff
 	TIMER_INTR_FLG = true;
 }
 
@@ -57,7 +55,7 @@ void GPIO_Button_InterruptHandler(void *CallbackRef){
 // Initializes the exception system and registers the interrupt controller with the CPU exception handler
 int SetUpInterruptSystem(XScuGic *XScuGicInstancePtr){
 
-    Xil_ExceptionInit();  // <-- add this
+    Xil_ExceptionInit();
 
 	Xil_ExceptionRegisterHandler(XIL_EXCEPTION_ID_INT,
 	(Xil_ExceptionHandler) XScuGic_InterruptHandler,
