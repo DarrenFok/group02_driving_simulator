@@ -27,7 +27,7 @@ module text_render_wrapper(
     input wire[10:0] pix_y,
 
     // scene/state control signals from software / top-level logic
-    input wire[4:0] text_ctrl,
+    input wire[5:0] text_ctrl,
     
     output wire text_on,
     output wire[11:0] text_rgb,
@@ -38,6 +38,7 @@ module text_render_wrapper(
     wire state_pause = text_ctrl[1];
     wire[1:0] menu_sel = text_ctrl[3:2];
     wire lane_violation_demo = text_ctrl[4];
+    wire state_collision = text_ctrl[5];
 
     /**
     * Instantiate all sub-modules 
@@ -63,6 +64,8 @@ module text_render_wrapper(
     wire resume_on;
     wire quit_pause_on;
     wire warning_on;
+    wire game_over_on;
+    wire collisionquit_on;
 
     wire [11:0] title_rgb;
     wire [11:0] start_rgb;
@@ -71,6 +74,8 @@ module text_render_wrapper(
     wire [11:0] resume_rgb;
     wire [11:0] quit_pause_rgb;
     wire [11:0] warning_rgb;
+    wire [11:0] game_over_rgb;
+    wire [11:0] collisionquit_rgb;
 
     // main menu
 
@@ -218,9 +223,43 @@ module text_render_wrapper(
         .text_on(warning_on),
         .text_rgb(warning_rgb)
     );
+    
+    // game over text for when a collision occurs
+    text_render_core #(
+        .TEXT_X(532),   // centered roughly
+        .TEXT_Y(390),   // top of your panel
+        .SCALE(3)
+    ) u_game_over_text (
+        .pix_x(pix_x),
+        .pix_y(pix_y),
+        .text_enable(state_collision),
+        .blink_on(1'b1),
+        .text_sel(3'd7),
+        .text_color(12'hF00), // red
+        .text_on(game_over_on),
+        .text_rgb(game_over_rgb)
+    );
+    
+    // collision quit text for the game over menu that appears when collision occurs
+    text_render_core #(
+        .TEXT_X(592),   // centered inside your button
+        .TEXT_Y(570),
+        .SCALE(3)
+    ) u_collisionquit_text (
+        .pix_x(pix_x),
+        .pix_y(pix_y),
+        .text_enable(state_collision),
+        .blink_on(1'b1),
+        .text_sel(3'd2),
+        .text_color(12'hFFF), // white
+        .text_on(collisionquit_on),
+        .text_rgb(collisionquit_rgb)
+    );
 
     // Priority mux, with highest priorities going first
     assign text_on =
+        game_over_on  |
+        collisionquit_on   |
         warning_on    |
         pause_on      |
         resume_on     |
@@ -230,6 +269,8 @@ module text_render_wrapper(
         quit_menu_on;
 
     assign text_rgb =
+        game_over_on  ? game_over_rgb  :
+        collisionquit_on   ? collisionquit_rgb   :
         warning_on    ? warning_rgb    :
         pause_on      ? pause_rgb      :
         resume_on     ? resume_rgb     :
@@ -239,7 +280,7 @@ module text_render_wrapper(
         quit_menu_on  ? quit_menu_rgb  :
                         12'h000;
                         
-    assign show_obstacles = ~state_main_menu & ~state_pause; // hide obstacles when on main menu and paused
+    assign show_obstacles = ~state_main_menu & ~state_pause & ~state_collision; // hide obstacles when on main menu and paused
 
     // debugging statements
 //    assign text_on  = 1'b1;
